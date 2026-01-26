@@ -1,0 +1,13 @@
+server:
+  port: 13091
+
+spring:
+  data:
+    mongodb:
+      uri: ${MONGO_URI:mongodb://localhost:27017}
+      database: ${MONGO_DATABASE:gamespace}
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-me}
+    expiresMinutes: ${JWT_EXPIRES_MINUTES:120}
