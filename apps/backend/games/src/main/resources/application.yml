@@ -1,0 +1,12 @@
+server:
+  port: 13092
+
+spring:
+  data:
+    mongodb:
+      uri: ${MONGO_URI:mongodb://localhost:27017}
+      database: ${MONGO_DATABASE:gamespace}
+
+logging:
+  level:
+    com.gamespace.games: DEBUG

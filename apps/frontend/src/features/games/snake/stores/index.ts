@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { Direction, Position, SnakeGameState } from "../types";
+import { snakeApi } from "../api";
 
 interface SnakeGameStore extends SnakeGameState {
   startTime: number | null;
@@ -12,6 +13,7 @@ interface SnakeGameStore extends SnakeGameState {
   togglePause: () => void;
   resetGame: () => void;
   setGameOver: (reason: string) => void;
+  saveGameRecord: () => Promise<void>;
 }
 
 const INITIAL_SNAKE: Position[] = [
@@ -167,5 +169,39 @@ export const useSnakeGameStore = create<SnakeGameStore>((set, get) => ({
 
   setGameOver: (reason: string) => {
     set({ gameOver: true, endReason: reason });
+    // 自动保存游戏记录
+    get().saveGameRecord().catch(err => {
+      console.error("Failed to save game record:", err);
+    });
+  },
+
+  saveGameRecord: async () => {
+    const state = get();
+    
+    // 计算游戏时长
+    const duration = state.startTime ? Date.now() - state.startTime : 0;
+    
+    // 获取蛇头最终位置
+    const finalHeadPosition = state.snake[0] || { x: 0, y: 0 };
+    
+    try {
+      await snakeApi.submitGameRecord({
+        score: state.score,
+        duration,
+        finalLength: state.snake.length,
+        foodEaten: state.foodEaten,
+        maxCombo: state.maxCombo,
+        difficulty: state.difficulty,
+        gridSize: state.gridSize,
+        finalHeadPosition,
+        endReason: state.endReason,
+        totalMoves: state.totalMoves
+      });
+      
+      console.log("Game record saved successfully!");
+    } catch (error) {
+      console.error("Error saving game record:", error);
+      throw error;
+    }
   }
 }));
