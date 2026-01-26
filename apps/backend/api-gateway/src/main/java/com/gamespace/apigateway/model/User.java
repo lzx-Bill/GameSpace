@@ -14,5 +14,9 @@ public class User {
     private String id;
     private String username;
     private String passwordHash;
+    private String nickname;  // 昵称
+    private String bio;       // 个人简介
+    private String avatar;    // 头像URL
     private Instant createdAt;
+    private Instant updatedAt;
 }

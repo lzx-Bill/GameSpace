@@ -46,14 +46,8 @@ public class SnakeGameService {
             request.getDuration()
         );
         
-        log.info("Saved game record for user {}: recordId={}, score={}", 
-            userId, gameRecord.getId(), request.getScore());
-        
         // 2. 保存游戏专属详情
         SnakeGameDetail detail = saveGameDetail(gameRecord.getId(), request);
-        
-        log.info("Saved snake game detail: recordId={}, finalLength={}, foodEaten={}", 
-            gameRecord.getId(), detail.getFinalLength(), detail.getFoodEaten());
         
         // 3. 构建完整响应
         return buildGameResponse(

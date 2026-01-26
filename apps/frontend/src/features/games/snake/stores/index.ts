@@ -178,8 +178,9 @@ export const useSnakeGameStore = create<SnakeGameStore>((set, get) => ({
   saveGameRecord: async () => {
     const state = get();
     
-    // 计算游戏时长
-    const duration = state.startTime ? Date.now() - state.startTime : 0;
+    // 计算游戏时长（转换为秒）
+    const durationMs = state.startTime ? Date.now() - state.startTime : 0;
+    const duration = Math.floor(durationMs / 1000); // 转换为秒
     
     // 获取蛇头最终位置
     const finalHeadPosition = state.snake[0] || { x: 0, y: 0 };
@@ -197,10 +198,8 @@ export const useSnakeGameStore = create<SnakeGameStore>((set, get) => ({
         endReason: state.endReason,
         totalMoves: state.totalMoves
       });
-      
-      console.log("Game record saved successfully!");
     } catch (error) {
-      console.error("Error saving game record:", error);
+      console.error("Failed to save game record:", error);
       throw error;
     }
   }

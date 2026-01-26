@@ -1,0 +1,70 @@
+package com.gamespace.games.common.controller;
+
+import com.gamespace.games.common.dto.PlayedGameInfo;
+import com.gamespace.games.common.dto.UserGameStatsResponse;
+import com.gamespace.games.common.model.GameRecord;
+import com.gamespace.games.common.service.GameRecordService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/games")
+@RequiredArgsConstructor
+public class GameRecordController {
+    
+    private final GameRecordService gameRecordService;
+    
+    /**
+     * 获取用户的游戏记录（分页）
+     */
+    @GetMapping("/records")
+    public ResponseEntity<Page<GameRecord>> getUserGameRecords(
+        @RequestHeader("X-User-Id") String userId,
+        @RequestParam(defaultValue = "0") int page,
+        @RequestParam(defaultValue = "10") int size
+    ) {
+        Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "playedAt"));
+        return ResponseEntity.ok(gameRecordService.getUserGameRecords(userId, pageable));
+    }
+    
+    /**
+     * 获取用户玩过的游戏列表（聚合信息）
+     */
+    @GetMapping("/played")
+    public ResponseEntity<List<PlayedGameInfo>> getUserPlayedGames(
+        @RequestHeader("X-User-Id") String userId
+    ) {
+        return ResponseEntity.ok(gameRecordService.getUserPlayedGames(userId));
+    }
+    
+    /**
+     * 获取用户游戏统计信息
+     */
+    @GetMapping("/stats")
+    public ResponseEntity<UserGameStatsResponse> getUserGameStats(
+        @RequestHeader("X-User-Id") String userId
+    ) {
+        return ResponseEntity.ok(gameRecordService.getUserGameStats(userId));
+    }
+    
+    /**
+     * 获取用户在某个游戏中的详细记录
+     */
+    @GetMapping("/records/{gameType}")
+    public ResponseEntity<Page<GameRecord>> getUserGameRecordsByType(
+        @RequestHeader("X-User-Id") String userId,
+        @PathVariable String gameType,
+        @RequestParam(defaultValue = "0") int page,
+        @RequestParam(defaultValue = "10") int size
+    ) {
+        Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "playedAt"));
+        return ResponseEntity.ok(gameRecordService.getUserGameRecordsByType(userId, gameType, pageable));
+    }
+}

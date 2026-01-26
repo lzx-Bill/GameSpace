@@ -265,6 +265,8 @@ export const SnakeGamePage = () => {
                   currentCombo={store.currentCombo}
                   length={store.snake.length}
                   moves={store.totalMoves}
+                  startTime={store.startTime}
+                  gameOver={store.gameOver}
                 />
 
                 {/* 控制按钮 - 游戏进行中 */}

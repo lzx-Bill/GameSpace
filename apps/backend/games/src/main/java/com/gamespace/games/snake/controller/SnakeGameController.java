@@ -40,13 +40,11 @@ public class SnakeGameController {
             @Valid @RequestBody SnakeGameRequest request,
             @RequestHeader("X-User-Id") String userId) {
         
-        log.info("Submitting snake game record for user: {}, score: {}", userId, request.getScore());
-        
         try {
             SnakeGameResponse response = snakeGameService.saveCompleteGameRecord(userId, request);
             return ResponseEntity.status(HttpStatus.CREATED).body(response);
         } catch (Exception e) {
-            log.error("Failed to submit game record for user: {}", userId, e);
+            log.error("Failed to save game record for user: {}", userId, e);
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
     }
