@@ -39,18 +39,27 @@ public class ProjectController {
             @RequestParam(name = "status") Optional<ProjectStatus> status,
             @RequestParam(name = "tag") Optional<String> tag) {
         String ownerId = SecurityUtils.getCurrentUserId();
+        if (ownerId == null) {
+            return ResponseEntity.ok(List.of());
+        }
         return ResponseEntity.ok(projectService.list(ownerId, status, tag));
     }
 
     @GetMapping("/stats")
     public ResponseEntity<ProjectStatsResponse> stats() {
         String ownerId = SecurityUtils.getCurrentUserId();
+        if (ownerId == null) {
+            return ResponseEntity.ok(new ProjectStatsResponse(0, 0, 0, 0));
+        }
         return ResponseEntity.ok(projectService.stats(ownerId));
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<ProjectResponse> getById(@PathVariable String id) {
         String ownerId = SecurityUtils.getCurrentUserId();
+        if (ownerId == null) {
+            return ResponseEntity.status(401).build();
+        }
         return ResponseEntity.ok(projectService.getById(ownerId, id));
     }
 

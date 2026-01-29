@@ -14,11 +14,7 @@ apps/frontend/.env.local
 apps/frontend/.env.production
 
 # Maven
-apps/backend/api-gateway/target/
-apps/backend/games/target/
-apps/backend/game-core/target/
-apps/backend/shared/target/
-apps/backend/target/
+apps/backend/*/target/
 .mvn/
 mvnw
 mvnw.cmd
@@ -32,7 +28,6 @@ mvnw.cmd
 .project
 .classpath
 .settings/
-.DS_Store
 
 # Environment
 .env
@@ -44,8 +39,8 @@ logs/
 *.log
 
 # OS
-Thumbs.db
 .DS_Store
+Thumbs.db
 
 # Temporary files
 *.tmp
@@ -53,3 +48,10 @@ Thumbs.db
 *.swp
 *.swo
 *~
+
+# AI generated temp files (keep only in docs/)
+*_FIX_*.md
+*_SUMMARY.md
+QUICK_*.md
+TEST_*.md
+VERIFICATION_*.md

@@ -27,7 +27,16 @@ public class SecurityConfig {
             .cors(Customizer.withDefaults())
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
+                // 允许所有OPTIONS预检请求通过（CORS）
+                .requestMatchers(org.springframework.http.HttpMethod.OPTIONS, "/**").permitAll()
+                // 公开端点
                 .requestMatchers("/auth/**").permitAll()
+                .requestMatchers("/api/projects").permitAll()
+                .requestMatchers("/api/projects/stats").permitAll()
+                .requestMatchers("/api/projects/**").permitAll()
+                // 用户API需要认证，但允许JWT过滤器处理
+                .requestMatchers("/api/users/**").authenticated()
+                .requestMatchers("/api/**").authenticated()
                 .anyRequest().authenticated()
             )
             .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
