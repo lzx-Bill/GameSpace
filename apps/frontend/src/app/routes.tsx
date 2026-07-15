@@ -8,11 +8,13 @@ import { ProjectCreatePage } from "../pages/ProjectCreatePage";
 import { GamesPage } from "../pages/GamesPage";
 import { ProfilePage } from "../pages/ProfilePage";
 import { SnakeGamePage } from "../pages/SnakeGamePage";
+import { TetrisGame } from "../features/games/tetris";
 
 export const routes: RouteObject[] = [
   { path: "/", element: <ProjectsPage /> },
   { path: "/games", element: <GamesPage /> },
   { path: "/games/snake", element: <SnakeGamePage /> },
+  { path: "/games/tetris", element: <TetrisGame /> },
   { path: "/profile", element: <ProfilePage /> },
   { path: "/login", element: <LoginPage /> },
   { path: "/register", element: <RegisterPage /> },

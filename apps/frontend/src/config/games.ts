@@ -20,6 +20,16 @@ export const games: GameConfig[] = [
     difficulty: "MEDIUM",
     category: "街机",
     isAvailable: true
+  },
+  {
+    id: "tetris",
+    name: "俄罗斯方块",
+    description: "旋转、堆叠并消除方块，挑战更高等级与连击",
+    icon: "🧱",
+    path: "/games/tetris",
+    difficulty: "HARD",
+    category: "益智",
+    isAvailable: true
   }
 ];
 
