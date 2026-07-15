@@ -20,7 +20,6 @@ TOKEN=your_jwt_token_here
 ```bash
 curl -X POST "${BASE_URL}/api/games/snake/records" \
   -H "Content-Type: application/json" \
-  -H "X-User-Id: ${USER_ID}" \
   -H "Authorization: Bearer ${TOKEN}" \
   -d '{
     "score": 150,
@@ -68,7 +67,6 @@ curl -X POST "${BASE_URL}/api/games/snake/records" \
 
 ```bash
 curl -X GET "${BASE_URL}/api/games/snake/records?page=0&size=10" \
-  -H "X-User-Id: ${USER_ID}" \
   -H "Authorization: Bearer ${TOKEN}"
 ```
 
@@ -163,7 +161,6 @@ curl -X GET "${BASE_URL}/api/games/snake/leaderboard" \
 
 ```bash
 curl -X GET "${BASE_URL}/api/games/snake/stats" \
-  -H "X-User-Id: ${USER_ID}" \
   -H "Authorization: Bearer ${TOKEN}"
 ```
 
@@ -266,7 +263,6 @@ curl -X GET "${BASE_URL}/api/games/snake/analytics/end-reason" \
 
 ```bash
 curl -X GET "${BASE_URL}/api/games/records?page=0&size=10" \
-  -H "X-User-Id: ${USER_ID}" \
   -H "Authorization: Bearer ${TOKEN}"
 ```
 
@@ -281,7 +277,6 @@ curl -X GET "${BASE_URL}/api/games/leaderboard/SNAKE" \
 
 ```bash
 curl -X GET "${BASE_URL}/api/games/highscore/SNAKE" \
-  -H "X-User-Id: ${USER_ID}" \
   -H "Authorization: Bearer ${TOKEN}"
 ```
 
@@ -289,7 +284,6 @@ curl -X GET "${BASE_URL}/api/games/highscore/SNAKE" \
 
 ```bash
 curl -X GET "${BASE_URL}/api/games/count/SNAKE" \
-  -H "X-User-Id: ${USER_ID}" \
   -H "Authorization: Bearer ${TOKEN}"
 ```
 
@@ -297,7 +291,6 @@ curl -X GET "${BASE_URL}/api/games/count/SNAKE" \
 
 ```bash
 curl -X GET "${BASE_URL}/api/games/records/date-range?startDate=2026-01-01T00:00:00&endDate=2026-01-31T23:59:59" \
-  -H "X-User-Id: ${USER_ID}" \
   -H "Authorization: Bearer ${TOKEN}"
 ```
 
@@ -330,7 +323,6 @@ $body = @{
 
 $headers = @{
     "Content-Type" = "application/json"
-    "X-User-Id" = $USER_ID
     "Authorization" = "Bearer $TOKEN"
 }
 
@@ -338,7 +330,6 @@ Invoke-RestMethod -Uri "$BASE_URL/api/games/snake/records" -Method Post -Body $b
 
 # 2. 获取游戏记录列表
 $headers = @{
-    "X-User-Id" = $USER_ID
     "Authorization" = "Bearer $TOKEN"
 }
 

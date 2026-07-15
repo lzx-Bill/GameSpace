@@ -67,7 +67,7 @@
 ```http
 POST /api/games/snake/records
 Content-Type: application/json
-X-User-Id: <userId>
+Authorization: Bearer <token>
 
 {
   "score": 150,
@@ -89,7 +89,7 @@ X-User-Id: <userId>
 
 ```http
 GET /api/games/snake/records?page=0&size=10
-X-User-Id: <userId>
+Authorization: Bearer <token>
 ```
 
 **响应**: 分页的游戏记录列表
@@ -114,7 +114,7 @@ GET /api/games/snake/leaderboard
 
 ```http
 GET /api/games/snake/stats
-X-User-Id: <userId>
+Authorization: Bearer <token>
 ```
 
 **响应**:
@@ -177,14 +177,14 @@ GET /api/games/snake/analytics/end-reason
 
 ```http
 GET /api/games/records?page=0&size=10
-X-User-Id: <userId>
+Authorization: Bearer <token>
 ```
 
 ### 获取指定游戏类型的记录
 
 ```http
 GET /api/games/records/{gameType}?page=0&size=10
-X-User-Id: <userId>
+Authorization: Bearer <token>
 ```
 
 ### 获取游戏排行榜
@@ -197,14 +197,14 @@ GET /api/games/leaderboard/{gameType}
 
 ```http
 GET /api/games/highscore/{gameType}
-X-User-Id: <userId>
+Authorization: Bearer <token>
 ```
 
 ### 统计游戏次数
 
 ```http
 GET /api/games/count/{gameType}
-X-User-Id: <userId>
+Authorization: Bearer <token>
 ```
 
 ## 代码结构

@@ -177,6 +177,7 @@ export const useSnakeGameStore = create<SnakeGameStore>((set, get) => ({
 
   saveGameRecord: async () => {
     const state = get();
+    if (!localStorage.getItem("gamespace_token")) return;
     
     // 计算游戏时长（转换为秒）
     const durationMs = state.startTime ? Date.now() - state.startTime : 0;

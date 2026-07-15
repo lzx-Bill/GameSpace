@@ -55,6 +55,10 @@ public class GameRecordService {
     public Page<GameRecord> getUserGameRecords(String userId, Pageable pageable) {
         return gameRecordRepository.findByUserId(userId, pageable);
     }
+
+    public boolean ownsRecord(String userId, String recordId) {
+        return gameRecordRepository.existsByIdAndUserId(recordId, userId);
+    }
     
     /**
      * 获取用户在某个游戏中的记录（分页）

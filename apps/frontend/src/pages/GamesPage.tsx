@@ -12,28 +12,49 @@ export const GamesPage = () => {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
       >
-        <div className="flex items-center justify-between mb-8">
-          <h1 className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400">
-            🎮 游戏大厅
-          </h1>
-          <span className="rounded-full bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border border-cyan-500/30 px-4 py-2 text-sm font-medium text-cyan-300">
-            {games.filter(g => g.isAvailable).length} 款游戏
-          </span>
+        <section className="relative mb-10 overflow-hidden rounded-3xl border border-cyan-400/20 bg-slate-950/70 px-6 py-12 shadow-[0_0_80px_rgba(34,211,238,0.12)] sm:px-10">
+          <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-purple-500/20 blur-3xl" />
+          <div className="absolute -bottom-32 left-1/3 h-72 w-72 rounded-full bg-cyan-400/10 blur-3xl" />
+          <div className="absolute right-14 top-1/2 hidden -translate-y-1/2 rotate-3 grid-cols-2 gap-4 lg:grid" aria-hidden="true">
+            <div className="grid h-28 w-28 place-items-center rounded-3xl border border-cyan-300/20 bg-cyan-300/10 text-6xl shadow-[0_0_40px_rgba(34,211,238,0.12)]">🐍</div>
+            <div className="mt-10 grid h-28 w-28 place-items-center rounded-3xl border border-purple-300/20 bg-purple-300/10 text-6xl shadow-[0_0_40px_rgba(168,85,247,0.12)]">🧱</div>
+          </div>
+          <div className="relative max-w-3xl">
+            <span className="rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.25em] text-cyan-300">Open-source web arcade</span>
+            <h1 className="mt-5 text-4xl font-black leading-tight text-white sm:text-6xl">
+              打开浏览器，<span className="bg-gradient-to-r from-cyan-300 to-purple-400 bg-clip-text text-transparent">马上开玩。</span>
+            </h1>
+            <p className="mt-4 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg">GameSpace 是一个可扩展的开源网页游戏大厅。游客直接试玩，登录后同步成绩。</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <button onClick={() => navigate("/games/snake")} className="rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-5 py-3 font-bold text-slate-950 shadow-[0_0_30px_rgba(34,211,238,0.25)] transition hover:scale-105">立即试玩</button>
+              <a href="https://github.com/lzx-Bill/GameSpace" target="_blank" rel="noreferrer" className="rounded-xl border border-white/15 bg-white/5 px-5 py-3 font-bold text-white transition hover:bg-white/10">查看源码 ↗</a>
+            </div>
+          </div>
+        </section>
+
+        <div className="mb-6 flex items-end justify-between">
+          <div>
+            <p className="text-sm font-bold uppercase tracking-[0.25em] text-purple-300">Choose your game</p>
+            <h2 className="mt-2 text-3xl font-black text-white">游戏大厅</h2>
+          </div>
+          <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-2 text-sm font-medium text-cyan-300">{games.filter(g => g.isAvailable).length} 款可玩</span>
         </div>
 
         {/* 游戏网格 */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {games.map((game, index) => (
-            <motion.div
+            <motion.button
+              type="button"
               key={game.id}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1 }}
               whileHover={{ y: -8, scale: 1.02 }}
-              onClick={() => game.isAvailable && navigate(game.path)}
+              onClick={() => navigate(game.path)}
+              disabled={!game.isAvailable}
               className={`
                 relative rounded-2xl overflow-hidden
-                border-2 transition-all duration-300
+                border-2 text-left transition-all duration-300
                 ${game.isAvailable 
                   ? "border-cyan-500/30 bg-gradient-to-br from-slate-800/70 to-slate-900/70 hover:border-cyan-500 hover:shadow-[0_0_40px_rgba(0,255,255,0.3)] cursor-pointer"
                   : "border-slate-700/30 bg-slate-800/30 cursor-not-allowed opacity-60"
@@ -92,7 +113,7 @@ export const GamesPage = () => {
                   </div>
                 )}
               </div>
-            </motion.div>
+            </motion.button>
           ))}
         </div>
 
@@ -107,7 +128,7 @@ export const GamesPage = () => {
           <ul className="space-y-2 text-slate-300 text-sm">
             <li>✅ 点击游戏卡片即可进入游戏</li>
             <li>🎯 每款游戏都有独特的玩法和挑战</li>
-            <li>🏆 游戏记录会自动保存，可以查看历史成绩</li>
+            <li>👤 游客直接试玩，登录后自动保存游戏成绩</li>
             <li>🚀 更多游戏正在开发中，敬请期待</li>
           </ul>
         </motion.div>

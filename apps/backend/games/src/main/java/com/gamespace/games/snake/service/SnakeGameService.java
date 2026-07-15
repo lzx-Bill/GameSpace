@@ -86,7 +86,10 @@ public class SnakeGameService {
     /**
      * 获取游戏详情
      */
-    public SnakeGameDetail getGameDetail(String recordId) {
+    public SnakeGameDetail getGameDetail(String userId, String recordId) {
+        if (!gameRecordService.ownsRecord(userId, recordId)) {
+            throw new RuntimeException("Game detail not found");
+        }
         return detailRepository.findByRecordId(recordId)
             .orElseThrow(() -> new RuntimeException("Game detail not found"));
     }

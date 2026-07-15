@@ -1,16 +1,19 @@
-import { useCallback } from "react";
-import Particles from "@tsparticles/react";
+import { useEffect, useState } from "react";
+import Particles, { initParticlesEngine } from "@tsparticles/react";
 import { loadSlim } from "@tsparticles/slim";
 
 export const ParticleBackground = () => {
-  const particlesInit = useCallback(async (engine: any) => {
-    await loadSlim(engine);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    initParticlesEngine(loadSlim).then(() => setReady(true));
   }, []);
+
+  if (!ready) return null;
 
   return (
     <Particles
       id="tsparticles"
-      init={particlesInit}
       options={{
         background: {
           color: "#0b0f1a"
