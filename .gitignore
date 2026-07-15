@@ -48,6 +48,11 @@ Thumbs.db
 *.swp
 *.swo
 *~
+/nul
+/%APPDATA%/
+/.opencode/
+/.playwright-cli/
+/output/
 
 # AI generated temp files (keep only in docs/)
 *_FIX_*.md
