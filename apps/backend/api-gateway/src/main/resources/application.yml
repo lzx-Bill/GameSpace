@@ -9,5 +9,5 @@ spring:
 
 app:
   jwt:
-    secret: ${JWT_SECRET:change-me}
+    secret: ${JWT_SECRET}
     expiresMinutes: ${JWT_EXPIRES_MINUTES:120}

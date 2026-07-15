@@ -13,6 +13,7 @@ import java.util.List;
  */
 @Repository
 public interface GameRecordRepository extends MongoRepository<GameRecord, String> {
+    boolean existsByIdAndUserId(String id, String userId);
     
     /**
      * 根据用户ID查询游戏记录（分页）
