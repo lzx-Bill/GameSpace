@@ -16,6 +16,9 @@ public class UserService {
     private final UserRepository userRepository;
     
     public UserProfileResponse getUserProfile(String userId) {
+        if (userId == null || userId.trim().isEmpty()) {
+            throw new IllegalArgumentException("User ID is required");
+        }
         User user = userRepository.findById(userId)
             .orElseThrow(() -> new IllegalArgumentException("User not found"));
         
