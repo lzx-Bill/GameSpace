@@ -34,7 +34,7 @@ export const games: GameConfig[] = [
 ];
 
 export const getGameById = (id: string): GameConfig | undefined => {
-  return games.find(game => game.id === id);
+  return games.find(game => game.id.toLowerCase() === id.toLowerCase());
 };
 
 export const getAvailableGames = (): GameConfig[] => {

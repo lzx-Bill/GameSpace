@@ -3,6 +3,7 @@ import { Direction, Position, SnakeGameState } from "../types";
 import { snakeApi } from "../api";
 
 interface SnakeGameStore extends SnakeGameState {
+  lastMovedDirection: Direction;
   startTime: number | null;
   endReason: string;
   difficulty: string;
@@ -47,6 +48,7 @@ export const useSnakeGameStore = create<SnakeGameStore>((set, get) => ({
   snake: INITIAL_SNAKE,
   food: { x: 15, y: 15 },
   direction: Direction.RIGHT,
+  lastMovedDirection: Direction.RIGHT,
   score: 0,
   gameOver: false,
   isPaused: false,
@@ -66,6 +68,7 @@ export const useSnakeGameStore = create<SnakeGameStore>((set, get) => ({
       snake,
       food: generateFood(snake, gridSize),
       direction: Direction.RIGHT,
+      lastMovedDirection: Direction.RIGHT,
       score: 0,
       gameOver: false,
       isPaused: false,
@@ -82,10 +85,10 @@ export const useSnakeGameStore = create<SnakeGameStore>((set, get) => ({
   },
 
   updateDirection: (newDirection: Direction) => {
-    const { direction, gameOver, isPaused } = get();
+    const { direction, lastMovedDirection, gameOver, isPaused } = get();
     if (gameOver || isPaused) return;
 
-    // 防止反向移动
+    // 防止反向移动（以最近一次实际移动方向为基准，避免快速连续按键自撞）
     const opposites = {
       [Direction.UP]: Direction.DOWN,
       [Direction.DOWN]: Direction.UP,
@@ -93,7 +96,7 @@ export const useSnakeGameStore = create<SnakeGameStore>((set, get) => ({
       [Direction.RIGHT]: Direction.LEFT
     };
 
-    if (opposites[newDirection] !== direction) {
+    if (opposites[newDirection] !== lastMovedDirection && opposites[newDirection] !== direction) {
       set({ direction: newDirection });
     }
   },
@@ -146,14 +149,16 @@ export const useSnakeGameStore = create<SnakeGameStore>((set, get) => ({
         foodEaten: get().foodEaten + 1,
         currentCombo: newCombo,
         maxCombo: Math.max(maxCombo, newCombo),
-        totalMoves: get().totalMoves + 1
+        totalMoves: get().totalMoves + 1,
+        lastMovedDirection: direction
       });
     } else {
       newSnake.pop();
       set({
         snake: newSnake,
         currentCombo: 0,
-        totalMoves: get().totalMoves + 1
+        totalMoves: get().totalMoves + 1,
+        lastMovedDirection: direction
       });
     }
   },

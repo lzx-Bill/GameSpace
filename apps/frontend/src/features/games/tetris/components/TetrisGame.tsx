@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
 import { useTetrisGameStore, stopGameLoop, updateGameLoopSpeed } from "../stores";
 import { TetrisCanvas } from "./TetrisCanvas";
 import { GameStats } from "./GameStats";
@@ -9,6 +10,7 @@ import { GameOverModal } from "./GameOverModal";
 import { Difficulty } from "../types";
 
 export const TetrisGame: React.FC = () => {
+  const navigate = useNavigate();
   const {
     startGame,
     pauseGame,
@@ -118,11 +120,21 @@ export const TetrisGame: React.FC = () => {
         animate={{ opacity: 1, y: 0 }}
         className="max-w-6xl w-full"
       >
-        <div className="text-center mb-8">
-          <h1 className="text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-600 mb-2">
-            TETRIS
-          </h1>
-          <p className="text-gray-300">俄罗斯方块 · 游客可直接试玩</p>
+        <div className="flex justify-between items-center mb-6">
+          <div className="text-left">
+            <h1 className="text-4xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-600 mb-1">
+              🧱 俄罗斯方块
+            </h1>
+            <p className="text-gray-300 text-sm">TETRIS · 游客可直接畅玩</p>
+          </div>
+          <motion.button
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            onClick={() => navigate("/games")}
+            className="px-6 py-2 bg-slate-700/50 hover:bg-slate-600/50 text-white rounded-lg border border-purple-500/30 backdrop-blur-sm transition-all"
+          >
+            返回
+          </motion.button>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
