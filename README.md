@@ -29,19 +29,17 @@ The GitHub Pages demo is guest-only. Account sync requires the backend services.
 | Layer | Technology |
 | --- | --- |
 | Frontend | React 18, TypeScript, Vite, Zustand, Tailwind CSS |
-| API | Java 17, Spring Boot 3.2, JWT, Spring Data JPA |
+| Backend & API | Node.js 20+, TypeScript, Hono, JWT, better-sqlite3 |
 | Data | SQLite |
 | Tooling & Harness | Scaffolding CLI, Project Doctor, Agent Rules & Skills |
-| Quality | TypeScript build gate, Maven tests, GitHub Actions |
+| Quality | TypeScript build gate, Vitest tests, GitHub Actions |
 
 ## Run locally
 
-Requirements: Node.js 22+, Java 17+, Maven, and PowerShell.
+Requirements: Node.js 20+ and PowerShell.
 
 ```powershell
 Copy-Item .env.example .env
-[Convert]::ToBase64String([Security.Cryptography.RandomNumberGenerator]::GetBytes(32))
-# Paste the output into JWT_SECRET in .env
 ./start-all.ps1
 ```
 
@@ -54,9 +52,8 @@ Open [http://localhost:3091](http://localhost:3091).
 
 ```text
 Browser :3091
-├── /auth, /api/projects, /api/users → API service :13091
-└── /api/games                       → Games service :13092
-                                             └── SQLite (data/gamespace.db)
+└── /auth, /api/** → Unified TypeScript Backend :13091
+                         └── SQLite (data/gamespace.db)
 ```
 
 The API service owns authentication, users, and projects. The Games service owns game records and validates the same JWT without trusting client-provided user IDs.

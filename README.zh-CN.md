@@ -13,21 +13,20 @@
 ## 项目特点
 
 - 无需账号即可试玩贪吃蛇、俄罗斯方块与 2048 等游戏。
-- 登录后通过 Spring Boot API 自动将战绩与历史记录同步至 SQLite 云端档案。
+- 登录后通过高性能 TypeScript API 自动将战绩与历史记录同步至 SQLite 档案。
 - **模块化游戏插件体系 (Plugin Architecture)**：通过统一的 `GameContainer` 与 `GameManifest` 极速接入新游戏。
+- **全栈 TypeScript 极速架构**：Hono + better-sqlite3 模块化单体，内存占用仅 ~26MB，毫秒级启动。
 - **AI Agent 开发 Harness**：内置自动化脚手架 (`npm run game:new`) 与一键体检门禁 (`npm run doctor`)。
-- React + TypeScript 前端、Java 17 后端、SQLite (JPA) 数据库。
+- React + TypeScript + Tailwind 前端，SQLite 高性能数据库。
 
 GitHub Pages 仅提供游客试玩；账号和成绩同步需要本地后端服务。
 
 ## 本地启动
 
-需要 Node.js 22+、Java 17+、Maven 和 PowerShell（无需额外安装或运行数据库服务）。
+只需 Node.js 20+（无需额外安装 Java、Maven 或外部数据库服务）。
 
 ```powershell
 Copy-Item .env.example .env
-[Convert]::ToBase64String([Security.Cryptography.RandomNumberGenerator]::GetBytes(32))
-# 将输出填写到 .env 的 JWT_SECRET
 ./start-all.ps1
 ```
 

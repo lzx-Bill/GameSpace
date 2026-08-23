@@ -68,7 +68,7 @@ export const myGameManifest: GameManifest = {
 - **通用游戏**：直接调用通用的 `POST /api/games/records`（通过 `useGameScoreSync` 自动处理）。
   - 基础字段：`gameType`, `score`, `duration`, `extraData`。
   - 0 行后端代码即可直接支持排行榜与个人战绩档案！
-- **复杂游戏**：若需专属详情（如录像回放、蛇身详情表），在 `apps/backend/games/src/main/java/com/gamespace/games/<gameName>/` 实现专用服务，并在 `manifest.ts` 中配置 `customScoreSaver`。
+- **复杂游戏**：若需专属详情（如录像回放、蛇身详情表），在 `apps/backend/src/modules/<gameName>/` 实现专用服务，并在 `manifest.ts` 中配置 `customScoreSaver`。
 
 ---
 
