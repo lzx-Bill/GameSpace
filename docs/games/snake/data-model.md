@@ -210,16 +210,15 @@ ORDER BY max_combo DESC LIMIT 10;
 
 ## 数据校验
 
-### 后端校验（Spring Validation）
+### 后端校验（TypeScript）
 
-```java
-@NotNull(message = "Score cannot be null")
-@Min(value = 0, message = "Score must be non-negative")
-private Integer score;
-
-@NotNull(message = "Final length cannot be null")
-@Min(value = 1, message = "Final length must be at least 1")
-private Integer finalLength;
+```typescript
+if (typeof body.score !== "number" || body.score < 0) {
+  return c.json({ error: "VALIDATION_FAILED", message: "Score must be non-negative" }, 400);
+}
+if (typeof body.finalLength !== "number" || body.finalLength < 1) {
+  return c.json({ error: "VALIDATION_FAILED", message: "Final length must be at least 1" }, 400);
+}
 ```
 
 ### 前端校验（TypeScript）

@@ -1,161 +1,35 @@
-# 后端重构说明
+# 后端轻量化与模块化重构说明
 
-## 重构内容
+## 重构目标与演进
 
-将原来的 **每个游戏一个独立 Maven 模块** 的设计改为 **所有游戏统一放在一个 `games` 模块** 的设计。
+为了彻底解决双 Java Spring Boot 带来的高内存占用（~1GB）与冷启动缓慢（15s+）问题，GameSpace 进行了全栈同构轻量化改造，演进为 **TypeScript + Hono + better-sqlite3** 的轻量级模块化单体架构。
 
-## 重构前的结构
-
-```
-apps/backend/
-├── pom.xml
-├── api-gateway/
-├── game-core/
-├── shared/
-└── games/
-    └── snake/              # 独立的 Maven 模块
-        ├── pom.xml
-        └── src/main/java/com/gamespace/snake/
-```
-
-**问题**：
-- 每个游戏都要创建独立的 Maven 模块
-- 父 pom.xml 需要逐个添加 `<module>`
-- 依赖管理复杂
-- 构建时间增加
-
-## 重构后的结构
+## 最终架构结构
 
 ```
 apps/backend/
-├── pom.xml               # 父 POM，包含 api-gateway 和 games 模块
-├── api-gateway/          # 用户鉴权与项目服务
-└── games/                # 统一的游戏模块
-    ├── pom.xml          # 游戏模块 POM
-    └── src/main/java/com/gamespace/games/
-        ├── snake/       # 贪吃蛇游戏（子包）
-        │   ├── controller/
-        │   ├── service/
-        │   ├── repository/
-        │   ├── model/
-        │   └── dto/
-        └── [future-game]/  # 未来的游戏
+├── package.json              # 后端单包管理与脚本
+├── tsconfig.json             # TypeScript 配置 (NodeNext)
+├── vitest.config.ts          # 极速单元测试配置
+└── src/
+    ├── config/               # 环境变量与 JWT 密钥解析
+    ├── db/                   # SQLite 数据库与 schema.sql 初始化 (WAL 模式)
+    ├── middleware/           # JWT 鉴权与全局异常拦截中间件
+    ├── modules/              # 业务子域模块
+    │   ├── auth/             # 注册、登录、BCrypt 密码哈希
+    │   ├── users/            # 个人中心资料查询与更新
+    │   ├── projects/         # 看板 Plan CRUD 与标签管理
+    │   ├── games/            # 通用战绩上报、分页列表与游玩聚合统计
+    │   └── snake/            # 贪吃蛇专属战绩与难度分析
+    ├── app.ts                # Hono 路由与中间件挂载
+    ├── server.ts             # 服务启动入口 (Port: 13091)
+    └── tests/                # 单元测试集
 ```
 
-**优势**：
-- ✅ 所有游戏共享一个 Maven 模块
-- ✅ 添加新游戏只需创建新包，无需修改 pom.xml
-- ✅ 依赖管理统一，只在 games/pom.xml 中定义
-- ✅ 构建更快，减少模块数量
-- ✅ 游戏间可以共享代码（在 games 模块内）
+## 核心收益
 
-## 包命名规范
-
-所有游戏按以下结构组织：
-
-```
-com.gamespace.games.{game-name}/
-├── controller/      # REST 控制器
-├── service/         # 业务逻辑
-├── repository/      # 数据访问
-├── model/          # 实体模型
-└── dto/            # 数据传输对象
-```
-
-示例：
-- `com.gamespace.games.snake.*` - 贪吃蛇
-- `com.gamespace.games.tetris.*` - 俄罗斯方块（未来）
-- `com.gamespace.games.puzzle.*` - 拼图游戏（未来）
-
-## Maven 配置
-
-### 父 POM (apps/backend/pom.xml)
-
-```xml
-<modules>
-  <module>api-gateway</module>
-  <module>games</module>  <!-- 统一的游戏模块 -->
-</modules>
-```
-
-### Games 模块 POM (apps/backend/games/pom.xml)
-
-```xml
-<parent>
-  <groupId>com.gamespace</groupId>
-  <artifactId>backend</artifactId>
-  <version>0.0.1-SNAPSHOT</version>
-</parent>
-
-<artifactId>games</artifactId>
-<packaging>jar</packaging>
-
-<dependencies>
-  <!-- Spring Boot & JPA 依赖 -->
-</dependencies>
-```
-
-## 添加新游戏流程
-
-### 旧方式（重构前）
-1. 创建 `apps/backend/games/{game-name}/` 目录
-2. 创建 `pom.xml` 配置 Maven 模块
-3. 在父 `pom.xml` 添加 `<module>games/{game-name}</module>`
-4. 创建 Java 代码
-5. 配置依赖关系
-
-### 新方式（重构后）
-1. 创建 `apps/backend/games/src/main/java/com/gamespace/games/{game-name}/` 包
-2. 创建 Java 代码（controller, service, model, dto, repository）
-3. **完成！无需修改任何 POM 文件**
-
-## 文档更新
-
-已更新以下文档以反映新结构：
-- [docs/games/snake/README.md](../../games/snake/README.md)
-- [docs/games/snake/DEVELOPMENT_SUMMARY.md](../../games/snake/DEVELOPMENT_SUMMARY.md)
-
-## 代码示例
-
-### 控制器示例
-
-```java
-package com.gamespace.games.snake.controller;
-
-@RestController
-@RequestMapping("/api/games/snake")
-public class SnakeGameController {
-    // ...
-}
-```
-
-### 服务示例
-
-```java
-package com.gamespace.games.snake.service;
-
-@Service
-public class SnakeGameService {
-    // ...
-}
-```
-
-## 注意事项
-
-1. **包名规范**：所有游戏必须使用 `com.gamespace.games.{game-name}` 作为根包
-2. **依赖注入**：所有游戏的 Bean 都在同一个模块中，可以相互注入
-3. **数据库表**：每个游戏使用独立的详情表（如 `snake_details`）
-4. **API 路径**：统一使用 `/api/games/{game-name}/` 前缀
-
-## 迁移清单
-
-- [x] 创建统一的 `games` 模块
-- [x] 迁移 `snake` 游戏代码到新包结构
-- [x] 更新父 `pom.xml`
-- [x] 删除旧的 `games/snake` 独立模块
-- [x] 更新相关文档
-
----
-
-**重构完成时间**：2026-01-26  
-**重构原因**：简化项目结构，降低维护成本
+1. **极致轻量**：常驻内存从 ~1GB 直降至 **~26MB**（减少 97% 以上）；
+2. **极速冷启动**：从 15s+ 缩短至 **<60ms**；
+3. **极简开发流**：无需安装 JDK 17、Maven 或独立数据库进程，Node.js 20+ 一栈到底；
+4. **前后端类型打通**：前后端共享 TypeScript DTO 与类型契约；
+5. **门禁与自动化**：与 Agent Doctor Harness (`npm run doctor`) 深度集成，全量单元测试耗时仅 ~400ms。
