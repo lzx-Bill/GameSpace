@@ -44,12 +44,12 @@ try {
   hasErrors = true;
 }
 
-// 3. 检查后端构建与单元测试 (Maven + SQLite)
-console.log("\n🔍 [3/4] 执行后端多模块测试 (mvn test)...");
+// 3. 检查后端构建与单元测试 (TypeScript + Vitest + SQLite)
+console.log("\n🔍 [3/4] 执行后端全栈 TypeScript 单元测试 (npm test)...");
 try {
   const backendDir = path.join(rootDir, "apps", "backend");
-  execSync("mvn test", { cwd: backendDir, stdio: "inherit" });
-  console.log("  ✓ 后端模块 (api-gateway, games) 编译与单元测试全部通过");
+  execSync("npm test", { cwd: backendDir, stdio: "inherit" });
+  console.log("  ✓ 后端模块 (Auth, Users, Projects, Games, Snake) 单元测试全部通过");
 } catch (err) {
   console.error("  ❌ 后端测试执行失败！");
   hasErrors = true;
@@ -71,7 +71,7 @@ try {
     const stats = fs.statSync(dbPath);
     console.log(`  ✓ 发现 SQLite 数据库文件: gamespace.db (${(stats.size / 1024).toFixed(1)} KB)`);
   } else {
-    console.log("  ℹ️ gamespace.db 将在服务启动时由 JPA 自动生成");
+    console.log("  ℹ️ gamespace.db 将在服务启动时自动初始化生成");
   }
 } catch (err) {
   console.error("  ❌ SQLite 检查失败:", err.message);

@@ -5,6 +5,9 @@
   "description": "A playable, extensible open-source web arcade and game platform",
   "scripts": {
     "dev": "npm --prefix apps/frontend run dev",
+    "dev:backend": "npm --prefix apps/backend run dev",
+    "start:backend": "npm --prefix apps/backend run start",
+    "test:backend": "npm --prefix apps/backend run test",
     "build": "npm --prefix apps/frontend run build",
     "doctor": "node scripts/verify-project.mjs",
     "game:new": "node scripts/scaffold-game.mjs"
@@ -13,7 +16,8 @@
     "arcade",
     "games",
     "react",
-    "spring-boot",
+    "typescript",
+    "hono",
     "sqlite"
   ],
   "author": "GameSpace Team",

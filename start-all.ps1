@@ -6,14 +6,9 @@ $ErrorActionPreference = "Stop"
 # 定义服务配置
 $services = @(
     @{
-        Name = "API Gateway"
+        Name = "TypeScript Backend"
         Port = 13091
         Script = "start-backend.ps1"
-    },
-    @{
-        Name = "Games Service"
-        Port = 13092
-        Script = "start-games.ps1"
     },
     @{
         Name = "Frontend"
@@ -23,7 +18,7 @@ $services = @(
 )
 
 Write-Host "========================================" -ForegroundColor Cyan
-Write-Host "GamesSpace - 启动所有服务" -ForegroundColor Cyan
+Write-Host "GamesSpace - 全栈极速启动" -ForegroundColor Cyan
 Write-Host "========================================" -ForegroundColor Cyan
 Write-Host ""
 
@@ -80,8 +75,8 @@ if ($occupiedPorts.Count -gt 0) {
             }
         }
         Write-Host ""
-        Write-Host "等待 3 秒..." -ForegroundColor Gray
-        Start-Sleep -Seconds 3
+        Write-Host "等待 2 秒..." -ForegroundColor Gray
+        Start-Sleep -Seconds 2
     } else {
         Write-Host ""
         Write-Host "启动已取消。" -ForegroundColor Yellow
@@ -111,16 +106,13 @@ foreach ($service in $services) {
         Write-Host "    X 启动失败: $_" -ForegroundColor Red
     }
     
-    # 等待一段时间让服务启动
-    if ($service.Name -ne "Frontend") {
-        Write-Host "    等待 8 秒..." -ForegroundColor Gray
-        Start-Sleep -Seconds 8
-    }
+    # 极速等待
+    Start-Sleep -Seconds 2
 }
 
 Write-Host ""
-Write-Host "  等待 10 秒让 Frontend 完成启动..." -ForegroundColor Gray
-Start-Sleep -Seconds 10
+Write-Host "  等待 3 秒让服务就绪..." -ForegroundColor Gray
+Start-Sleep -Seconds 3
 
 # 步骤 3: 验证服务启动状态
 Write-Host ""
@@ -180,16 +172,15 @@ if ($failCount -gt 0) {
     Write-Host ""
     Write-Host "故障排查:" -ForegroundColor Yellow
     Write-Host "  1. 检查各个服务窗口的错误日志" -ForegroundColor Gray
-    Write-Host "  2. 确认 .env 配置文件已正确创建并配置 JWT_SECRET" -ForegroundColor Gray
+    Write-Host "  2. 确认 .env 配置文件已正确创建" -ForegroundColor Gray
     Write-Host "  3. 运行 .\stop-all.ps1 停止所有服务后重试" -ForegroundColor Gray
 }
 
 Write-Host ""
 if ($successCount -eq $services.Count) {
     Write-Host "服务地址:" -ForegroundColor Yellow
-    Write-Host "  - Frontend:      http://localhost:3091" -ForegroundColor Gray
-    Write-Host "  - API Gateway:   http://localhost:13091" -ForegroundColor Gray
-    Write-Host "  - Games Service: http://localhost:13092" -ForegroundColor Gray
+    Write-Host "  - Frontend: http://localhost:3091" -ForegroundColor Gray
+    Write-Host "  - Backend:  http://localhost:13091" -ForegroundColor Gray
     Write-Host ""
     Write-Host "所有服务启动成功!" -ForegroundColor Green
 } else {

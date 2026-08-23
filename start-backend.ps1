@@ -1,4 +1,4 @@
-# API Gateway Startup Script
+# GamesSpace TypeScript Backend Startup Script
 # Port: 13091
 
 $port = 13091
@@ -14,13 +14,13 @@ if ($connections) {
             Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue
         }
     }
-    Start-Sleep -Seconds 2
+    Start-Sleep -Seconds 1
     Write-Host "Port cleared" -ForegroundColor Green
 }
 
-Write-Host "Starting API Gateway (Port 13091)..." -ForegroundColor Cyan
+Write-Host "Starting GameSpace TypeScript Backend (Port 13091)..." -ForegroundColor Cyan
 Write-Host ""
 
 . "$PSScriptRoot\scripts\load-env.ps1"
-Set-Location "$PSScriptRoot\apps\backend\api-gateway"
-mvn spring-boot:run
+Set-Location "$PSScriptRoot\apps\backend"
+npm run dev
