@@ -12,3 +12,14 @@ Get-Content $envFile | ForEach-Object {
 if (-not $env:JWT_SECRET -or $env:JWT_SECRET -like 'replace-*') {
     throw "JWT_SECRET must be replaced with a Base64-encoded 32-byte secret."
 }
+
+$projectRoot = Split-Path $PSScriptRoot -Parent
+$dataDir = Join-Path $projectRoot "data"
+if (-not (Test-Path $dataDir)) {
+    New-Item -ItemType Directory -Path $dataDir -Force | Out-Null
+}
+
+$defaultDbPath = (Join-Path $dataDir "gamespace.db").Replace("\", "/")
+if (-not $env:SQLITE_DB_PATH) {
+    [Environment]::SetEnvironmentVariable("SQLITE_DB_PATH", $defaultDbPath, "Process")
+}

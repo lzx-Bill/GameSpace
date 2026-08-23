@@ -24,7 +24,7 @@
 
 ### 后端模块
 
-- **技术栈**：Spring Boot + MongoDB
+- **技术栈**：Spring Boot + SQLite (Spring Data JPA)
 - **路径**：`apps/backend/games/src/main/java/com/gamespace/games/snake/`
 
 ## 目录结构

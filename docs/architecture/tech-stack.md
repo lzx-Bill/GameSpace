@@ -3,7 +3,7 @@
 ## Backend
 - Java 17
 - Spring Boot 3.x
-- MongoDB
+- SQLite (Spring Data JPA)
 
 ## Frontend
 - React 18

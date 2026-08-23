@@ -1,13 +1,18 @@
 package com.gamespace.games.snake.model;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+import jakarta.persistence.Embedded;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Index;
+import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.mapping.Document;
-
-import java.util.List;
 
 /**
  * 贪吃蛇游戏详情数据模型
@@ -17,15 +22,22 @@ import java.util.List;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@Document(collection = "snake_details")
+@Entity
+@Table(name = "snake_details", indexes = {
+    @Index(name = "idx_snake_record_id", columnList = "recordId", unique = true),
+    @Index(name = "idx_snake_difficulty", columnList = "difficulty"),
+    @Index(name = "idx_snake_end_reason", columnList = "endReason")
+})
 public class SnakeGameDetail {
     
     @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
     private String id;
     
     /**
      * 关联的游戏记录ID
      */
+    @Column(nullable = false, unique = true)
     private String recordId;
     
     /**
@@ -56,6 +68,7 @@ public class SnakeGameDetail {
     /**
      * 蛇的最终位置（头部坐标）
      */
+    @Embedded
     private Position finalHeadPosition;
     
     /**
@@ -72,8 +85,11 @@ public class SnakeGameDetail {
     @Builder
     @NoArgsConstructor
     @AllArgsConstructor
+    @Embeddable
     public static class Position {
+        @Column(name = "head_x")
         private Integer x;
+        @Column(name = "head_y")
         private Integer y;
     }
 }

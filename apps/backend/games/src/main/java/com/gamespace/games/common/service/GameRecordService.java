@@ -8,10 +8,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.mongodb.core.MongoTemplate;
-import org.springframework.data.mongodb.core.aggregation.Aggregation;
-import org.springframework.data.mongodb.core.aggregation.AggregationResults;
-import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -27,7 +23,6 @@ import java.util.List;
 public class GameRecordService {
     
     private final GameRecordRepository gameRecordRepository;
-    private final MongoTemplate mongoTemplate;
     
     @Transactional
     public GameRecord createGameRecord(String userId, String gameType, Integer score, Long duration) {
@@ -71,27 +66,7 @@ public class GameRecordService {
      * 获取用户玩过的游戏列表（聚合）
      */
     public List<PlayedGameInfo> getUserPlayedGames(String userId) {
-        Aggregation aggregation = Aggregation.newAggregation(
-            Aggregation.match(Criteria.where("userId").is(userId)),
-            Aggregation.group("gameType")
-                .max("score").as("bestScore")
-                .count().as("totalPlays")
-                .sum("duration").as("totalDuration")
-                .max("playedAt").as("lastPlayedAt"),
-            Aggregation.project()
-                .and("_id").as("gameType")
-                .and("bestScore").as("bestScore")
-                .and("totalPlays").as("totalPlays")
-                .and("totalDuration").as("totalDuration")
-                .and("lastPlayedAt").as("lastPlayedAt"),
-            Aggregation.sort(org.springframework.data.domain.Sort.by(
-                org.springframework.data.domain.Sort.Direction.DESC, "lastPlayedAt"))
-        );
-        
-        AggregationResults<PlayedGameInfo> results = mongoTemplate.aggregate(
-            aggregation, "game_records", PlayedGameInfo.class);
-        
-        return results.getMappedResults();
+        return gameRecordRepository.findUserPlayedGames(userId);
     }
     
     /**
@@ -130,4 +105,3 @@ public class GameRecordService {
             .build();
     }
 }
-

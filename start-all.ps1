@@ -180,9 +180,8 @@ if ($failCount -gt 0) {
     Write-Host ""
     Write-Host "故障排查:" -ForegroundColor Yellow
     Write-Host "  1. 检查各个服务窗口的错误日志" -ForegroundColor Gray
-    Write-Host "  2. 确认 MongoDB 正在运行: docker-compose up -d mongo" -ForegroundColor Gray
-    Write-Host "  3. 查看详细文档: PORT_CONFLICT_FIX.md" -ForegroundColor Gray
-    Write-Host "  4. 运行 .\stop-all.ps1 停止所有服务后重试" -ForegroundColor Gray
+    Write-Host "  2. 确认 .env 配置文件已正确创建并配置 JWT_SECRET" -ForegroundColor Gray
+    Write-Host "  3. 运行 .\stop-all.ps1 停止所有服务后重试" -ForegroundColor Gray
 }
 
 Write-Host ""

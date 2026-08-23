@@ -1,16 +1,18 @@
 package com.gamespace.games.common.model;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Index;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.PreUpdate;
+import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.springframework.data.annotation.CreatedDate;
-import org.springframework.data.annotation.Id;
-import org.springframework.data.annotation.LastModifiedDate;
-import org.springframework.data.mongodb.core.index.CompoundIndex;
-import org.springframework.data.mongodb.core.index.CompoundIndexes;
-import org.springframework.data.mongodb.core.index.Indexed;
-import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.LocalDateTime;
 
@@ -21,32 +23,46 @@ import java.time.LocalDateTime;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@Document(collection = "game_records")
-@CompoundIndexes({
-    @CompoundIndex(name = "user_played_idx", def = "{'userId': 1, 'playedAt': -1}"),
-    @CompoundIndex(name = "game_score_idx", def = "{'gameType': 1, 'score': -1}")
+@Entity
+@Table(name = "game_records", indexes = {
+    @Index(name = "user_played_idx", columnList = "userId, playedAt"),
+    @Index(name = "game_score_idx", columnList = "gameType, score")
 })
 public class GameRecord {
     
     @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
     private String id;
     
-    @Indexed
+    @Column(nullable = false)
     private String userId;
     
-    @Indexed
+    @Column(nullable = false)
     private String gameType;
     
     private Integer score;
     
     private Long duration;
     
-    @Indexed
     private LocalDateTime playedAt;
     
-    @CreatedDate
     private LocalDateTime createdAt;
     
-    @LastModifiedDate
     private LocalDateTime updatedAt;
+
+    @PrePersist
+    protected void onCreate() {
+        if (playedAt == null) {
+            playedAt = LocalDateTime.now();
+        }
+        if (createdAt == null) {
+            createdAt = LocalDateTime.now();
+        }
+        updatedAt = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        updatedAt = LocalDateTime.now();
+    }
 }

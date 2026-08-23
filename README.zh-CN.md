@@ -15,13 +15,13 @@
 - 无需账号即可试玩贪吃蛇和俄罗斯方块。
 - 登录后通过 Spring Boot API 同步贪吃蛇成绩与历史记录。
 - 使用清晰的前端功能模块快速接入新游戏。
-- React + TypeScript 前端、Java 17 后端、MongoDB 数据库。
+- React + TypeScript 前端、Java 17 后端、SQLite (JPA) 数据库。
 
 GitHub Pages 仅提供游客试玩；账号和成绩同步需要本地后端服务。
 
 ## 本地启动
 
-需要 Node.js 22+、Java 17+、Maven、MongoDB 和 PowerShell。
+需要 Node.js 22+、Java 17+、Maven 和 PowerShell（无需额外安装或运行数据库服务）。
 
 ```powershell
 Copy-Item .env.example .env

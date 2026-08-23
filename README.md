@@ -28,13 +28,13 @@ The GitHub Pages demo is guest-only. Account sync requires the backend services.
 | Layer | Technology |
 | --- | --- |
 | Frontend | React 18, TypeScript, Vite, Zustand, Tailwind CSS |
-| API | Java 17, Spring Boot 3.2, JWT |
-| Data | MongoDB |
+| API | Java 17, Spring Boot 3.2, JWT, Spring Data JPA |
+| Data | SQLite |
 | Quality | TypeScript build gate, Maven tests, GitHub Actions |
 
 ## Run locally
 
-Requirements: Node.js 22+, Java 17+, Maven, MongoDB, and PowerShell.
+Requirements: Node.js 22+, Java 17+, Maven, and PowerShell.
 
 ```powershell
 Copy-Item .env.example .env
@@ -51,7 +51,7 @@ Open [http://localhost:3091](http://localhost:3091). For manual startup commands
 Browser :3091
 ├── /auth, /api/projects, /api/users → API service :13091
 └── /api/games                       → Games service :13092
-                                             └── MongoDB
+                                             └── SQLite (data/gamespace.db)
 ```
 
 The API service owns authentication, users, and projects. The Games service owns game records and validates the same JWT without trusting client-provided user IDs.

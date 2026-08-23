@@ -9,8 +9,6 @@
 
   <modules>
     <module>api-gateway</module>
-    <module>game-core</module>
-    <module>shared</module>
     <module>games</module>
   </modules>
 

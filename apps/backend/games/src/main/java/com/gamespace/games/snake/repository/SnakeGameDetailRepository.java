@@ -1,15 +1,14 @@
 package com.gamespace.games.snake.repository;
 
 import com.gamespace.games.snake.model.SnakeGameDetail;
-import org.springframework.data.mongodb.repository.MongoRepository;
-import org.springframework.data.mongodb.repository.Query;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
 
 @Repository
-public interface SnakeGameDetailRepository extends MongoRepository<SnakeGameDetail, String> {
+public interface SnakeGameDetailRepository extends JpaRepository<SnakeGameDetail, String> {
     
     /**
      * 根据游戏记录ID查找详情

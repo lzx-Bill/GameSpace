@@ -1,20 +1,32 @@
 package com.gamespace.games.common.model;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.mapping.Document;
+import lombok.NoArgsConstructor;
 
 import java.time.Instant;
 
 /**
- * 用户信息模型（只读，从 users 集合读取）
+ * 用户信息模型（从 users 表读取）
  */
 @Data
-@Document(collection = "users")
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+@Entity
+@Table(name = "users")
 public class User {
     @Id
     private String id;
+
+    @Column(unique = true, nullable = false)
     private String username;
+
     private String passwordHash;
     private String nickname;
     private String bio;

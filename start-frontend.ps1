@@ -21,6 +21,6 @@ if ($connections) {
 Write-Host "Starting Frontend (Port 3091)..." -ForegroundColor Cyan
 Write-Host ""
 
-Set-Location "e:\AI\GamesSpace\apps\frontend"
+Set-Location "$PSScriptRoot\apps\frontend"
 npm install
 npm run dev

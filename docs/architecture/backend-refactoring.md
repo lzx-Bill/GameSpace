@@ -28,10 +28,8 @@ apps/backend/
 
 ```
 apps/backend/
-├── pom.xml               # 父 POM，包含 games 模块
-├── api-gateway/
-├── game-core/
-├── shared/
+├── pom.xml               # 父 POM，包含 api-gateway 和 games 模块
+├── api-gateway/          # 用户鉴权与项目服务
 └── games/                # 统一的游戏模块
     ├── pom.xml          # 游戏模块 POM
     └── src/main/java/com/gamespace/games/
@@ -76,8 +74,6 @@ com.gamespace.games.{game-name}/
 ```xml
 <modules>
   <module>api-gateway</module>
-  <module>game-core</module>
-  <module>shared</module>
   <module>games</module>  <!-- 统一的游戏模块 -->
 </modules>
 ```
@@ -95,15 +91,7 @@ com.gamespace.games.{game-name}/
 <packaging>jar</packaging>
 
 <dependencies>
-  <dependency>
-    <groupId>com.gamespace</groupId>
-    <artifactId>game-core</artifactId>
-  </dependency>
-  <dependency>
-    <groupId>com.gamespace</groupId>
-    <artifactId>shared</artifactId>
-  </dependency>
-  <!-- Spring Boot 依赖 -->
+  <!-- Spring Boot & JPA 依赖 -->
 </dependencies>
 ```
 
@@ -156,7 +144,7 @@ public class SnakeGameService {
 
 1. **包名规范**：所有游戏必须使用 `com.gamespace.games.{game-name}` 作为根包
 2. **依赖注入**：所有游戏的 Bean 都在同一个模块中，可以相互注入
-3. **MongoDB 集合**：每个游戏使用独立的集合名（如 `snake_details`）
+3. **数据库表**：每个游戏使用独立的详情表（如 `snake_details`）
 4. **API 路径**：统一使用 `/api/games/{game-name}/` 前缀
 
 ## 迁移清单

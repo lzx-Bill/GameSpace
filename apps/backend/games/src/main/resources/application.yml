@@ -2,10 +2,18 @@ server:
   port: 13092
 
 spring:
-  data:
-    mongodb:
-      uri: ${MONGO_URI:mongodb://localhost:27017}
-      database: ${MONGO_DATABASE:gamespace}
+  datasource:
+    url: ${DATASOURCE_URL:jdbc:sqlite:${SQLITE_DB_PATH:../../data/gamespace.db}}
+    driver-class-name: org.sqlite.JDBC
+    hikari:
+      maximum-pool-size: 5
+      connection-timeout: 30000
+  jpa:
+    database-platform: org.hibernate.community.dialect.SQLiteDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    open-in-view: false
 
 app:
   jwt:
