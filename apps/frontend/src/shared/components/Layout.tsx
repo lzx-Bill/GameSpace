@@ -13,7 +13,7 @@ export const Layout = ({ children }: { children: ReactNode }) => (
         </Link>
         <nav className="flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2 py-1 text-xs text-white/70 shadow-glow sm:text-sm">
           <Link to="/" className="rounded-full px-3 py-1 transition hover:bg-white/10 hover:text-white sm:px-4">游戏大厅</Link>
-          <Link to="/projects" className="hidden rounded-full px-4 py-1 transition hover:bg-white/10 hover:text-white sm:block">项目</Link>
+          <Link to="/projects" className="rounded-full px-3 py-1 transition hover:bg-white/10 hover:text-white sm:px-4">项目</Link>
           <Link to="/profile" className="rounded-full px-3 py-1 transition hover:bg-white/10 hover:text-white sm:px-4">个人中心</Link>
         </nav>
       </div>

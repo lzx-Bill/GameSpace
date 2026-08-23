@@ -72,10 +72,13 @@ export const ProfilePage = () => {
   };
 
   const formatDuration = (seconds: number) => {
+    if (seconds <= 0) return "0秒";
     const hours = Math.floor(seconds / 3600);
     const mins = Math.floor((seconds % 3600) / 60);
+    const secs = seconds % 60;
     if (hours > 0) return `${hours}小时${mins}分钟`;
-    return `${mins}分钟`;
+    if (mins > 0) return `${mins}分${secs > 0 ? `${secs}秒` : ""}`;
+    return `${secs}秒`;
   };
 
   // 分页逻辑

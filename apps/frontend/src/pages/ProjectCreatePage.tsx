@@ -20,7 +20,7 @@ export const ProjectCreatePage = () => {
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
     await mutateAsync({ name, description, status, coverId: defaultCoverId, tags });
-    navigate("/");
+    navigate("/projects");
   };
 
   return (

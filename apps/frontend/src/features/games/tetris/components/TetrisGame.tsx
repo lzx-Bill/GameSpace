@@ -8,6 +8,8 @@ import { GameControls } from "./GameControls";
 import { GameSettings } from "./GameSettings";
 import { GameOverModal } from "./GameOverModal";
 import { Difficulty } from "../types";
+import { useGameScoreSync } from "../../framework";
+import { tetrisManifest } from "../manifest";
 
 export const TetrisGame: React.FC = () => {
   const navigate = useNavigate();
@@ -26,8 +28,16 @@ export const TetrisGame: React.FC = () => {
     isPaused,
     isPlaying,
     dropSpeed,
-    score
+    score,
+    level,
+    lines,
+    totalPieces,
+    maxCombo,
+    tSpins
   } = useTetrisGameStore();
+
+  const { syncScore, isSaving, lastSyncResult } = useGameScoreSync(tetrisManifest);
+  const [startTime, setStartTime] = useState<number | null>(null);
 
   const [showSettings, setShowSettings] = useState(false);
   const [showGameOver, setShowGameOver] = useState(false);
@@ -48,6 +58,12 @@ export const TetrisGame: React.FC = () => {
     if (gameOver) {
       setShowGameOver(true);
       stopGameLoop();
+      const duration = startTime ? Math.floor((Date.now() - startTime) / 1000) : 0;
+      syncScore({
+        score,
+        duration,
+        extraData: { level, lines, totalPieces, maxCombo, tSpins }
+      }).catch(console.error);
     }
   }, [gameOver]);
 
@@ -101,12 +117,12 @@ export const TetrisGame: React.FC = () => {
   const handleStartGame = () => {
     resetGame();
     startGame();
+    setStartTime(Date.now());
     setShowGameOver(false);
   };
 
   const handleRestart = () => {
     handleStartGame();
-    setShowGameOver(false);
   };
 
   const handleSettingsChange = (difficulty: Difficulty) => {
@@ -207,6 +223,8 @@ export const TetrisGame: React.FC = () => {
         onClose={() => setShowGameOver(false)}
         onRestart={handleRestart}
         score={score}
+        syncResult={lastSyncResult}
+        isSavingScore={isSaving}
       />
     </div>
   );
