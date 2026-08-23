@@ -12,9 +12,10 @@
 
 ## 项目特点
 
-- 无需账号即可试玩贪吃蛇和俄罗斯方块。
-- 登录后通过 Spring Boot API 同步贪吃蛇成绩与历史记录。
-- 使用清晰的前端功能模块快速接入新游戏。
+- 无需账号即可试玩贪吃蛇、俄罗斯方块与 2048 等游戏。
+- 登录后通过 Spring Boot API 自动将战绩与历史记录同步至 SQLite 云端档案。
+- **模块化游戏插件体系 (Plugin Architecture)**：通过统一的 `GameContainer` 与 `GameManifest` 极速接入新游戏。
+- **AI Agent 开发 Harness**：内置自动化脚手架 (`npm run game:new`) 与一键体检门禁 (`npm run doctor`)。
 - React + TypeScript 前端、Java 17 后端、SQLite (JPA) 数据库。
 
 GitHub Pages 仅提供游客试玩；账号和成绩同步需要本地后端服务。
@@ -30,7 +31,11 @@ Copy-Item .env.example .env
 ./start-all.ps1
 ```
 
-浏览器打开 [http://localhost:3091](http://localhost:3091)。新增游戏请阅读 [`docs/development/adding-new-game.md`](docs/development/adding-new-game.md)，参与贡献请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。
+浏览器打开 [http://localhost:3091](http://localhost:3091)。
+- 新增游戏命令：`npm run game:new -- --id <id> --name "<游戏名称>"`
+- 项目体检诊断：`npm run doctor`
+- Agent 工作指南：阅读 [AGENTS.md](AGENTS.md)
+- 参与贡献请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 路线图
 

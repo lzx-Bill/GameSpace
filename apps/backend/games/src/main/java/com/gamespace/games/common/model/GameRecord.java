@@ -44,6 +44,9 @@ public class GameRecord {
     
     private Long duration;
     
+    @Column(columnDefinition = "TEXT")
+    private String extraData;
+    
     private LocalDateTime playedAt;
     
     private LocalDateTime createdAt;

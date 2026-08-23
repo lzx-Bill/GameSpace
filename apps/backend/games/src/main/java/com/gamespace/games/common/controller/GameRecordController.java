@@ -23,6 +23,17 @@ public class GameRecordController {
     private final GameRecordService gameRecordService;
     
     /**
+     * 提交通用游戏记录（开箱即用，支持任意新游戏）
+     */
+    @PostMapping("/records")
+    public ResponseEntity<GameRecord> submitGameRecord(
+        @jakarta.validation.Valid @RequestBody com.gamespace.games.common.dto.SubmitGameRecordRequest request
+    ) {
+        String userId = SecurityUtils.getCurrentUserId();
+        return ResponseEntity.ok(gameRecordService.saveGenericGameRecord(userId, request));
+    }
+
+    /**
      * 获取用户的游戏记录（分页）
      */
     @GetMapping("/records")

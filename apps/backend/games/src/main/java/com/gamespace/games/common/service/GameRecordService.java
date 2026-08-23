@@ -26,14 +26,20 @@ public class GameRecordService {
     
     @Transactional
     public GameRecord createGameRecord(String userId, String gameType, Integer score, Long duration) {
+        return createGameRecord(userId, gameType, score, duration, null);
+    }
+
+    @Transactional
+    public GameRecord createGameRecord(String userId, String gameType, Integer score, Long duration, String extraData) {
         log.info("创建游戏记录 - userId: {}, gameType: {}, score: {}, duration: {}秒", 
             userId, gameType, score, duration);
         
         GameRecord record = GameRecord.builder()
             .userId(userId)
-            .gameType(gameType)
+            .gameType(gameType.toUpperCase())
             .score(score)
             .duration(duration)
+            .extraData(extraData)
             .playedAt(LocalDateTime.now())
             .build();
         
@@ -42,6 +48,11 @@ public class GameRecordService {
             saved.getId(), userId, gameType, score, duration);
         
         return saved;
+    }
+
+    @Transactional
+    public GameRecord saveGenericGameRecord(String userId, com.gamespace.games.common.dto.SubmitGameRecordRequest request) {
+        return createGameRecord(userId, request.getGameType(), request.getScore(), request.getDuration(), request.getExtraData());
     }
     
     /**

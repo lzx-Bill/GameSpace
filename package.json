@@ -1,0 +1,21 @@
+{
+  "name": "gamespace-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A playable, extensible open-source web arcade and game platform",
+  "scripts": {
+    "dev": "npm --prefix apps/frontend run dev",
+    "build": "npm --prefix apps/frontend run build",
+    "doctor": "node scripts/verify-project.mjs",
+    "game:new": "node scripts/scaffold-game.mjs"
+  },
+  "keywords": [
+    "arcade",
+    "games",
+    "react",
+    "spring-boot",
+    "sqlite"
+  ],
+  "author": "GameSpace Team",
+  "license": "MIT"
+}

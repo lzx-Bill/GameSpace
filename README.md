@@ -16,10 +16,11 @@
 
 ## Why GameSpace?
 
-- Play Snake and Tetris immediately—no account required.
-- Sign in to sync Snake scores and game history through the Spring Boot API.
-- Add another browser game through a documented feature-module pattern.
-- Run a typed React frontend and two small Spring Boot services from one repository.
+- Play Snake, Tetris, and 2048 immediately—no account required.
+- Sign in to automatically sync scores and gameplay history to the SQLite database.
+- **Modular Game Plugin Architecture**: Add new browser games in minutes using `GameContainer` and `GameManifest`.
+- **AI Agent Harness**: Built-in scaffolding tool (`npm run game:new`) and comprehensive doctor suite (`npm run doctor`).
+- Run a typed React frontend and two Spring Boot services from one repository.
 
 The GitHub Pages demo is guest-only. Account sync requires the backend services.
 
@@ -30,6 +31,7 @@ The GitHub Pages demo is guest-only. Account sync requires the backend services.
 | Frontend | React 18, TypeScript, Vite, Zustand, Tailwind CSS |
 | API | Java 17, Spring Boot 3.2, JWT, Spring Data JPA |
 | Data | SQLite |
+| Tooling & Harness | Scaffolding CLI, Project Doctor, Agent Rules & Skills |
 | Quality | TypeScript build gate, Maven tests, GitHub Actions |
 
 ## Run locally
@@ -43,7 +45,10 @@ Copy-Item .env.example .env
 ./start-all.ps1
 ```
 
-Open [http://localhost:3091](http://localhost:3091). For manual startup commands, see the comments in `start-backend.ps1`, `start-games.ps1`, and `start-frontend.ps1`.
+Open [http://localhost:3091](http://localhost:3091).
+- Scaffold a new game: `npm run game:new -- --id <id> --name "<Game Name>"`
+- Run health check & doctor: `npm run doctor`
+- AI Agent guide: [AGENTS.md](AGENTS.md)
 
 ## Architecture
 
