@@ -7,8 +7,9 @@ pnpm-debug.log*
 lerna-debug.log*
 *.log
 
-# Frontend
+# Frontend & Backend Builds
 apps/frontend/dist/
+apps/backend/dist/
 apps/frontend/.env
 apps/frontend/.env.local
 apps/frontend/.env.production
