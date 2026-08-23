@@ -53,6 +53,34 @@ function formatProject(db: any, project: any) {
   };
 }
 
+function formatProjectsBatch(db: any, projects: any[]) {
+  if (projects.length === 0) return [];
+  const projectIds = projects.map((p) => p.id);
+  const placeholders = projectIds.map(() => "?").join(",");
+  const tagRows = db
+    .prepare(`SELECT project_id, tag FROM project_tags WHERE project_id IN (${placeholders})`)
+    .all(...projectIds) as { project_id: string; tag: string }[];
+
+  const tagMap = new Map<string, string[]>();
+  for (const r of tagRows) {
+    const list = tagMap.get(r.project_id) || [];
+    list.push(r.tag);
+    tagMap.set(r.project_id, list);
+  }
+
+  return projects.map((p) => ({
+    id: p.id,
+    name: p.name,
+    description: p.description || null,
+    status: p.status,
+    coverId: p.cover_id || "",
+    tags: tagMap.get(p.id) || [],
+    dueDate: p.due_date || null,
+    createdAt: p.created_at,
+    updatedAt: p.updated_at
+  }));
+}
+
 const projectRequestSchema = z.object({
   name: z.string().min(1, "Name is required"),
   description: z.string().max(2000).optional().nullable(),
@@ -66,7 +94,7 @@ const projectRequestSchema = z.object({
 projectsRouter.get("/", (c) => {
   const ownerId = getCurrentUserId(c);
   const status = c.req.query("status");
-  const tag = c.req.query("tag")?.trim().toLowerCase();
+  const tag = c.req.query("tag")?.toLowerCase();
 
   const db = getDb();
   let query = "SELECT * FROM projects WHERE owner_id = ?";
@@ -85,8 +113,7 @@ projectsRouter.get("/", (c) => {
   query += " ORDER BY updated_at DESC";
 
   const rows = db.prepare(query).all(...params) as any[];
-  const formatted = rows.map((r) => formatProject(db, r));
-  return c.json(formatted);
+  return c.json(formatProjectsBatch(db, rows));
 });
 
 // GET /api/projects/stats

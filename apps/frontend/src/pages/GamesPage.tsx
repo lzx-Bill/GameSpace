@@ -1,10 +1,11 @@
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { Layout } from "../shared/components/Layout";
-import { games } from "../config/games";
+import { getAllGames, getGamePath } from "../features/games/registry";
 
 export const GamesPage = () => {
   const navigate = useNavigate();
+  const games = getAllGames();
 
   return (
     <Layout>
@@ -51,7 +52,7 @@ export const GamesPage = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1 }}
               whileHover={{ y: -8, scale: 1.02 }}
-              onClick={() => navigate(game.path)}
+              onClick={() => navigate(getGamePath(game.id))}
               disabled={!game.isAvailable}
               className={`
                 relative rounded-2xl overflow-hidden

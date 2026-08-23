@@ -14,6 +14,13 @@ export const gamesRegistry: GameManifest[] = [
 ];
 
 /**
+ * 获取游戏的访问路径
+ */
+export const getGamePath = (id: string): string => {
+  return `/games/${id.toLowerCase()}`;
+};
+
+/**
  * 获取所有已注册的游戏
  */
 export const getAllGames = (): GameManifest[] => {

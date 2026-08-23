@@ -59,6 +59,7 @@ CREATE INDEX IF NOT EXISTS idx_projects_owner ON projects(owner_id);
 CREATE INDEX IF NOT EXISTS idx_projects_status ON projects(status);
 CREATE INDEX IF NOT EXISTS idx_project_tags_pid ON project_tags(project_id);
 CREATE INDEX IF NOT EXISTS idx_game_records_user_played ON game_records(user_id, played_at);
+CREATE INDEX IF NOT EXISTS idx_game_records_user_type_played ON game_records(user_id, game_type, played_at);
 CREATE INDEX IF NOT EXISTS idx_game_records_type_score ON game_records(game_type, score);
 CREATE INDEX IF NOT EXISTS idx_snake_record_id ON snake_details(record_id);
 CREATE INDEX IF NOT EXISTS idx_snake_difficulty ON snake_details(difficulty);

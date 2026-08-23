@@ -5,7 +5,7 @@ import { getUserProfile, updateUserProfile, getUserPlayedGames, getUserGameStats
 import { EditProfileModal } from "../features/profile/components/EditProfileModal";
 import { GameDetailModal } from "../features/profile/components/GameDetailModal";
 import type { UserProfile, PlayedGameInfo, UserGameStats, UpdateProfileRequest } from "../features/profile/types";
-import { getGameById } from "../config/games";
+import { getGameById } from "../features/games/registry";
 
 export const ProfilePage = () => {
   const [profile, setProfile] = useState<UserProfile | null>(null);

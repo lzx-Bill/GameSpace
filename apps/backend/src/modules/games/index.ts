@@ -72,8 +72,8 @@ gamesRouter.post("/records", async (c) => {
 // GET /api/games/records
 gamesRouter.get("/records", (c) => {
   const userId = getCurrentUserId(c);
-  const page = Math.max(0, parseInt(c.req.query("page") || "0", 10));
-  const size = Math.max(1, parseInt(c.req.query("size") || "10", 10));
+  const page = Math.max(0, parseInt(c.req.query("page") || "0", 10) || 0);
+  const size = Math.min(100, Math.max(1, parseInt(c.req.query("size") || "10", 10) || 10));
   const offset = page * size;
 
   const db = getDb();
@@ -152,8 +152,8 @@ gamesRouter.get("/stats", (c) => {
 gamesRouter.get("/records/:gameType", (c) => {
   const userId = getCurrentUserId(c);
   const gameType = c.req.param("gameType").toUpperCase();
-  const page = Math.max(0, parseInt(c.req.query("page") || "0", 10));
-  const size = Math.max(1, parseInt(c.req.query("size") || "10", 10));
+  const page = Math.max(0, parseInt(c.req.query("page") || "0", 10) || 0);
+  const size = Math.min(100, Math.max(1, parseInt(c.req.query("size") || "10", 10) || 10));
   const offset = page * size;
 
   const db = getDb();

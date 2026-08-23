@@ -2,7 +2,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
 import { getUserGameRecords } from "../api";
 import type { GameRecord, PageResponse } from "../types";
-import { getGameById } from "../../../config/games";
+import { getGameById } from "../../games/registry";
 
 interface GameDetailModalProps {
   isOpen: boolean;
