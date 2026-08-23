@@ -21,7 +21,7 @@ authRouter.post("/register", async (c) => {
   const body = await c.req.json().catch(() => ({}));
   const parsed = registerSchema.safeParse(body);
   if (!parsed.success) {
-    return c.json({ message: parsed.error.errors[0]?.message || "Validation error" }, 400);
+    return c.json({ message: parsed.error.errors[0].message }, 400);
   }
 
   const { username, password } = parsed.data;
@@ -49,7 +49,7 @@ authRouter.post("/login", async (c) => {
   const body = await c.req.json().catch(() => ({}));
   const parsed = loginSchema.safeParse(body);
   if (!parsed.success) {
-    return c.json({ message: parsed.error.errors[0]?.message || "Validation error" }, 400);
+    return c.json({ message: parsed.error.errors[0].message }, 400);
   }
 
   const { username, password } = parsed.data;

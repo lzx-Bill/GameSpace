@@ -42,7 +42,7 @@ usersRouter.put("/profile", async (c) => {
   const body = await c.req.json().catch(() => ({}));
   const parsed = updateProfileSchema.safeParse(body);
   if (!parsed.success) {
-    return c.json({ message: parsed.error.errors[0]?.message || "Validation error" }, 400);
+    return c.json({ message: parsed.error.errors[0].message }, 400);
   }
 
   const db = getDb();

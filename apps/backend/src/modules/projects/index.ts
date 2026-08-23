@@ -11,10 +11,7 @@ projectsRouter.use("/*", authMiddleware);
 const MAX_TAGS = 10;
 const MAX_TAG_LENGTH = 20;
 
-function normalizeTags(tags?: string[]): string[] {
-  if (!tags || !Array.isArray(tags)) {
-    return [];
-  }
+export function normalizeTags(tags: string[] = []): string[] {
   const cleaned: string[] = [];
   for (const tag of tags) {
     if (typeof tag !== "string") continue;
@@ -62,10 +59,11 @@ function formatProjectsBatch(db: any, projects: any[]) {
     .all(...projectIds) as { project_id: string; tag: string }[];
 
   const tagMap = new Map<string, string[]>();
+  for (const p of projects) {
+    tagMap.set(p.id, []);
+  }
   for (const r of tagRows) {
-    const list = tagMap.get(r.project_id) || [];
-    list.push(r.tag);
-    tagMap.set(r.project_id, list);
+    tagMap.get(r.project_id)!.push(r.tag);
   }
 
   return projects.map((p) => ({
@@ -74,7 +72,7 @@ function formatProjectsBatch(db: any, projects: any[]) {
     description: p.description || null,
     status: p.status,
     coverId: p.cover_id || "",
-    tags: tagMap.get(p.id) || [],
+    tags: tagMap.get(p.id)!,
     dueDate: p.due_date || null,
     createdAt: p.created_at,
     updatedAt: p.updated_at
@@ -150,7 +148,7 @@ projectsRouter.post("/", async (c) => {
   const body = await c.req.json().catch(() => ({}));
   const parsed = projectRequestSchema.safeParse(body);
   if (!parsed.success) {
-    return c.json({ message: parsed.error.errors[0]?.message || "Validation error" }, 400);
+    return c.json({ message: parsed.error.errors[0].message }, 400);
   }
 
   const { name, description, status, coverId, tags, dueDate } = parsed.data;
@@ -165,22 +163,22 @@ projectsRouter.post("/", async (c) => {
   const id = uuidv4();
   const now = new Date().toISOString();
 
-  const createTx = db.transaction(() => {
+  const insertTx = db.transaction(() => {
     db.prepare(
       `INSERT INTO projects (id, owner_id, name, description, status, cover_id, due_date, created_at, updated_at)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
-    ).run(id, ownerId, name.trim(), description || null, status, coverId.trim(), dueDate || null, now, now);
+    ).run(id, ownerId, name, description || null, status, coverId, dueDate || null, now, now);
 
     const insertTag = db.prepare("INSERT INTO project_tags (project_id, tag) VALUES (?, ?)");
-    for (const t of normalizedTags) {
-      insertTag.run(id, t);
+    for (const tag of normalizedTags) {
+      insertTag.run(id, tag);
     }
   });
 
-  createTx();
+  insertTx();
 
-  const project = db.prepare("SELECT * FROM projects WHERE id = ?").get(id);
-  return c.json(formatProject(db, project));
+  const created = db.prepare("SELECT * FROM projects WHERE id = ?").get(id);
+  return c.json(formatProject(db, created));
 });
 
 // PUT /api/projects/:id
@@ -190,13 +188,7 @@ projectsRouter.put("/:id", async (c) => {
   const body = await c.req.json().catch(() => ({}));
   const parsed = projectRequestSchema.safeParse(body);
   if (!parsed.success) {
-    return c.json({ message: parsed.error.errors[0]?.message || "Validation error" }, 400);
-  }
-
-  const db = getDb();
-  const existing = db.prepare("SELECT * FROM projects WHERE id = ? AND owner_id = ?").get(id, ownerId);
-  if (!existing) {
-    return c.json({ message: "Project not found" }, 404);
+    return c.json({ message: parsed.error.errors[0].message }, 400);
   }
 
   const { name, description, status, coverId, tags, dueDate } = parsed.data;
@@ -207,6 +199,12 @@ projectsRouter.put("/:id", async (c) => {
     return c.json({ message: err.message }, 400);
   }
 
+  const db = getDb();
+  const project = db.prepare("SELECT id FROM projects WHERE id = ? AND owner_id = ?").get(id, ownerId);
+  if (!project) {
+    return c.json({ message: "Project not found" }, 404);
+  }
+
   const now = new Date().toISOString();
 
   const updateTx = db.transaction(() => {
@@ -214,19 +212,19 @@ projectsRouter.put("/:id", async (c) => {
       `UPDATE projects
        SET name = ?, description = ?, status = ?, cover_id = ?, due_date = ?, updated_at = ?
        WHERE id = ? AND owner_id = ?`
-    ).run(name.trim(), description || null, status, coverId.trim(), dueDate || null, now, id, ownerId);
+    ).run(name, description || null, status, coverId, dueDate || null, now, id, ownerId);
 
     db.prepare("DELETE FROM project_tags WHERE project_id = ?").run(id);
     const insertTag = db.prepare("INSERT INTO project_tags (project_id, tag) VALUES (?, ?)");
-    for (const t of normalizedTags) {
-      insertTag.run(id, t);
+    for (const tag of normalizedTags) {
+      insertTag.run(id, tag);
     }
   });
 
   updateTx();
 
-  const project = db.prepare("SELECT * FROM projects WHERE id = ?").get(id);
-  return c.json(formatProject(db, project));
+  const updated = db.prepare("SELECT * FROM projects WHERE id = ?").get(id);
+  return c.json(formatProject(db, updated));
 });
 
 // DELETE /api/projects/:id
@@ -235,12 +233,12 @@ projectsRouter.delete("/:id", (c) => {
   const id = c.req.param("id");
   const db = getDb();
 
-  const existing = db.prepare("SELECT * FROM projects WHERE id = ? AND owner_id = ?").get(id, ownerId);
-  if (!existing) {
+  const project = db.prepare("SELECT id FROM projects WHERE id = ? AND owner_id = ?").get(id, ownerId);
+  if (!project) {
     return c.json({ message: "Project not found" }, 404);
   }
 
-  db.prepare("DELETE FROM projects WHERE id = ?").run(id);
+  db.prepare("DELETE FROM projects WHERE id = ? AND owner_id = ?").run(id, ownerId);
   return c.body(null, 204);
 });
 

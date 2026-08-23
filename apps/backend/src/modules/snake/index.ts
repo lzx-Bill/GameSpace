@@ -26,6 +26,11 @@ function formatSnakeDetail(r: any) {
   };
 }
 
+export function parseLimit(queryLimit?: string, defaultLimit = 10): number {
+  const l = parseInt(queryLimit || String(defaultLimit), 10);
+  return Number.isFinite(l) && l >= 1 ? Math.min(100, l) : defaultLimit;
+}
+
 const snakeRecordSchema = z.object({
   score: z.number().int().min(0).default(0),
   duration: z.number().int().min(0).default(0),
@@ -50,7 +55,7 @@ snakeRouter.post("/records", async (c) => {
   const body = await c.req.json().catch(() => ({}));
   const parsed = snakeRecordSchema.safeParse(body);
   if (!parsed.success) {
-    return c.json({ message: parsed.error.errors[0]?.message || "Validation error" }, 400);
+    return c.json({ message: parsed.error.errors[0].message }, 400);
   }
 
   const {
@@ -139,7 +144,7 @@ snakeRouter.get("/records/:recordId/detail", (c) => {
 // GET /api/games/snake/records
 snakeRouter.get("/records", (c) => {
   const userId = getCurrentUserId(c);
-  const limit = Math.max(1, parseInt(c.req.query("limit") || "10", 10));
+  const limit = parseLimit(c.req.query("limit"), 10);
   const db = getDb();
 
   const rows = db.prepare(
@@ -156,20 +161,20 @@ snakeRouter.get("/records", (c) => {
   const result = rows.map((r) => ({
     id: r.id,
     userId: r.user_id,
-    score: r.score ?? 0,
-    duration: r.duration ?? 0,
+    score: r.score,
+    duration: r.duration,
     playedAt: r.played_at,
-    finalLength: r.final_length ?? 3,
-    foodEaten: r.food_eaten ?? 0,
-    maxCombo: r.max_combo ?? 0,
-    difficulty: r.difficulty || "MEDIUM",
-    gridSize: r.grid_size ?? 20,
+    finalLength: r.final_length,
+    foodEaten: r.food_eaten,
+    maxCombo: r.max_combo,
+    difficulty: r.difficulty,
+    gridSize: r.grid_size,
     finalHeadPosition: {
-      x: r.head_x ?? 0,
-      y: r.head_y ?? 0
+      x: r.head_x,
+      y: r.head_y
     },
-    endReason: r.end_reason || "WALL_COLLISION",
-    totalMoves: r.total_moves ?? 0
+    endReason: r.end_reason,
+    totalMoves: r.total_moves
   }));
 
   return c.json(result);
@@ -177,7 +182,7 @@ snakeRouter.get("/records", (c) => {
 
 // GET /api/games/snake/leaderboard
 snakeRouter.get("/leaderboard", (c) => {
-  const limit = Math.max(1, parseInt(c.req.query("limit") || "100", 10));
+  const limit = parseLimit(c.req.query("limit"), 100);
   const db = getDb();
 
   const rows = db.prepare(
@@ -194,20 +199,20 @@ snakeRouter.get("/leaderboard", (c) => {
   const result = rows.map((r) => ({
     id: r.id,
     userId: r.user_id,
-    score: r.score ?? 0,
-    duration: r.duration ?? 0,
+    score: r.score,
+    duration: r.duration,
     playedAt: r.played_at,
-    finalLength: r.final_length ?? 3,
-    foodEaten: r.food_eaten ?? 0,
-    maxCombo: r.max_combo ?? 0,
-    difficulty: r.difficulty || "MEDIUM",
-    gridSize: r.grid_size ?? 20,
+    finalLength: r.final_length,
+    foodEaten: r.food_eaten,
+    maxCombo: r.max_combo,
+    difficulty: r.difficulty,
+    gridSize: r.grid_size,
     finalHeadPosition: {
-      x: r.head_x ?? 0,
-      y: r.head_y ?? 0
+      x: r.head_x,
+      y: r.head_y
     },
-    endReason: r.end_reason || "WALL_COLLISION",
-    totalMoves: r.total_moves ?? 0
+    endReason: r.end_reason,
+    totalMoves: r.total_moves
   }));
 
   return c.json(result);
@@ -225,8 +230,8 @@ snakeRouter.get("/stats", (c) => {
   ).get(userId) as any;
 
   return c.json({
-    highScore: stats?.highScore ?? 0,
-    totalGames: stats?.totalGames ?? 0
+    highScore: stats.highScore || 0,
+    totalGames: stats.totalGames || 0
   });
 });
 
@@ -251,9 +256,9 @@ snakeRouter.get("/leaderboard/length", (c) => {
 // GET /api/games/snake/analytics/difficulty
 snakeRouter.get("/analytics/difficulty", (c) => {
   const db = getDb();
-  const easy = (db.prepare("SELECT COUNT(*) as c FROM snake_details WHERE difficulty = 'EASY'").get() as any)?.c || 0;
-  const medium = (db.prepare("SELECT COUNT(*) as c FROM snake_details WHERE difficulty = 'MEDIUM'").get() as any)?.c || 0;
-  const hard = (db.prepare("SELECT COUNT(*) as c FROM snake_details WHERE difficulty = 'HARD'").get() as any)?.c || 0;
+  const easy = (db.prepare("SELECT COUNT(*) as c FROM snake_details WHERE difficulty = 'EASY'").get() as any).c;
+  const medium = (db.prepare("SELECT COUNT(*) as c FROM snake_details WHERE difficulty = 'MEDIUM'").get() as any).c;
+  const hard = (db.prepare("SELECT COUNT(*) as c FROM snake_details WHERE difficulty = 'HARD'").get() as any).c;
 
   return c.json({
     EASY: easy,
@@ -265,9 +270,9 @@ snakeRouter.get("/analytics/difficulty", (c) => {
 // GET /api/games/snake/analytics/end-reason
 snakeRouter.get("/analytics/end-reason", (c) => {
   const db = getDb();
-  const wall = (db.prepare("SELECT COUNT(*) as c FROM snake_details WHERE end_reason = 'WALL_COLLISION'").get() as any)?.c || 0;
-  const self = (db.prepare("SELECT COUNT(*) as c FROM snake_details WHERE end_reason = 'SELF_COLLISION'").get() as any)?.c || 0;
-  const manual = (db.prepare("SELECT COUNT(*) as c FROM snake_details WHERE end_reason = 'MANUAL_QUIT'").get() as any)?.c || 0;
+  const wall = (db.prepare("SELECT COUNT(*) as c FROM snake_details WHERE end_reason = 'WALL_COLLISION'").get() as any).c;
+  const self = (db.prepare("SELECT COUNT(*) as c FROM snake_details WHERE end_reason = 'SELF_COLLISION'").get() as any).c;
+  const manual = (db.prepare("SELECT COUNT(*) as c FROM snake_details WHERE end_reason = 'MANUAL_QUIT'").get() as any).c;
 
   return c.json({
     WALL_COLLISION: wall,

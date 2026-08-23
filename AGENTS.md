@@ -12,7 +12,7 @@ Welcome to **GameSpace**, a modular, extensible open-source web arcade. This fil
 | **Scaffold New Game** | `npm run game:new -- --id <id> --name "<name>"` | Auto-generate modular game template and register into registry |
 | **Frontend Dev Server** | `npm run dev` | Start Vite dev server on `http://localhost:3091` |
 | **Full Stack Start** | `powershell ./start-all.ps1` | Start Backend (13091) and Frontend (3091) |
-| **Backend Test** | `npm --prefix apps/backend test` | Run TypeScript & SQLite unit tests |
+| **Backend Test & 100% Coverage** | `npm --prefix apps/backend run test:coverage` | Run TypeScript Vitest suite & verify 100% coverage gates |
 
 ---
 
@@ -42,9 +42,12 @@ GameSpace/
 
 ---
 
-## 3. Mandatory Agent Invariants
+## 3. Mandatory Agent Invariants (硬性要求)
 
-1. **Never edit `routes.tsx` manually for new games**: All game routes are dynamically generated from `apps/frontend/src/features/games/registry.ts`.
-2. **Use `GameContainer`**: Do not write bespoke Headers, Pause modals, Particle backgrounds, or Game Over modals for new games. Use `GameContainer` from `features/games/framework`.
-3. **Always Run `npm run doctor`**: Before completing your turn or committing changes, execute `npm run doctor` to ensure 100% clean builds and tests across both frontend and backend.
-4. **Database Conventions**: The project uses SQLite. Do not add MongoDB dependencies or external DB service requirements.
+1. **100% 测试覆盖率硬性要求 (100% Test Coverage Gate)**:
+   - 后端所有 TypeScript 代码与模块必须保持 **100% 行覆盖率 (Line Coverage)**、**100% 函数/方法覆盖率 (Function Coverage)**、**100% 条件/分支覆盖率 (Branch Coverage)** 与 **100% 语句覆盖率 (Statement Coverage)**。
+   - 任何新增模块、接口或修改逻辑必须同步补充全量单元测试，运行 `npm --prefix apps/backend run test:coverage` 验证通过。
+2. **Never edit `routes.tsx` manually for new games**: All game routes are dynamically generated from `apps/frontend/src/features/games/registry.ts`.
+3. **Use `GameContainer`**: Do not write bespoke Headers, Pause modals, Particle backgrounds, or Game Over modals for new games. Use `GameContainer` from `features/games/framework`.
+4. **Always Run `npm run doctor`**: Before completing your turn or committing changes, execute `npm run doctor` to ensure 100% clean builds and 100% test coverage across both frontend and backend.
+5. **Database Conventions**: The project uses SQLite. Do not add MongoDB dependencies or external DB service requirements.

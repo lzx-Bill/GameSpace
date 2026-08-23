@@ -13,8 +13,8 @@ function formatGameRecord(r: any) {
     id: r.id,
     userId: r.user_id,
     gameType: r.game_type,
-    score: r.score ?? 0,
-    duration: r.duration ?? 0,
+    score: r.score,
+    duration: r.duration,
     extraData: r.extra_data || null,
     playedAt: r.played_at,
     createdAt: r.created_at,
@@ -23,7 +23,7 @@ function formatGameRecord(r: any) {
 }
 
 function toPageResponse<T>(items: T[], totalElements: number, page: number, size: number) {
-  const totalPages = Math.ceil(totalElements / size) || (totalElements === 0 ? 0 : 1);
+  const totalPages = Math.ceil(totalElements / size);
   return {
     content: items,
     totalElements,
@@ -31,6 +31,14 @@ function toPageResponse<T>(items: T[], totalElements: number, page: number, size
     size,
     number: page
   };
+}
+
+export function parsePagination(queryPage?: string, querySize?: string) {
+  const p = parseInt(queryPage || "0", 10);
+  const s = parseInt(querySize || "10", 10);
+  const page = Number.isFinite(p) && p >= 0 ? p : 0;
+  const size = Number.isFinite(s) && s >= 1 ? Math.min(100, s) : 10;
+  return { page, size, offset: page * size };
 }
 
 const submitRecordSchema = z.object({
@@ -46,7 +54,7 @@ gamesRouter.post("/records", async (c) => {
   const body = await c.req.json().catch(() => ({}));
   const parsed = submitRecordSchema.safeParse(body);
   if (!parsed.success) {
-    return c.json({ message: parsed.error.errors[0]?.message || "Validation error" }, 400);
+    return c.json({ message: parsed.error.errors[0].message }, 400);
   }
 
   const { gameType, score, duration, extraData } = parsed.data;
@@ -72,13 +80,11 @@ gamesRouter.post("/records", async (c) => {
 // GET /api/games/records
 gamesRouter.get("/records", (c) => {
   const userId = getCurrentUserId(c);
-  const page = Math.max(0, parseInt(c.req.query("page") || "0", 10) || 0);
-  const size = Math.min(100, Math.max(1, parseInt(c.req.query("size") || "10", 10) || 10));
-  const offset = page * size;
+  const { page, size, offset } = parsePagination(c.req.query("page"), c.req.query("size"));
 
   const db = getDb();
   const countRow = db.prepare("SELECT COUNT(*) as total FROM game_records WHERE user_id = ?").get(userId) as { total: number };
-  const totalElements = countRow ? countRow.total : 0;
+  const totalElements = countRow.total;
 
   const rows = db.prepare(
     `SELECT * FROM game_records
@@ -111,9 +117,9 @@ gamesRouter.get("/played", (c) => {
 
   const result = rows.map((r) => ({
     gameType: r.gameType,
-    bestScore: r.bestScore ?? 0,
-    totalPlays: r.totalPlays ?? 0,
-    totalDuration: r.totalDuration ?? 0,
+    bestScore: r.bestScore,
+    totalPlays: r.totalPlays,
+    totalDuration: r.totalDuration,
     lastPlayedAt: r.lastPlayedAt
   }));
 
@@ -136,8 +142,8 @@ gamesRouter.get("/stats", (c) => {
   }
 
   const totalGamesPlayed = rows.length;
-  const totalPlayTime = rows.reduce((sum, r) => sum + (r.duration || 0), 0);
-  const highestScore = rows.reduce((max, r) => Math.max(max, r.score || 0), 0);
+  const totalPlayTime = rows.reduce((sum, r) => sum + r.duration, 0);
+  const highestScore = rows.reduce((max, r) => Math.max(max, r.score), 0);
   const uniqueGames = new Set(rows.map((r) => r.game_type));
 
   return c.json({
@@ -152,15 +158,13 @@ gamesRouter.get("/stats", (c) => {
 gamesRouter.get("/records/:gameType", (c) => {
   const userId = getCurrentUserId(c);
   const gameType = c.req.param("gameType").toUpperCase();
-  const page = Math.max(0, parseInt(c.req.query("page") || "0", 10) || 0);
-  const size = Math.min(100, Math.max(1, parseInt(c.req.query("size") || "10", 10) || 10));
-  const offset = page * size;
+  const { page, size, offset } = parsePagination(c.req.query("page"), c.req.query("size"));
 
   const db = getDb();
   const countRow = db.prepare(
     "SELECT COUNT(*) as total FROM game_records WHERE user_id = ? AND game_type = ?"
   ).get(userId, gameType) as { total: number };
-  const totalElements = countRow ? countRow.total : 0;
+  const totalElements = countRow.total;
 
   const rows = db.prepare(
     `SELECT * FROM game_records

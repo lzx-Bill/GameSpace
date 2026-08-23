@@ -44,14 +44,14 @@ try {
   hasErrors = true;
 }
 
-// 3. 检查后端构建与单元测试 (TypeScript + Vitest + SQLite)
-console.log("\n🔍 [3/4] 执行后端全栈 TypeScript 单元测试 (npm test)...");
+// 3. 检查后端构建与单元测试及 100% 覆盖率 (TypeScript + Vitest + v8 Coverage)
+console.log("\n🔍 [3/4] 执行后端全栈 TypeScript 单元测试与 100% 覆盖率门禁 (npm run test:coverage)...");
 try {
   const backendDir = path.join(rootDir, "apps", "backend");
-  execSync("npm test", { cwd: backendDir, stdio: "inherit" });
-  console.log("  ✓ 后端模块 (Auth, Users, Projects, Games, Snake) 单元测试全部通过");
+  execSync("npm run test:coverage", { cwd: backendDir, stdio: "inherit" });
+  console.log("  ✓ 后端模块 (Auth, Users, Projects, Games, Snake) 单元测试与 100% 行/方法/分支覆盖率全部达标通过");
 } catch (err) {
-  console.error("  ❌ 后端测试执行失败！");
+  console.error("  ❌ 后端测试或覆盖率门禁未达标！");
   hasErrors = true;
 }
 

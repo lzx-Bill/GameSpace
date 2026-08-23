@@ -82,4 +82,4 @@ export const myGameManifest: GameManifest = {
   ```bash
   npm run doctor
   ```
-  在修改任何代码后，必须执行 `npm run doctor` 确保类型检查、前后端构建及单元测试全部为绿灯（100% 通过）。
+  在修改任何代码后，必须执行 `npm run doctor` 确保类型检查、前后端构建及全栈单元测试（含 100% 行/方法/条件覆盖率）全部为绿灯通过。
