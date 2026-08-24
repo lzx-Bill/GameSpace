@@ -131,7 +131,7 @@ export const TetrisCanvas: React.FC<TetrisCanvasProps> = ({ boardWidth, boardHei
         ref={canvasRef}
         width={canvasWidth}
         height={canvasHeight}
-        className="block"
+        className="block w-full h-auto"
       />
       {comboDisplay !== null && (
         <div className="combo-indicator">

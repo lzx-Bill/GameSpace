@@ -66,18 +66,26 @@ export const TetrisGame: React.FC = () => {
 
       switch (e.key) {
         case "ArrowLeft":
+        case "a":
+        case "A":
           e.preventDefault();
           movePiece(-1);
           break;
         case "ArrowRight":
+        case "d":
+        case "D":
           e.preventDefault();
           movePiece(1);
           break;
         case "ArrowDown":
+        case "s":
+        case "S":
           e.preventDefault();
           softDrop();
           break;
         case "ArrowUp":
+        case "w":
+        case "W":
           e.preventDefault();
           rotatePiece();
           break;
@@ -215,8 +223,52 @@ export const TetrisGame: React.FC = () => {
           )}
         </div>
 
+        {/* 移动端/触控端专属虚拟按键组 */}
+        <div className="mt-3 grid grid-cols-5 gap-1.5 w-full max-w-xs sm:hidden">
+          <button
+            type="button"
+            onClick={() => movePiece(-1)}
+            className="py-3 rounded-2xl bg-slate-800/90 active:bg-cyan-500 active:text-slate-950 text-white font-black text-sm border border-white/10 shadow flex flex-col items-center justify-center"
+          >
+            <span>◀</span>
+            <span className="text-[9px] opacity-60">左移</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => rotatePiece()}
+            className="py-3 rounded-2xl bg-slate-800/90 active:bg-cyan-500 active:text-slate-950 text-white font-black text-sm border border-white/10 shadow flex flex-col items-center justify-center"
+          >
+            <span>🔄</span>
+            <span className="text-[9px] opacity-60">旋转</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => movePiece(1)}
+            className="py-3 rounded-2xl bg-slate-800/90 active:bg-cyan-500 active:text-slate-950 text-white font-black text-sm border border-white/10 shadow flex flex-col items-center justify-center"
+          >
+            <span>▶</span>
+            <span className="text-[9px] opacity-60">右移</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => softDrop()}
+            className="py-3 rounded-2xl bg-slate-800/90 active:bg-cyan-500 active:text-slate-950 text-white font-black text-sm border border-white/10 shadow flex flex-col items-center justify-center"
+          >
+            <span>▼</span>
+            <span className="text-[9px] opacity-60">下落</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => hardDrop()}
+            className="py-3 rounded-2xl bg-gradient-to-b from-purple-600 to-pink-600 active:from-purple-500 active:to-pink-500 text-white font-black text-sm border border-white/15 shadow flex flex-col items-center justify-center"
+          >
+            <span>⚡</span>
+            <span className="text-[9px] opacity-80">硬降</span>
+          </button>
+        </div>
+
         <p className="mt-3 text-xs text-white/60 hidden sm:block">
-          💡 <kbd className="px-1.5 py-0.5 rounded bg-white/15 text-cyan-300 font-mono font-bold">↑</kbd> 旋转 · <kbd className="px-1.5 py-0.5 rounded bg-white/15 text-cyan-300 font-mono font-bold">空格</kbd> 硬降 · <kbd className="px-1.5 py-0.5 rounded bg-white/15 text-cyan-300 font-mono font-bold">Shift</kbd> 暂存
+          💡 <kbd className="px-1.5 py-0.5 rounded bg-white/15 text-cyan-300 font-mono font-bold">↑ / W</kbd> 旋转 · <kbd className="px-1.5 py-0.5 rounded bg-white/15 text-cyan-300 font-mono font-bold">空格</kbd> 硬降 · <kbd className="px-1.5 py-0.5 rounded bg-white/15 text-cyan-300 font-mono font-bold">Shift</kbd> 暂存
         </p>
 
         <GameSettings

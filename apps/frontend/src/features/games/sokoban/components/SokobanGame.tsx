@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { GameContainer, useGameScoreSync } from "../../framework";
+import { GameContainer, useGameScoreSync, VirtualDPad } from "../../framework";
 import { sokobanManifest } from "../manifest";
 import { useSokobanStore, Direction } from "../stores/useSokobanStore";
 import { SOKOBAN_LEVELS } from "../data/levels";
@@ -313,18 +313,18 @@ export const SokobanGame: React.FC = () => {
         </div>
 
         {/* 快捷操作控制栏 */}
-        <div className="flex gap-3 mt-4 w-full max-w-md">
+        <div className="flex gap-2.5 sm:gap-3 mt-3 sm:mt-4 w-full max-w-md">
           <button
             type="button"
             onClick={undo}
-            className="flex-1 py-3 rounded-2xl bg-slate-800/80 hover:bg-slate-700/80 border border-white/10 text-white font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95 transition shadow-md"
+            className="flex-1 py-2.5 sm:py-3 rounded-2xl bg-slate-800/80 hover:bg-slate-700/80 border border-white/10 text-white font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95 transition shadow-md"
           >
             <span>↩️</span> 撤销 (Z)
           </button>
           <button
             type="button"
             onClick={resetLevel}
-            className="flex-1 py-3 rounded-2xl bg-slate-800/80 hover:bg-slate-700/80 border border-white/10 text-white font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95 transition shadow-md"
+            className="flex-1 py-2.5 sm:py-3 rounded-2xl bg-slate-800/80 hover:bg-slate-700/80 border border-white/10 text-white font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95 transition shadow-md"
           >
             <span>🔄</span> 重置 (R)
           </button>
@@ -332,44 +332,20 @@ export const SokobanGame: React.FC = () => {
             type="button"
             onClick={nextLevel}
             disabled={currentLevelIndex >= unlockedLevel}
-            className="flex-1 py-3 rounded-2xl bg-slate-800/80 hover:bg-slate-700/80 border border-white/10 text-white font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95 transition disabled:opacity-40 shadow-md"
+            className="flex-1 py-2.5 sm:py-3 rounded-2xl bg-slate-800/80 hover:bg-slate-700/80 border border-white/10 text-white font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95 transition disabled:opacity-40 shadow-md"
           >
             <span>⏭️</span> 下一关 (N)
           </button>
         </div>
 
-        {/* 虚拟方向键 (移动端) */}
-        <div className="mt-4 flex flex-col items-center gap-2 sm:hidden">
-          <button
-            type="button"
-            onClick={() => move("UP")}
-            className="w-16 h-12 rounded-xl bg-white/10 active:bg-white/20 text-white font-bold flex items-center justify-center border border-white/10"
-          >
-            ▲
-          </button>
-          <div className="flex gap-4">
-            <button
-              type="button"
-              onClick={() => move("LEFT")}
-              className="w-16 h-12 rounded-xl bg-white/10 active:bg-white/20 text-white font-bold flex items-center justify-center border border-white/10"
-            >
-              ◀
-            </button>
-            <button
-              type="button"
-              onClick={() => move("DOWN")}
-              className="w-16 h-12 rounded-xl bg-white/10 active:bg-white/20 text-white font-bold flex items-center justify-center border border-white/10"
-            >
-              ▼
-            </button>
-            <button
-              type="button"
-              onClick={() => move("RIGHT")}
-              className="w-16 h-12 rounded-xl bg-white/10 active:bg-white/20 text-white font-bold flex items-center justify-center border border-white/10"
-            >
-              ▶
-            </button>
-          </div>
+        {/* 虚拟方向键 (移动端触控) */}
+        <div className="mt-3 block sm:hidden">
+          <VirtualDPad
+            onUp={() => move("UP")}
+            onDown={() => move("DOWN")}
+            onLeft={() => move("LEFT")}
+            onRight={() => move("RIGHT")}
+          />
         </div>
       </div>
     </GameContainer>

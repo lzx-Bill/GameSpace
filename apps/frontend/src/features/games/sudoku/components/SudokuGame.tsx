@@ -228,9 +228,9 @@ export const SudokuGame: React.FC = () => {
       }
     >
       <div className="flex flex-col items-center select-none max-w-xl w-full">
-        {/* 9x9 数独棋盘 (大号全屏适配) */}
-        <div className="relative p-2.5 sm:p-4 rounded-3xl bg-slate-900/90 border-2 border-cyan-500/30 shadow-[0_0_70px_rgba(6,182,212,0.25)] backdrop-blur-xl">
-          <div className="grid grid-cols-9 gap-0.5 bg-slate-800/80 p-1.5 rounded-2xl border border-slate-700 w-[330px] h-[330px] sm:w-[440px] sm:h-[440px] xl:w-[470px] xl:h-[470px]">
+        {/* 9x9 数独棋盘 (大号多端全屏自适应) */}
+        <div className="relative p-2 sm:p-4 rounded-3xl bg-slate-900/90 border-2 border-cyan-500/30 shadow-[0_0_70px_rgba(6,182,212,0.25)] backdrop-blur-xl w-full max-w-[340px] sm:max-w-[440px] xl:max-w-[470px]">
+          <div className="grid grid-cols-9 gap-0.5 bg-slate-800/80 p-1 sm:p-1.5 rounded-2xl border border-slate-700 w-full aspect-square">
             {board.map((row, r) =>
               row.map((val, c) => {
                 const isSelected = selectedCell && selectedCell[0] === r && selectedCell[1] === c;
@@ -253,7 +253,7 @@ export const SudokuGame: React.FC = () => {
                     type="button"
                     onClick={() => selectCell(r, c)}
                     className={`
-                      relative flex items-center justify-center transition-all duration-100 font-bold
+                      relative aspect-square w-full h-full flex items-center justify-center transition-all duration-100 font-bold
                       ${isBorderRight ? "border-r-2 border-r-cyan-500/50" : "border-r border-r-slate-800"}
                       ${isBorderBottom ? "border-b-2 border-b-cyan-500/50" : "border-b border-b-slate-800"}
                       ${isSelected ? "!bg-cyan-400 text-slate-950 font-black scale-105 z-20 rounded-xl shadow-xl shadow-cyan-400/50 ring-2 ring-white" : ""}
@@ -265,13 +265,13 @@ export const SudokuGame: React.FC = () => {
                     `}
                   >
                     {val > 0 ? (
-                      <span className="text-xl sm:text-3xl xl:text-4xl font-mono">{val}</span>
+                      <span className="text-base sm:text-3xl xl:text-4xl font-mono">{val}</span>
                     ) : (
                       <div className="grid grid-cols-3 grid-rows-3 w-full h-full p-0.5 pointer-events-none">
                         {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => (
                           <div
                             key={n}
-                            className={`flex items-center justify-center text-[9px] sm:text-[11px] leading-none ${
+                            className={`flex items-center justify-center text-[8px] sm:text-[11px] leading-none ${
                               notes[r][c].includes(n)
                                 ? "text-cyan-400 font-bold"
                                 : "text-transparent"
@@ -290,11 +290,11 @@ export const SudokuGame: React.FC = () => {
         </div>
 
         {/* 辅助工具快捷栏 (撤销, 清除, 笔记模式, 提示) */}
-        <div className="grid grid-cols-4 gap-2.5 w-full max-w-[440px] xl:max-w-[470px] mt-3">
+        <div className="grid grid-cols-4 gap-1.5 sm:gap-2.5 w-full max-w-[340px] sm:max-w-[440px] xl:max-w-[470px] mt-2.5 sm:mt-3">
           <button
             type="button"
             onClick={undo}
-            className="flex items-center justify-center gap-1.5 py-2.5 rounded-2xl bg-slate-800/80 hover:bg-slate-700/80 border border-white/10 active:scale-95 transition"
+            className="flex items-center justify-center gap-1 py-2 sm:py-2.5 rounded-2xl bg-slate-800/80 hover:bg-slate-700/80 border border-white/10 active:scale-95 transition"
           >
             <span>↩️</span>
             <span className="text-xs text-white/80 font-bold">撤销</span>
@@ -302,7 +302,7 @@ export const SudokuGame: React.FC = () => {
           <button
             type="button"
             onClick={deleteCell}
-            className="flex items-center justify-center gap-1.5 py-2.5 rounded-2xl bg-slate-800/80 hover:bg-slate-700/80 border border-white/10 active:scale-95 transition"
+            className="flex items-center justify-center gap-1 py-2 sm:py-2.5 rounded-2xl bg-slate-800/80 hover:bg-slate-700/80 border border-white/10 active:scale-95 transition"
           >
             <span>⌫</span>
             <span className="text-xs text-white/80 font-bold">清除</span>
@@ -310,7 +310,7 @@ export const SudokuGame: React.FC = () => {
           <button
             type="button"
             onClick={toggleNoteMode}
-            className={`flex items-center justify-center gap-1.5 py-2.5 rounded-2xl border active:scale-95 transition ${
+            className={`flex items-center justify-center gap-1 py-2 sm:py-2.5 rounded-2xl border active:scale-95 transition ${
               isNoteMode
                 ? "bg-purple-600/40 border-purple-400 text-purple-200 shadow-md shadow-purple-500/30"
                 : "bg-slate-800/80 hover:bg-slate-700/80 border-white/10 text-white/80"
@@ -318,28 +318,28 @@ export const SudokuGame: React.FC = () => {
           >
             <span>✏️</span>
             <span className="text-xs font-bold">
-              {isNoteMode ? "笔记: 开" : "笔记: 关"}
+              {isNoteMode ? "草稿:开" : "草稿:关"}
             </span>
           </button>
           <button
             type="button"
             onClick={useHint}
             disabled={hintsRemaining <= 0}
-            className="flex items-center justify-center gap-1.5 py-2.5 rounded-2xl bg-slate-800/80 hover:bg-slate-700/80 border border-white/10 text-white/80 active:scale-95 transition disabled:opacity-40"
+            className="flex items-center justify-center gap-1 py-2 sm:py-2.5 rounded-2xl bg-slate-800/80 hover:bg-slate-700/80 border border-white/10 text-white/80 active:scale-95 transition disabled:opacity-40"
           >
             <span>💡</span>
-            <span className="text-xs font-bold">提示 ({hintsRemaining})</span>
+            <span className="text-xs font-bold">提示({hintsRemaining})</span>
           </button>
         </div>
 
         {/* 底部 1-9 数字键盘 */}
-        <div className="grid grid-cols-9 gap-1.5 w-full max-w-[440px] xl:max-w-[470px] mt-2.5">
+        <div className="grid grid-cols-9 gap-1 sm:gap-1.5 w-full max-w-[340px] sm:max-w-[440px] xl:max-w-[470px] mt-2 sm:mt-2.5">
           {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((num) => (
             <button
               key={num}
               type="button"
               onClick={() => inputNumber(num)}
-              className="py-3 rounded-2xl bg-gradient-to-b from-slate-800 to-slate-900 hover:from-slate-700 hover:to-slate-800 text-cyan-300 font-black text-xl sm:text-2xl border border-white/10 shadow-lg active:scale-90 transition font-mono"
+              className="py-2.5 sm:py-3 rounded-2xl bg-gradient-to-b from-slate-800 to-slate-900 hover:from-slate-700 hover:to-slate-800 text-cyan-300 font-black text-lg sm:text-2xl border border-white/10 shadow-lg active:scale-90 transition font-mono"
             >
               {num}
             </button>

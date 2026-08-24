@@ -87,10 +87,10 @@ export const SnakeGamePage = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="flex-1 flex items-center justify-center gap-4 px-8 pb-6 overflow-hidden"
+              className="flex-1 flex flex-col lg:flex-row items-center justify-center gap-6 xl:gap-10 px-3 sm:px-8 pb-6 max-w-7xl mx-auto w-full overflow-y-auto lg:overflow-hidden"
             >
               {/* 左侧：控制区域 */}
-              <div className="space-y-3 w-[280px] flex-shrink-0">
+              <div className="space-y-3 w-full max-w-sm lg:max-w-none lg:w-[280px] flex-shrink-0">
                 {/* 控制说明 - 横向布局 */}
                 <motion.div
                   initial={{ opacity: 0, x: -20 }}
@@ -256,7 +256,7 @@ export const SnakeGamePage = () => {
               </div>
 
               {/* 右侧：游戏统计和控制 */}
-              <div className="w-[320px] flex-shrink-0 space-y-3">
+              <div className="w-full max-w-sm lg:max-w-none lg:w-[320px] flex-shrink-0 space-y-3">
                 {/* 游戏统计 */}
                 <GameStats
                   score={store.score}

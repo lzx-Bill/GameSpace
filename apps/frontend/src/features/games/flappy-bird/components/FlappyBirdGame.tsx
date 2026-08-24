@@ -458,12 +458,12 @@ export const FlappyBirdGame: React.FC = () => {
         className="flex flex-col items-center select-none"
         onClick={handleJumpAction}
       >
-        <div className="relative rounded-3xl overflow-hidden border-2 border-cyan-500/40 shadow-[0_0_80px_rgba(6,182,212,0.3)] backdrop-blur-xl cursor-pointer">
+        <div className="relative w-full max-w-[320px] sm:max-w-[380px] rounded-3xl overflow-hidden border-2 border-cyan-500/40 shadow-[0_0_80px_rgba(6,182,212,0.3)] backdrop-blur-xl cursor-pointer touch-none">
           <canvas
             ref={canvasRef}
             width={CANVAS_WIDTH}
             height={CANVAS_HEIGHT}
-            className="block"
+            className="block w-full h-auto"
           />
 
           {/* 得分悬浮大字 */}

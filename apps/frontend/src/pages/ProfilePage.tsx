@@ -110,19 +110,19 @@ export const ProfilePage = () => {
 
   return (
     <Layout>
-      <div className="h-[calc(100vh-120px)] flex flex-col overflow-hidden">
+      <div className="min-h-[calc(100vh-120px)] flex flex-col">
         {/* 上部分：个人信息 */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="rounded-2xl border-2 border-cyan-500/30 bg-gradient-to-br from-slate-800/70 to-slate-900/70 p-6 mb-6"
+          className="rounded-2xl border-2 border-cyan-500/30 bg-gradient-to-br from-slate-800/70 to-slate-900/70 p-4 sm:p-6 mb-6"
         >
-          <div className="flex items-start justify-between">
-            <div className="flex items-center gap-6">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="flex items-center gap-4 sm:gap-6">
               {/* 头像 */}
               <motion.div
                 whileHover={{ scale: 1.05 }}
-                className="w-24 h-24 rounded-full bg-gradient-to-br from-cyan-500 to-purple-500 flex items-center justify-center text-4xl font-bold text-white border-4 border-cyan-400/30 shadow-[0_0_30px_rgba(0,255,255,0.3)]"
+                className="w-16 h-16 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-cyan-500 to-purple-500 flex items-center justify-center text-2xl sm:text-4xl font-bold text-white border-4 border-cyan-400/30 shadow-[0_0_30px_rgba(0,255,255,0.3)] flex-shrink-0"
               >
                 {profile.avatar ? (
                   <img src={profile.avatar} alt="avatar" className="w-full h-full rounded-full object-cover" />
@@ -133,14 +133,14 @@ export const ProfilePage = () => {
 
               {/* 信息 */}
               <div>
-                <h1 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400">
+                <h1 className="text-xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400">
                   {profile.nickname || profile.username}
                 </h1>
-                <p className="text-slate-400 text-sm mt-1">@{profile.username}</p>
+                <p className="text-slate-400 text-xs sm:text-sm mt-0.5">@{profile.username}</p>
                 {profile.bio && (
-                  <p className="text-slate-300 mt-3 max-w-2xl">{profile.bio}</p>
+                  <p className="text-slate-300 mt-2 text-xs sm:text-sm max-w-2xl">{profile.bio}</p>
                 )}
-                <p className="text-slate-500 text-xs mt-2">
+                <p className="text-slate-500 text-[11px] sm:text-xs mt-1.5">
                   加入于 {new Date(profile.createdAt).toLocaleDateString()}
                 </p>
               </div>
@@ -151,7 +151,7 @@ export const ProfilePage = () => {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => setIsEditModalOpen(true)}
-              className="px-6 py-2 bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-bold rounded-lg shadow-[0_0_20px_rgba(0,255,255,0.3)] hover:shadow-[0_0_30px_rgba(0,255,255,0.5)] transition-all"
+              className="w-full sm:w-auto px-5 py-2 bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-bold rounded-xl shadow-[0_0_20px_rgba(0,255,255,0.3)] hover:shadow-[0_0_30px_rgba(0,255,255,0.5)] transition-all text-xs sm:text-sm text-center"
             >
               编辑资料
             </motion.button>
@@ -200,7 +200,7 @@ export const ProfilePage = () => {
                 ) : (
                   <>
                     {/* 游戏网格 */}
-                    <div className="grid grid-cols-3 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                       {paginatedGames.map((game, index) => {
                         const gameConfig = getGameById(game.gameType);
                         return (

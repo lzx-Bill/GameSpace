@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import { GameContainer, useGameScoreSync } from "../../framework";
+import { GameContainer, useGameScoreSync, VirtualDPad } from "../../framework";
 import { pacmanManifest } from "../manifest";
 import {
   usePacmanStore,
@@ -471,13 +471,13 @@ export const PacmanGame: React.FC = () => {
       }
     >
       <div className="flex flex-col items-center select-none max-w-md w-full">
-        {/* 迷宫画布 (大号全屏适配) */}
-        <div className="relative rounded-3xl overflow-hidden border-2 border-cyan-500/40 shadow-[0_0_80px_rgba(6,182,212,0.3)] bg-slate-950/95 backdrop-blur-xl">
+        {/* 迷宫画布 (大号多端全屏自适应) */}
+        <div className="relative w-full max-w-[330px] sm:max-w-[418px] rounded-3xl overflow-hidden border-2 border-cyan-500/40 shadow-[0_0_80px_rgba(6,182,212,0.3)] bg-slate-950/95 backdrop-blur-xl touch-none">
           <canvas
             ref={canvasRef}
             width={CANVAS_WIDTH}
             height={CANVAS_HEIGHT}
-            className="block"
+            className="block w-full h-auto"
           />
 
           {isWon && (
@@ -497,37 +497,13 @@ export const PacmanGame: React.FC = () => {
         </div>
 
         {/* 移动端虚拟方向键 */}
-        <div className="mt-4 flex flex-col items-center gap-1.5 sm:hidden">
-          <button
-            type="button"
-            onClick={() => setNextDirection("UP")}
-            className="w-16 h-12 rounded-xl bg-white/10 active:bg-white/20 text-white font-bold flex items-center justify-center border border-white/10"
-          >
-            ▲
-          </button>
-          <div className="flex gap-4">
-            <button
-              type="button"
-              onClick={() => setNextDirection("LEFT")}
-              className="w-16 h-12 rounded-xl bg-white/10 active:bg-white/20 text-white font-bold flex items-center justify-center border border-white/10"
-            >
-              ◀
-            </button>
-            <button
-              type="button"
-              onClick={() => setNextDirection("DOWN")}
-              className="w-16 h-12 rounded-xl bg-white/10 active:bg-white/20 text-white font-bold flex items-center justify-center border border-white/10"
-            >
-              ▼
-            </button>
-            <button
-              type="button"
-              onClick={() => setNextDirection("RIGHT")}
-              className="w-16 h-12 rounded-xl bg-white/10 active:bg-white/20 text-white font-bold flex items-center justify-center border border-white/10"
-            >
-              ▶
-            </button>
-          </div>
+        <div className="mt-3 block sm:hidden">
+          <VirtualDPad
+            onUp={() => setNextDirection("UP")}
+            onDown={() => setNextDirection("DOWN")}
+            onLeft={() => setNextDirection("LEFT")}
+            onRight={() => setNextDirection("RIGHT")}
+          />
         </div>
 
         <p className="mt-3 text-xs text-white/60 hidden sm:block">

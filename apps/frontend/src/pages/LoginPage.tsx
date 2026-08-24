@@ -27,7 +27,7 @@ export const LoginPage = () => {
 
   return (
     <Layout>
-      <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} className="mx-auto max-w-md rounded-2xl border border-white/10 bg-white/5 p-8">
+      <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} className="mx-auto max-w-md rounded-3xl border border-white/10 bg-slate-900/80 backdrop-blur-xl p-5 sm:p-8 shadow-2xl">
         <h1 className="text-2xl font-semibold">登录</h1>
         <p className="mt-1 text-sm text-white/60">欢迎回到 GameSpace。</p>
         <form onSubmit={submit} className="mt-6 space-y-4">

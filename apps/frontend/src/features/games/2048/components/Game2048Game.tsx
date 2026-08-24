@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import { GameContainer, useGameScoreSync } from "../../framework";
+import { GameContainer, useGameScoreSync, VirtualDPad } from "../../framework";
 import { game2048Manifest } from "../manifest";
 import { useGame2048Store, Direction } from "../stores/useGame2048Store";
 
@@ -210,32 +210,32 @@ export const Game2048Game: React.FC = () => {
         onTouchEnd={handleTouchEnd}
         className="flex flex-col items-center select-none max-w-xl w-full"
       >
-        {/* 4x4 棋盘主体 (大号全屏适配) */}
-        <div className="relative p-4 sm:p-5 rounded-3xl bg-slate-900/90 border-2 border-amber-500/30 shadow-[0_0_80px_rgba(245,158,11,0.25)] backdrop-blur-xl">
-          <div className="grid grid-cols-4 gap-3.5 w-[330px] h-[330px] sm:w-[420px] sm:h-[420px] xl:w-[460px] xl:h-[460px]">
+        {/* 4x4 棋盘主体 (大号多端全屏自适应) */}
+        <div className="relative p-3 sm:p-5 rounded-3xl bg-slate-900/90 border-2 border-amber-500/30 shadow-[0_0_80px_rgba(245,158,11,0.25)] backdrop-blur-xl w-[320px] sm:w-[400px] xl:w-[460px]">
+          <div className="grid grid-cols-4 grid-rows-4 gap-2.5 sm:gap-3.5 w-full aspect-square">
             {board.map((row, rIdx) =>
               row.map((cell, cIdx) => {
                 const style = TILE_STYLES[cell] || {
-                  bg: "bg-purple-600 text-white font-black",
+                  bg: "bg-slate-800/60 border border-white/5",
                   text: "text-white",
-                  shadow: "shadow-2xl shadow-purple-600/80"
+                  shadow: ""
                 };
 
                 return (
                   <div
                     key={`${rIdx}-${cIdx}`}
-                    className={`rounded-2xl flex items-center justify-center transition-all duration-150 transform ${
-                      cell > 0 ? "scale-100" : "scale-95"
+                    className={`w-full h-full aspect-square rounded-2xl flex items-center justify-center transition-all duration-150 transform ${
+                      cell > 0 ? "scale-100" : "scale-95 bg-slate-800/50 border border-white/5 shadow-inner"
                     } ${style.bg} ${style.shadow}`}
                   >
                     {cell > 0 && (
                       <span
                         className={`font-black ${
                           cell >= 1024
-                            ? "text-2xl sm:text-3xl xl:text-4xl"
+                            ? "text-xl sm:text-2xl xl:text-3xl"
                             : cell >= 128
-                            ? "text-3xl sm:text-4xl xl:text-5xl"
-                            : "text-4xl sm:text-5xl xl:text-6xl"
+                            ? "text-2xl sm:text-3xl xl:text-4xl"
+                            : "text-3xl sm:text-4xl xl:text-5xl"
                         } tracking-tight font-mono`}
                       >
                         {cell}
@@ -248,38 +248,14 @@ export const Game2048Game: React.FC = () => {
           </div>
         </div>
 
-        {/* 手机/触控端操作按钮组 */}
-        <div className="mt-6 flex flex-col items-center gap-2 sm:hidden">
-          <button
-            type="button"
-            onClick={() => move("UP")}
-            className="w-16 h-12 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-white font-bold flex items-center justify-center border border-white/10"
-          >
-            ▲
-          </button>
-          <div className="flex gap-4">
-            <button
-              type="button"
-              onClick={() => move("LEFT")}
-              className="w-16 h-12 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-white font-bold flex items-center justify-center border border-white/10"
-            >
-              ◀
-            </button>
-            <button
-              type="button"
-              onClick={() => move("DOWN")}
-              className="w-16 h-12 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-white font-bold flex items-center justify-center border border-white/10"
-            >
-              ▼
-            </button>
-            <button
-              type="button"
-              onClick={() => move("RIGHT")}
-              className="w-16 h-12 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-white font-bold flex items-center justify-center border border-white/10"
-            >
-              ▶
-            </button>
-          </div>
+        {/* 手机/触控端虚拟方向键 */}
+        <div className="mt-3 block sm:hidden">
+          <VirtualDPad
+            onUp={() => move("UP")}
+            onDown={() => move("DOWN")}
+            onLeft={() => move("LEFT")}
+            onRight={() => move("RIGHT")}
+          />
         </div>
 
         <p className="mt-4 text-xs text-white/60 hidden sm:block">

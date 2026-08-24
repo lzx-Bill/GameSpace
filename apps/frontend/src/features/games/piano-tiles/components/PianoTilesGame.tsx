@@ -82,18 +82,30 @@ export const PianoTilesGame: React.FC = () => {
   // 键盘操作监听
   useEffect(() => {
     const keyToTrack: Record<string, number> = {
+      // 1-4 数字键
+      "1": 0,
+      "2": 1,
+      "3": 2,
+      "4": 3,
+      // 方向键
+      ArrowLeft: 0,
+      ArrowDown: 1,
+      ArrowUp: 2,
+      ArrowRight: 3,
+      // D F J K 双手经典指法
       d: 0,
       D: 0,
-      "1": 0,
       f: 1,
       F: 1,
-      "2": 1,
       j: 2,
       J: 2,
-      "3": 2,
       k: 3,
       K: 3,
-      "4": 3
+      // A S (左手兼容)
+      a: 0,
+      A: 0,
+      s: 1,
+      S: 1
     };
 
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -208,7 +220,7 @@ export const PianoTilesGame: React.FC = () => {
       <div className="flex flex-col items-center select-none max-w-md w-full">
         {/* 4 轨琴键主体区域 (大号全屏适配) */}
         <div
-          className="relative w-[340px] sm:w-[380px] xl:w-[400px] rounded-3xl overflow-hidden border-2 border-purple-500/40 bg-slate-950/95 shadow-[0_0_80px_rgba(168,85,247,0.3)] backdrop-blur-xl"
+          className="relative w-full max-w-[320px] sm:max-w-[380px] xl:max-w-[400px] rounded-3xl overflow-hidden border-2 border-purple-500/40 bg-slate-950/95 shadow-[0_0_80px_rgba(168,85,247,0.3)] backdrop-blur-xl touch-none"
           style={{ height: `${PIANO_GAME_HEIGHT}px` }}
         >
           {/* 4 条音轨垂直分割网格 */}

@@ -220,8 +220,8 @@ export const ${pascalName}Game: React.FC = () => {
         </>
       }
     >
-      {/* 游戏核心画布或棋盘视图 (自适应居中) */}
-      <div className="w-[330px] h-[330px] sm:w-[420px] sm:h-[420px] xl:w-[460px] xl:h-[460px] rounded-3xl border-2 border-cyan-500/40 bg-slate-900/90 shadow-[0_0_80px_rgba(6,182,212,0.25)] flex flex-col items-center justify-center p-6 text-center backdrop-blur-xl">
+      {/* 游戏核心画布或棋盘视图 (多端自适应居中) */}
+      <div className="w-full max-w-[330px] sm:max-w-[420px] xl:max-w-[460px] aspect-square rounded-3xl border-2 border-cyan-500/40 bg-slate-900/90 shadow-[0_0_80px_rgba(6,182,212,0.25)] flex flex-col items-center justify-center p-6 text-center backdrop-blur-xl">
         <div className="text-6xl mb-4 animate-bounce">${icon}</div>
         <h3 className="text-2xl font-black text-white mb-2">${name} 核心舞台</h3>
         <p className="text-xs text-white/50 mb-6 max-w-xs leading-relaxed">

@@ -56,6 +56,8 @@ export const useKeyboardControls = () => {
           updateDirection(Direction.RIGHT);
           break;
         case " ":
+        case "p":
+        case "P":
           e.preventDefault();
           togglePause();
           break;
