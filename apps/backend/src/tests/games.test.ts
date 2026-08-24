@@ -118,13 +118,93 @@ describe("Games API", () => {
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
-        gameType: "FLAPPY",
-        score: 100
+        gameType: "FLAPPY-BIRD",
+        score: 42,
+        duration: 95,
+        extraData: { pipesPassed: 42, flapsCount: 120 }
       })
     });
     expect(res3.status).toBe(200);
     const data3 = (await res3.json()) as any;
-    expect(data3.extraData).toBeNull();
+    expect(data3.gameType).toBe("FLAPPY-BIRD");
+    expect(data3.score).toBe(42);
+
+    const resSudoku = await app.request("/api/games/records", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        gameType: "SUDOKU",
+        score: 3500,
+        duration: 240,
+        extraData: { difficulty: "MEDIUM", mistakes: 1, isCompleted: true }
+      })
+    });
+    expect(resSudoku.status).toBe(200);
+    const dataSudoku = (await resSudoku.json()) as any;
+    expect(dataSudoku.gameType).toBe("SUDOKU");
+
+    const resPiano = await app.request("/api/games/records", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        gameType: "PIANO-TILES",
+        score: 1850,
+        duration: 65,
+        extraData: { maxCombo: 48, notesHit: 52, speed: 7.2 }
+      })
+    });
+    expect(resPiano.status).toBe(200);
+
+    const resSokoban = await app.request("/api/games/records", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        gameType: "SOKOBAN",
+        score: 2400,
+        duration: 80,
+        extraData: { level: 3, moves: 22, pushes: 14 }
+      })
+    });
+    expect(resSokoban.status).toBe(200);
+
+    const resPacman = await app.request("/api/games/records", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        gameType: "PACMAN",
+        score: 4800,
+        duration: 150,
+        extraData: { isWon: false, dotsEaten: 180, livesRemaining: 2 }
+      })
+    });
+    expect(resPacman.status).toBe(200);
+
+    const resNullExtra = await app.request("/api/games/records", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        gameType: "ARCADE_SIMPLE",
+        score: 10
+      })
+    });
+    expect(resNullExtra.status).toBe(200);
+    const dataNullExtra = (await resNullExtra.json()) as any;
+    expect(dataNullExtra.extraData).toBeNull();
   });
 
   it("should fetch paginated game records and single gameType records", async () => {

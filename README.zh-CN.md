@@ -12,10 +12,10 @@
 
 ## 项目特点
 
-- 无需账号即可试玩贪吃蛇、俄罗斯方块与 2048 等游戏。
+- 无需账号即可畅玩**贪吃蛇**、**俄罗斯方块**、**2048**、**Flappy Bird**、**数独**、**别踩白块**、**推箱子**与**吃豆人**等 8 款经典街机游戏。
 - 登录后通过高性能 TypeScript API 自动将战绩与历史记录同步至 SQLite 档案。
 - **模块化游戏插件体系 (Plugin Architecture)**：通过统一的 `GameContainer` 与 `GameManifest` 极速接入新游戏。
-- **全栈 TypeScript 极速架构**：Hono + better-sqlite3 模块化单体，内存占用仅 ~26MB，毫秒级启动。
+- **全栈 TypeScript 极速架构**：Hono + better-sqlite3 模块化单体，内存占用极低，毫秒级启动。
 - **AI Agent 开发 Harness**：内置自动化脚手架 (`npm run game:new`) 与一键体检门禁 (`npm run doctor`)。
 - React + TypeScript + Tailwind 前端，SQLite 高性能数据库。
 

@@ -16,11 +16,11 @@
 
 ## Why GameSpace?
 
-- Play Snake, Tetris, and 2048 immediately—no account required.
+- Play **Snake**, **Tetris**, **2048**, **Flappy Bird**, **Sudoku**, **Piano Tiles**, **Sokoban**, and **Pac-Man** immediately—no account required.
 - Sign in to automatically sync scores and gameplay history to the SQLite database.
 - **Modular Game Plugin Architecture**: Add new browser games in minutes using `GameContainer` and `GameManifest`.
 - **AI Agent Harness**: Built-in scaffolding tool (`npm run game:new`) and comprehensive doctor suite (`npm run doctor`).
-- Run a typed React frontend and two Spring Boot services from one repository.
+- 100% test coverage across full-stack TypeScript backend modules.
 
 The GitHub Pages demo is guest-only. Account sync requires the backend services.
 

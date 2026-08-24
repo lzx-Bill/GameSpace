@@ -1,6 +1,11 @@
 import { game2048Manifest } from "./2048/manifest";
+import { flappyBirdManifest } from "./flappy-bird/manifest";
 import { GameManifest } from "./framework/types";
+import { pacmanManifest } from "./pacman/manifest";
+import { pianoTilesManifest } from "./piano-tiles/manifest";
 import { snakeManifest } from "./snake/manifest";
+import { sokobanManifest } from "./sokoban/manifest";
+import { sudokuManifest } from "./sudoku/manifest";
 import { tetrisManifest } from "./tetris/manifest";
 
 /**
@@ -10,7 +15,12 @@ import { tetrisManifest } from "./tetris/manifest";
 export const gamesRegistry: GameManifest[] = [
   snakeManifest,
   tetrisManifest,
-  game2048Manifest
+  game2048Manifest,
+  flappyBirdManifest,
+  sudokuManifest,
+  pianoTilesManifest,
+  sokobanManifest,
+  pacmanManifest
 ];
 
 /**

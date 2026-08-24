@@ -17,9 +17,12 @@ export const GamesPage = () => {
           <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-purple-500/20 blur-3xl" />
           <div className="absolute -bottom-32 left-1/3 h-72 w-72 rounded-full bg-cyan-400/10 blur-3xl" />
           <div className="absolute right-10 top-1/2 hidden -translate-y-1/2 rotate-3 grid-cols-3 gap-3 lg:grid" aria-hidden="true">
-            <div className="grid h-24 w-24 place-items-center rounded-3xl border border-cyan-300/20 bg-cyan-300/10 text-5xl shadow-[0_0_40px_rgba(34,211,238,0.12)]">🐍</div>
-            <div className="mt-6 grid h-24 w-24 place-items-center rounded-3xl border border-purple-300/20 bg-purple-300/10 text-5xl shadow-[0_0_40px_rgba(168,85,247,0.12)]">🧱</div>
-            <div className="mt-12 grid h-24 w-24 place-items-center rounded-3xl border border-amber-300/20 bg-amber-300/10 text-5xl shadow-[0_0_40px_rgba(245,158,11,0.12)]">🔢</div>
+            <div className="grid h-20 w-20 place-items-center rounded-3xl border border-cyan-300/20 bg-cyan-300/10 text-4xl shadow-[0_0_40px_rgba(34,211,238,0.12)]">🐍</div>
+            <div className="mt-4 grid h-20 w-20 place-items-center rounded-3xl border border-purple-300/20 bg-purple-300/10 text-4xl shadow-[0_0_40px_rgba(168,85,247,0.12)]">🧱</div>
+            <div className="mt-8 grid h-20 w-20 place-items-center rounded-3xl border border-amber-300/20 bg-amber-300/10 text-4xl shadow-[0_0_40px_rgba(245,158,11,0.12)]">🔢</div>
+            <div className="grid h-20 w-20 place-items-center rounded-3xl border border-emerald-300/20 bg-emerald-300/10 text-4xl shadow-[0_0_40px_rgba(16,185,129,0.12)]">🐦</div>
+            <div className="mt-4 grid h-20 w-20 place-items-center rounded-3xl border border-pink-300/20 bg-pink-300/10 text-4xl shadow-[0_0_40px_rgba(236,72,153,0.12)]">🎹</div>
+            <div className="mt-8 grid h-20 w-20 place-items-center rounded-3xl border border-yellow-300/20 bg-yellow-300/10 text-4xl shadow-[0_0_40px_rgba(234,179,8,0.12)]">🟡</div>
           </div>
           <div className="relative max-w-3xl">
             <span className="rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.25em] text-cyan-300">Open-source web arcade</span>
