@@ -11,7 +11,7 @@ import {
   PIPE_WIDTH
 } from "../stores/useFlappyBirdStore";
 
-// Web Audio API 极简纯净音频合成器（无需任何外置 mp3 依赖）
+// Web Audio API 极简纯净音频合成器
 class FlappySoundPlayer {
   private ctx: AudioContext | null = null;
 
@@ -103,7 +103,6 @@ export const FlappyBirdGame: React.FC = () => {
     flapsCount,
     pipesPassed,
     startTime,
-    startGame,
     jump,
     tick,
     togglePause,
@@ -217,9 +216,7 @@ export const FlappyBirdGame: React.FC = () => {
 
     // 3. 绘制管道
     for (const pipe of pipes) {
-      // 上管道
       drawPipe(ctx, pipe.x, 0, pipe.topHeight, true);
-      // 下管道
       const bottomY = CANVAS_HEIGHT - GROUND_HEIGHT - pipe.bottomHeight;
       drawPipe(ctx, pipe.x, bottomY, pipe.bottomHeight, false);
     }
@@ -237,7 +234,7 @@ export const FlappyBirdGame: React.FC = () => {
       ctx.restore();
     }
 
-    // 5. 绘制地面 (Ground & Grid)
+    // 5. 绘制地面
     const groundY = CANVAS_HEIGHT - GROUND_HEIGHT;
     const groundGrad = ctx.createLinearGradient(0, groundY, 0, CANVAS_HEIGHT);
     groundGrad.addColorStop(0, "#047857");
@@ -264,29 +261,28 @@ export const FlappyBirdGame: React.FC = () => {
       ctx.stroke();
     }
 
-    // 6. 绘制小鸟 (Cyber Bird)
+    // 6. 绘制小鸟
     drawBird(ctx, BIRD_X, birdY, birdRotation);
 
     // 7. 未开始时的引导提示
     if (!isPlaying && !isGameOver) {
       ctx.save();
-      ctx.fillStyle = "rgba(0, 0, 0, 0.5)";
-      ctx.roundRect?.(40, 200, CANVAS_WIDTH - 80, 120, 16);
+      ctx.fillStyle = "rgba(0, 0, 0, 0.55)";
+      ctx.roundRect?.(30, 200, CANVAS_WIDTH - 60, 130, 20);
       ctx.fill();
 
       ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 20px sans-serif";
+      ctx.font = "bold 22px sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("按空格或点击起飞", CANVAS_WIDTH / 2, 245);
+      ctx.fillText("按空格或点击起飞", CANVAS_WIDTH / 2, 250);
 
       ctx.font = "14px sans-serif";
       ctx.fillStyle = "#38bdf8";
-      ctx.fillText("穿过管道获得分数", CANVAS_WIDTH / 2, 280);
+      ctx.fillText("穿过高低水管挑战高分", CANVAS_WIDTH / 2, 285);
       ctx.restore();
     }
   };
 
-  // 管道绘制辅助
   const drawPipe = (
     ctx: CanvasRenderingContext2D,
     x: number,
@@ -295,8 +291,6 @@ export const FlappyBirdGame: React.FC = () => {
     isTop: boolean
   ) => {
     ctx.save();
-
-    // 管道主体渐变
     const pipeGrad = ctx.createLinearGradient(x, 0, x + PIPE_WIDTH, 0);
     pipeGrad.addColorStop(0, "#059669");
     pipeGrad.addColorStop(0.3, "#34d399");
@@ -306,12 +300,10 @@ export const FlappyBirdGame: React.FC = () => {
     ctx.fillStyle = pipeGrad;
     ctx.fillRect(x, y, PIPE_WIDTH, height);
 
-    // 管道边框
     ctx.strokeStyle = "#022c22";
     ctx.lineWidth = 2.5;
     ctx.strokeRect(x, y, PIPE_WIDTH, height);
 
-    // 管道口凸起边缘
     const capHeight = 22;
     const capExtra = 5;
     const capX = x - capExtra;
@@ -322,7 +314,6 @@ export const FlappyBirdGame: React.FC = () => {
     ctx.fillRect(capX, capY, capWidth, capHeight);
     ctx.strokeRect(capX, capY, capWidth, capHeight);
 
-    // 管道霓虹反光线
     ctx.strokeStyle = "rgba(255, 255, 255, 0.4)";
     ctx.lineWidth = 2;
     ctx.beginPath();
@@ -333,7 +324,6 @@ export const FlappyBirdGame: React.FC = () => {
     ctx.restore();
   };
 
-  // 小鸟绘制辅助
   const drawBird = (
     ctx: CanvasRenderingContext2D,
     x: number,
@@ -344,7 +334,6 @@ export const FlappyBirdGame: React.FC = () => {
     ctx.translate(x, y);
     ctx.rotate((rotationDeg * Math.PI) / 180);
 
-    // 身体 (黄色渐变)
     const birdGrad = ctx.createRadialGradient(-3, -3, 2, 0, 0, BIRD_RADIUS);
     birdGrad.addColorStop(0, "#fde047");
     birdGrad.addColorStop(0.7, "#eab308");
@@ -372,7 +361,7 @@ export const FlappyBirdGame: React.FC = () => {
     ctx.arc(8, -5, 2.5, 0, Math.PI * 2);
     ctx.fill();
 
-    // 鸟嘴 (橙色三角形)
+    // 鸟嘴
     ctx.fillStyle = "#ea580c";
     ctx.beginPath();
     ctx.moveTo(8, 2);
@@ -382,7 +371,7 @@ export const FlappyBirdGame: React.FC = () => {
     ctx.fill();
     ctx.stroke();
 
-    // 翅膀 (随飞行时间动态拍打)
+    // 翅膀
     const wingYOffset = Math.sin(wingOffsetRef.current) * 4;
     ctx.fillStyle = "#fef08a";
     ctx.beginPath();
@@ -393,16 +382,13 @@ export const FlappyBirdGame: React.FC = () => {
     ctx.restore();
   };
 
-  // 获得勋章称号
-  const getMedal = () => {
-    if (score >= 40) return { name: "白金徽章", icon: "💎", color: "text-cyan-300" };
-    if (score >= 25) return { name: "黄金徽章", icon: "🥇", color: "text-yellow-400" };
-    if (score >= 10) return { name: "白银徽章", icon: "🥈", color: "text-slate-300" };
-    if (score >= 5) return { name: "青铜徽章", icon: "🥉", color: "text-amber-600" };
-    return null;
-  };
-
-  const medal = getMedal();
+  // 勋章列表
+  const MEDAL_TIERS = [
+    { name: "青铜勋章", icon: "🥉", req: 5, color: "text-amber-600", desc: "通过 5 组管道" },
+    { name: "白银勋章", icon: "🥈", req: 10, color: "text-slate-300", desc: "通过 10 组管道" },
+    { name: "黄金勋章", icon: "🥇", req: 25, color: "text-yellow-400", desc: "通过 25 组管道" },
+    { name: "白金勋章", icon: "💎", req: 40, color: "text-cyan-300", desc: "通过 40 组管道" }
+  ];
 
   return (
     <GameContainer
@@ -418,24 +404,53 @@ export const FlappyBirdGame: React.FC = () => {
       }}
       syncResult={lastSyncResult}
       isSavingScore={isSaving}
+      leftElements={
+        <>
+          <div className="text-[11px] font-black uppercase tracking-wider text-cyan-400 mb-2 flex items-center gap-1.5">
+            <span>🏆</span> 飞行段位成就
+          </div>
+          <div className="space-y-2">
+            {MEDAL_TIERS.map((tier) => {
+              const isUnlocked = score >= tier.req || highScore >= tier.req;
+              return (
+                <div
+                  key={tier.name}
+                  className={`p-2.5 rounded-2xl border flex items-center justify-between transition ${
+                    isUnlocked
+                      ? "bg-white/10 border-white/20 shadow-md"
+                      : "bg-white/5 border-white/5 opacity-50"
+                  }`}
+                >
+                  <div className="flex items-center gap-2.5">
+                    <span className="text-xl">{tier.icon}</span>
+                    <div>
+                      <div className={`text-xs font-bold ${tier.color}`}>{tier.name}</div>
+                      <div className="text-[10px] text-white/50">{tier.desc}</div>
+                    </div>
+                  </div>
+                  <span className="text-[11px] font-mono font-bold">
+                    {isUnlocked ? "✓ 已解锁" : `需 ${tier.req} 分`}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </>
+      }
       statsElements={
         <>
-          <div className="flex justify-between items-center text-xs">
+          <div className="flex justify-between items-center text-xs py-1 border-b border-white/5">
             <span className="text-white/60">通过管道数:</span>
-            <span className="font-bold text-cyan-300">{pipesPassed} 组</span>
+            <span className="font-bold text-cyan-300 font-mono text-sm">{pipesPassed} 组</span>
           </div>
-          <div className="flex justify-between items-center text-xs">
+          <div className="flex justify-between items-center text-xs py-1 border-b border-white/5">
             <span className="text-white/60">拍动翅膀:</span>
-            <span className="font-bold text-yellow-300">{flapsCount} 次</span>
+            <span className="font-bold text-yellow-300 font-mono text-sm">{flapsCount} 次</span>
           </div>
-          {medal && (
-            <div className="flex justify-between items-center text-xs border-t border-white/5 pt-2">
-              <span className="text-white/60">当前成就:</span>
-              <span className={`font-bold flex items-center gap-1 ${medal.color}`}>
-                <span>{medal.icon}</span> {medal.name}
-              </span>
-            </div>
-          )}
+          <div className="flex justify-between items-center text-xs py-1">
+            <span className="text-white/60">当前下落速率:</span>
+            <span className="font-bold text-emerald-400 font-mono">2.4x</span>
+          </div>
         </>
       }
     >
@@ -443,7 +458,7 @@ export const FlappyBirdGame: React.FC = () => {
         className="flex flex-col items-center select-none"
         onClick={handleJumpAction}
       >
-        <div className="relative rounded-3xl overflow-hidden border-2 border-cyan-500/40 shadow-[0_0_50px_rgba(6,182,212,0.25)] backdrop-blur-xl cursor-pointer">
+        <div className="relative rounded-3xl overflow-hidden border-2 border-cyan-500/40 shadow-[0_0_80px_rgba(6,182,212,0.3)] backdrop-blur-xl cursor-pointer">
           <canvas
             ref={canvasRef}
             width={CANVAS_WIDTH}
@@ -453,14 +468,14 @@ export const FlappyBirdGame: React.FC = () => {
 
           {/* 得分悬浮大字 */}
           <div className="absolute top-6 left-0 right-0 flex justify-center pointer-events-none">
-            <span className="text-5xl font-black text-white drop-shadow-[0_4px_8px_rgba(0,0,0,0.8)] tracking-wider">
+            <span className="text-6xl font-black text-white drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)] tracking-wider">
               {score}
             </span>
           </div>
         </div>
 
-        <p className="mt-4 text-xs text-white/50 hidden sm:block">
-          💡 点击画布或按 <kbd className="px-1.5 py-0.5 rounded bg-white/10 text-cyan-300 font-mono">空格 / W</kbd> 起飞跳跃
+        <p className="mt-4 text-xs text-white/60 hidden sm:block">
+          💡 点击画布或按 <kbd className="px-2 py-0.5 rounded-lg bg-white/15 text-cyan-300 font-mono font-bold">空格 / W / ↑</kbd> 起飞跳跃
         </p>
       </div>
     </GameContainer>

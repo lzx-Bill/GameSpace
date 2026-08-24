@@ -192,33 +192,56 @@ export const ${pascalName}Game: React.FC = () => {
       onRestart={resetGame}
       syncResult={lastSyncResult}
       isSavingScore={isSaving}
+      leftElements={
+        <>
+          <div className="text-[11px] font-black uppercase tracking-wider text-cyan-400 mb-2 flex items-center gap-1.5">
+            <span>🎮</span> 模式与挑战
+          </div>
+          <div className="p-3 rounded-2xl bg-white/5 border border-white/5 text-xs text-white/70 space-y-1.5">
+            <div className="font-bold text-white flex items-center gap-1">
+              <span>💡</span> 游戏目标
+            </div>
+            <p className="text-[11px] text-white/50 leading-relaxed">
+              在这个插槽中可以放置难度选择、关卡库、成就勋章或模式切换器。
+            </p>
+          </div>
+        </>
+      }
       statsElements={
-        <div className="flex justify-between items-center text-xs">
-          <span className="text-white/60">有效操作步数:</span>
-          <span className="font-bold text-cyan-300">{moves}</span>
-        </div>
+        <>
+          <div className="flex justify-between items-center text-xs py-1 border-b border-white/5">
+            <span className="text-white/60">有效操作步数:</span>
+            <span className="font-bold text-cyan-300 font-mono text-sm">{moves} 步</span>
+          </div>
+          <div className="flex justify-between items-center text-xs py-1">
+            <span className="text-white/60">游戏状态:</span>
+            <span className="font-bold text-emerald-400">运行中</span>
+          </div>
+        </>
       }
     >
-      {/* 游戏核心画布或棋盘视图 */}
-      <div className="w-[340px] h-[340px] sm:w-[400px] sm:h-[400px] rounded-2xl border-2 border-cyan-500/30 bg-slate-900/90 shadow-[0_0_40px_rgba(0,255,255,0.15)] flex flex-col items-center justify-center p-6 text-center">
+      {/* 游戏核心画布或棋盘视图 (自适应居中) */}
+      <div className="w-[330px] h-[330px] sm:w-[420px] sm:h-[420px] xl:w-[460px] xl:h-[460px] rounded-3xl border-2 border-cyan-500/40 bg-slate-900/90 shadow-[0_0_80px_rgba(6,182,212,0.25)] flex flex-col items-center justify-center p-6 text-center backdrop-blur-xl">
         <div className="text-6xl mb-4 animate-bounce">${icon}</div>
-        <h3 className="text-xl font-bold text-white mb-2">${name} 核心画板</h3>
-        <p className="text-xs text-white/50 mb-6 max-w-xs">
-          游戏框架已自动就绪（包含统一Header、暂停遮罩、云端成绩自动同步）。在当前组件实现你的核心渲染与物理更新循环即可！
+        <h3 className="text-2xl font-black text-white mb-2">${name} 核心舞台</h3>
+        <p className="text-xs text-white/50 mb-6 max-w-xs leading-relaxed">
+          3 栏全屏街机控制台架构已就绪。在此组件实现核心 Canvas / DOM 游戏渲染与物理时钟循环即可！
         </p>
 
         <div className="flex gap-3">
           <button
+            type="button"
             onClick={() => addScore(100)}
             disabled={isGameOver || isPaused}
-            className="px-4 py-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold rounded-xl text-sm transition"
+            className="px-5 py-2.5 bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-slate-950 font-black rounded-2xl text-xs transition shadow-lg active:scale-95"
           >
             +100 分 (模拟得分)
           </button>
           <button
+            type="button"
             onClick={setGameOver}
             disabled={isGameOver}
-            className="px-4 py-2 bg-red-500/20 hover:bg-red-500/30 border border-red-500/40 text-red-300 font-bold rounded-xl text-sm transition"
+            className="px-5 py-2.5 bg-red-500/20 hover:bg-red-500/30 border border-red-500/40 text-red-300 font-bold rounded-2xl text-xs transition active:scale-95"
           >
             模拟结算
           </button>

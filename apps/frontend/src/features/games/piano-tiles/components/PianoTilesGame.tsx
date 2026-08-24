@@ -3,12 +3,12 @@ import { GameContainer, useGameScoreSync } from "../../framework";
 import { pianoTilesManifest } from "../manifest";
 import {
   usePianoTilesStore,
-  GAME_HEIGHT,
   HIT_LINE_Y
 } from "../stores/usePianoTilesStore";
 import { SONGS } from "../utils/audioSynth";
 
 const TRACK_KEYS = ["D", "F", "J", "K"];
+const PIANO_GAME_HEIGHT = 600;
 
 export const PianoTilesGame: React.FC = () => {
   const requestRef = useRef<number | null>(null);
@@ -141,57 +141,75 @@ export const PianoTilesGame: React.FC = () => {
       onRestart={resetGame}
       syncResult={lastSyncResult}
       isSavingScore={isSaving}
+      leftElements={
+        <>
+          <div className="text-[11px] font-black uppercase tracking-wider text-cyan-400 mb-2 flex items-center gap-1.5">
+            <span>🎵</span> 传世曲目乐谱
+          </div>
+          <div className="space-y-2">
+            {SONGS.map((song) => {
+              const isSelected = currentSongId === song.id;
+              return (
+                <button
+                  key={song.id}
+                  type="button"
+                  onClick={() => selectSong(song.id)}
+                  className={`w-full p-3 rounded-2xl border text-left transition flex items-center justify-between ${
+                    isSelected
+                      ? "bg-gradient-to-r from-purple-500/30 to-pink-500/30 border-purple-400 text-white shadow-lg shadow-purple-500/20"
+                      : "bg-white/5 border-white/10 text-white/70 hover:bg-white/10 hover:text-white"
+                  }`}
+                >
+                  <div>
+                    <div className="text-xs font-bold">{song.name}</div>
+                    <div className="text-[10px] text-white/50">{song.composer} · {song.notes.length} 音阶</div>
+                  </div>
+                  {isSelected && <span className="text-cyan-400 text-xs font-bold">播放中 ♪</span>}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="p-3 rounded-2xl bg-white/5 border border-white/5 text-xs text-white/70 space-y-1.5 mt-3">
+            <div className="font-bold text-white flex items-center gap-1">
+              <span>🎹</span> 真实合成器引擎
+            </div>
+            <p className="text-[11px] text-white/50 leading-relaxed">
+              基于 Web Audio 泛音合成技术。每敲击一个黑块，实时计算音阶波形包络。
+            </p>
+          </div>
+        </>
+      }
       statsElements={
         <>
-          <div className="flex justify-between items-center text-xs">
-            <span className="text-white/60">当前曲目:</span>
-            <span className="font-bold text-cyan-300">{activeSong.name}</span>
-          </div>
-          <div className="flex justify-between items-center text-xs">
+          <div className="flex justify-between items-center text-xs py-1 border-b border-white/5">
             <span className="text-white/60">连击数 / 最大连击:</span>
-            <span className="font-bold text-yellow-300">
+            <span className="font-bold text-yellow-300 font-mono text-sm">
               {combo} <span className="text-white/40 font-normal">/ {maxCombo}</span>
             </span>
           </div>
-          <div className="flex justify-between items-center text-xs">
-            <span className="text-white/60">击中音符:</span>
-            <span className="font-bold text-purple-300">{notesHit} 音</span>
+          <div className="flex justify-between items-center text-xs py-1 border-b border-white/5">
+            <span className="text-white/60">击中音符数:</span>
+            <span className="font-bold text-purple-300 font-mono">{notesHit} 音</span>
           </div>
-          <div className="flex justify-between items-center text-xs">
-            <span className="text-white/60">精准度 (PERFECT):</span>
-            <span className="font-bold text-emerald-400">
+          <div className="flex justify-between items-center text-xs py-1 border-b border-white/5">
+            <span className="text-white/60">完美率 (PERFECT):</span>
+            <span className="font-bold text-emerald-400 font-mono">
               {notesHit > 0 ? `${Math.round((perfectHits / notesHit) * 100)}%` : "100%"}
             </span>
           </div>
-          <div className="flex justify-between items-center text-xs">
-            <span className="text-white/60">下落速率:</span>
-            <span className="font-bold text-cyan-400">{speed.toFixed(1)}x</span>
+          <div className="flex justify-between items-center text-xs py-1">
+            <span className="text-white/60">下落加速度:</span>
+            <span className="font-bold text-cyan-400 font-mono">{speed.toFixed(1)}x</span>
           </div>
         </>
       }
     >
-      <div className="flex flex-col items-center select-none max-w-sm w-full">
-        {/* 曲目选择栏 */}
-        <div className="flex items-center gap-1.5 mb-3 bg-slate-900/80 p-1.5 rounded-2xl border border-white/10 backdrop-blur-md">
-          {SONGS.map((song) => (
-            <button
-              key={song.id}
-              onClick={() => selectSong(song.id)}
-              className={`px-2.5 py-1 text-[11px] font-bold rounded-xl transition ${
-                currentSongId === song.id
-                  ? "bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-md shadow-purple-500/30"
-                  : "text-white/60 hover:text-white hover:bg-white/5"
-              }`}
-            >
-              {song.name.split(" ")[0]}
-            </button>
-          ))}
-        </div>
-
-        {/* 4 轨琴键主体区域 */}
+      <div className="flex flex-col items-center select-none max-w-md w-full">
+        {/* 4 轨琴键主体区域 (大号全屏适配) */}
         <div
-          className="relative w-[340px] rounded-3xl overflow-hidden border-2 border-purple-500/40 bg-slate-950/90 shadow-[0_0_60px_rgba(168,85,247,0.25)] backdrop-blur-xl"
-          style={{ height: `${GAME_HEIGHT}px` }}
+          className="relative w-[340px] sm:w-[380px] xl:w-[400px] rounded-3xl overflow-hidden border-2 border-purple-500/40 bg-slate-950/95 shadow-[0_0_80px_rgba(168,85,247,0.3)] backdrop-blur-xl"
+          style={{ height: `${PIANO_GAME_HEIGHT}px` }}
         >
           {/* 4 条音轨垂直分割网格 */}
           <div className="absolute inset-0 grid grid-cols-4 divide-x divide-white/10 pointer-events-none">
@@ -200,7 +218,7 @@ export const PianoTilesGame: React.FC = () => {
                 key={trackIdx}
                 className={`h-full transition-colors duration-75 ${
                   activeTrackPress[trackIdx]
-                    ? "bg-cyan-400/15 ring-2 ring-cyan-400/50"
+                    ? "bg-cyan-400/20 ring-2 ring-cyan-400/50"
                     : isGameOver && failedTrack === trackIdx
                     ? "bg-red-500/40"
                     : ""
@@ -211,7 +229,7 @@ export const PianoTilesGame: React.FC = () => {
 
           {/* 判定线 (Hit Line) */}
           <div
-            className="absolute left-0 right-0 h-1 bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 shadow-[0_0_15px_rgba(34,211,238,0.8)] pointer-events-none z-10"
+            className="absolute left-0 right-0 h-1 bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 shadow-[0_0_20px_rgba(34,211,238,0.9)] pointer-events-none z-10"
             style={{ top: `${HIT_LINE_Y}px` }}
           />
 
@@ -234,19 +252,19 @@ export const PianoTilesGame: React.FC = () => {
               >
                 <div
                   className={`
-                    w-full h-full rounded-2xl border flex flex-col items-center justify-between p-2 shadow-lg
+                    w-full h-full rounded-2xl border flex flex-col items-center justify-between p-2.5 shadow-xl
                     ${
                       tile.hit
                         ? "bg-cyan-900/60 border-cyan-500/40 text-cyan-300"
-                        : "bg-gradient-to-b from-slate-900 via-purple-950 to-slate-900 border-purple-500/60 shadow-[0_0_20px_rgba(168,85,247,0.3)] text-white"
+                        : "bg-gradient-to-b from-slate-900 via-purple-950 to-slate-900 border-purple-500/60 shadow-[0_0_25px_rgba(168,85,247,0.35)] text-white"
                     }
                   `}
                 >
-                  <span className="text-[10px] font-mono opacity-50 font-bold">
+                  <span className="text-[11px] font-mono opacity-60 font-bold">
                     {tile.note}
                   </span>
-                  <div className="w-8 h-1 rounded-full bg-white/20" />
-                  <span className="text-xs font-black text-purple-300">♪</span>
+                  <div className="w-10 h-1.5 rounded-full bg-white/20" />
+                  <span className="text-sm font-black text-purple-300">♪</span>
                 </div>
               </div>
             );
@@ -257,18 +275,18 @@ export const PianoTilesGame: React.FC = () => {
             <div
               key={effect.id}
               style={{ left: `${effect.x}px`, top: `${effect.y}px` }}
-              className={`absolute -translate-x-1/2 pointer-events-none font-black text-xs sm:text-sm animate-bounce z-20 ${
+              className={`absolute -translate-x-1/2 pointer-events-none font-black text-sm sm:text-base animate-bounce z-20 ${
                 effect.type === "PERFECT"
-                  ? "text-cyan-300 drop-shadow-[0_0_8px_rgba(6,182,212,0.9)]"
-                  : "text-yellow-300 drop-shadow-[0_0_8px_rgba(234,179,8,0.9)]"
+                  ? "text-cyan-300 drop-shadow-[0_0_12px_rgba(6,182,212,1)]"
+                  : "text-yellow-300 drop-shadow-[0_0_12px_rgba(234,179,8,1)]"
               }`}
             >
               {effect.text}
             </div>
           ))}
 
-          {/* 底部按键交互区域 (支持鼠标/触控点击) */}
-          <div className="absolute bottom-0 left-0 right-0 h-28 grid grid-cols-4 gap-1 p-2 z-20">
+          {/* 底部按键交互区域 */}
+          <div className="absolute bottom-0 left-0 right-0 h-32 grid grid-cols-4 gap-1.5 p-2.5 z-20">
             {[0, 1, 2, 3].map((trackIdx) => (
               <button
                 key={trackIdx}
@@ -285,17 +303,17 @@ export const PianoTilesGame: React.FC = () => {
                 }}
                 onTouchEnd={() => setTrackPressed(trackIdx, false)}
                 className={`
-                  rounded-2xl flex flex-col items-center justify-center border font-black text-lg transition-all active:scale-95
+                  rounded-2xl flex flex-col items-center justify-center border font-black text-xl transition-all active:scale-95 shadow-lg
                   ${
                     activeTrackPress[trackIdx]
-                      ? "bg-gradient-to-b from-cyan-400 to-blue-500 text-slate-950 border-white shadow-lg shadow-cyan-500/50"
-                      : "bg-slate-900/80 hover:bg-slate-800/80 text-white/90 border-white/10"
+                      ? "bg-gradient-to-b from-cyan-400 to-blue-500 text-slate-950 border-white shadow-xl shadow-cyan-500/60"
+                      : "bg-slate-900/85 hover:bg-slate-800/85 text-white/90 border-white/15"
                   }
                 `}
               >
                 <span>{TRACK_KEYS[trackIdx]}</span>
-                <span className="text-[9px] text-white/40 font-normal">
-                  轨 {trackIdx + 1}
+                <span className="text-[10px] text-white/40 font-normal mt-0.5">
+                  音轨 {trackIdx + 1}
                 </span>
               </button>
             ))}
@@ -303,19 +321,20 @@ export const PianoTilesGame: React.FC = () => {
 
           {/* 踩错失败提示浮层 */}
           {isGameOver && (
-            <div className="absolute inset-0 bg-red-950/80 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center z-30">
-              <div className="text-4xl mb-2">💥</div>
+            <div className="absolute inset-0 bg-red-950/85 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center z-30 animate-in fade-in">
+              <div className="text-5xl mb-2">💥</div>
               <h3 className="text-2xl font-black text-white mb-1">
                 {failReason === "TAPPED_WHITE" ? "踩到白块啦！" : "漏掉黑块啦！"}
               </h3>
-              <p className="text-xs text-red-300/80 mb-4">
+              <p className="text-xs text-red-300/80 mb-5">
                 {failReason === "TAPPED_WHITE"
                   ? "注意保持专注，只敲击滑落的黑色音符块"
-                  : "黑块掉出屏幕底部，速度越来越快了！"}
+                  : "黑块掉出屏幕底部，节奏越来越快了！"}
               </p>
               <button
+                type="button"
                 onClick={resetGame}
-                className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-purple-500 to-pink-500 font-bold text-white shadow-lg hover:scale-105 transition"
+                className="px-8 py-3 rounded-2xl bg-gradient-to-r from-purple-500 to-pink-500 font-black text-white shadow-xl shadow-purple-500/30 hover:scale-105 transition"
               >
                 再试一次
               </button>
@@ -323,8 +342,8 @@ export const PianoTilesGame: React.FC = () => {
           )}
         </div>
 
-        <p className="mt-3 text-xs text-white/50 hidden sm:block">
-          💡 使用键盘 <kbd className="px-1.5 py-0.5 rounded bg-white/10 text-cyan-300 font-mono">D / F / J / K</kbd> 或点击对应音轨奏响音符
+        <p className="mt-3 text-xs text-white/60 hidden sm:block">
+          💡 敲击键盘 <kbd className="px-2 py-0.5 rounded-lg bg-white/15 text-cyan-300 font-mono font-bold">D / F / J / K</kbd> 或 <kbd className="px-2 py-0.5 rounded-lg bg-white/15 text-cyan-300 font-mono font-bold">1 / 2 / 3 / 4</kbd>
         </p>
       </div>
     </GameContainer>

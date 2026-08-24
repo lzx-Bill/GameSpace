@@ -9,15 +9,13 @@ import {
 import {
   MAP_COLS,
   MAP_ROWS,
-  TILE_SIZE,
-  TileType
+  TILE_SIZE
 } from "../data/map";
 import { Direction } from "../utils/ghostAI";
 
-const CANVAS_WIDTH = MAP_COLS * TILE_SIZE; // 342
-const CANVAS_HEIGHT = MAP_ROWS * TILE_SIZE; // 378
+const CANVAS_WIDTH = MAP_COLS * TILE_SIZE; // 418
+const CANVAS_HEIGHT = MAP_ROWS * TILE_SIZE; // 462
 
-// Web Audio API 纯净音效合成
 class PacmanAudioEngine {
   private ctx: AudioContext | null = null;
   private lastWakaTime = 0;
@@ -113,6 +111,13 @@ class PacmanAudioEngine {
 
 const pacmanAudio = new PacmanAudioEngine();
 
+const GHOST_DESCRIPTIONS = [
+  { name: "Blinky", color: "#ef4444", role: "赤影追击", desc: "直线锁定，紧追不舍" },
+  { name: "Pinky", color: "#f472b6", role: "粉影伏击", desc: "预判走位，前方堵截" },
+  { name: "Inky", color: "#38bdf8", role: "青影夹击", desc: "配合赤影，两面包抄" },
+  { name: "Clyde", color: "#fb923c", role: "橙影巡游", desc: "远追近退，徘徊不定" }
+];
+
 export const PacmanGame: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const frameRef = useRef<number | null>(null);
@@ -145,14 +150,12 @@ export const PacmanGame: React.FC = () => {
 
   const { syncScore, isSaving, lastSyncResult } = useGameScoreSync(pacmanManifest);
 
-  // 初始自动开局
   useEffect(() => {
     if (!isPlaying && !isGameOver && !isWon) {
       startGame();
     }
   }, []);
 
-  // 键盘操作监听
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "p" || e.key === "P" || e.key === "Escape") {
@@ -197,7 +200,6 @@ export const PacmanGame: React.FC = () => {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isPaused, isGameOver, isWon, setNextDirection, togglePause]);
 
-  // 战绩结算持久化
   useEffect(() => {
     if (isGameOver || isWon) {
       const duration = startTime ? Math.floor((Date.now() - startTime) / 1000) : 0;
@@ -209,7 +211,6 @@ export const PacmanGame: React.FC = () => {
     }
   }, [isGameOver, isWon]);
 
-  // 游戏主渲染时钟
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -245,15 +246,14 @@ export const PacmanGame: React.FC = () => {
     };
   }, [isPlaying, isGameOver, isWon, isPaused, pacmanX, pacmanY, pacmanDir, mouthAngle, ghosts, floatingTexts, grid]);
 
-  // 绘制迷宫、豆子、幽灵、吃豆人
   const drawGame = (ctx: CanvasRenderingContext2D) => {
     ctx.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
 
-    // 1. 背景
+    // 背景
     ctx.fillStyle = "#030712";
     ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
 
-    // 2. 绘制迷宫网格与豆子
+    // 迷宫网格与豆子
     for (let r = 0; r < MAP_ROWS; r++) {
       for (let c = 0; c < MAP_COLS; c++) {
         const tile = grid[r][c];
@@ -261,30 +261,26 @@ export const PacmanGame: React.FC = () => {
         const y = r * TILE_SIZE;
 
         if (tile === 1) {
-          // 霓虹蓝色墙体
           ctx.fillStyle = "#1e1b4b";
           ctx.fillRect(x, y, TILE_SIZE, TILE_SIZE);
           ctx.strokeStyle = "#38bdf8";
           ctx.lineWidth = 1.5;
           ctx.strokeRect(x + 1, y + 1, TILE_SIZE - 2, TILE_SIZE - 2);
         } else if (tile === 2) {
-          // 普通小豆子
           ctx.fillStyle = "#fef08a";
           ctx.beginPath();
-          ctx.arc(x + TILE_SIZE / 2, y + TILE_SIZE / 2, 2.5, 0, Math.PI * 2);
+          ctx.arc(x + TILE_SIZE / 2, y + TILE_SIZE / 2, 3, 0, Math.PI * 2);
           ctx.fill();
         } else if (tile === 3) {
-          // 大能量豆 (呼吸闪烁)
           const pulse = (Math.sin(performance.now() * 0.008) + 1) * 2;
           ctx.fillStyle = "#fbbf24";
           ctx.shadowColor = "#fbbf24";
-          ctx.shadowBlur = 8;
+          ctx.shadowBlur = 10;
           ctx.beginPath();
-          ctx.arc(x + TILE_SIZE / 2, y + TILE_SIZE / 2, 5 + pulse * 0.5, 0, Math.PI * 2);
+          ctx.arc(x + TILE_SIZE / 2, y + TILE_SIZE / 2, 6 + pulse * 0.5, 0, Math.PI * 2);
           ctx.fill();
           ctx.shadowBlur = 0;
         } else if (tile === 4) {
-          // 幽灵房门
           ctx.strokeStyle = "#f472b6";
           ctx.lineWidth = 2;
           ctx.beginPath();
@@ -295,27 +291,26 @@ export const PacmanGame: React.FC = () => {
       }
     }
 
-    // 3. 绘制 4 个幽灵
+    // 绘制 4 个幽灵
     for (const ghost of ghosts) {
       drawGhost(ctx, ghost);
     }
 
-    // 4. 绘制吃豆人 (Pac-Man)
+    // 绘制吃豆人
     drawPacman(ctx, pacmanX, pacmanY, pacmanDir, mouthAngle);
 
-    // 5. 绘制得分悬浮文字
+    // 浮动得分文字
     for (const txt of floatingTexts) {
       ctx.save();
       ctx.globalAlpha = txt.alpha;
       ctx.fillStyle = txt.color;
-      ctx.font = "bold 11px sans-serif";
+      ctx.font = "bold 13px sans-serif";
       ctx.textAlign = "center";
       ctx.fillText(txt.text, txt.x, txt.y);
       ctx.restore();
     }
   };
 
-  // 绘制吃豆人
   const drawPacman = (
     ctx: CanvasRenderingContext2D,
     x: number,
@@ -334,7 +329,7 @@ export const PacmanGame: React.FC = () => {
 
     ctx.fillStyle = "#facc15";
     ctx.shadowColor = "#facc15";
-    ctx.shadowBlur = 10;
+    ctx.shadowBlur = 12;
     ctx.beginPath();
     ctx.arc(
       0,
@@ -349,7 +344,6 @@ export const PacmanGame: React.FC = () => {
     ctx.restore();
   };
 
-  // 绘制幽灵
   const drawGhost = (ctx: CanvasRenderingContext2D, ghost: GhostEntity) => {
     ctx.save();
     ctx.translate(ghost.x, ghost.y);
@@ -359,20 +353,16 @@ export const PacmanGame: React.FC = () => {
     const isEaten = ghost.state === "EATEN";
 
     if (!isEaten) {
-      // 身体颜色
       if (isFrightened) {
-        // 临近恢复时白蓝闪烁
         const isFlashing = frightenedRemaining < 2000 && Math.floor(frightenedRemaining / 200) % 2 === 0;
         ctx.fillStyle = isFlashing ? "#ffffff" : "#1d4ed8";
       } else {
         ctx.fillStyle = ghost.color;
       }
 
-      // 圆顶与下摆波浪裙边
       ctx.beginPath();
       ctx.arc(0, -2, radius, Math.PI, 0, false);
       ctx.lineTo(radius, radius);
-      // 底部 3 个波浪
       ctx.lineTo(radius * 0.33, radius - 3);
       ctx.lineTo(0, radius);
       ctx.lineTo(-radius * 0.33, radius - 3);
@@ -381,7 +371,6 @@ export const PacmanGame: React.FC = () => {
       ctx.fill();
     }
 
-    // 绘制眼睛 (眼白 + 瞳孔)
     const eyeOffset = {
       UP: { x: 0, y: -2 },
       DOWN: { x: 0, y: 2 },
@@ -389,25 +378,22 @@ export const PacmanGame: React.FC = () => {
       RIGHT: { x: 2, y: 0 }
     }[ghost.dir];
 
-    // 左眼白
     ctx.fillStyle = "#ffffff";
     ctx.beginPath();
-    ctx.arc(-3, -2, 2.5, 0, Math.PI * 2);
+    ctx.arc(-3.5, -2, 3, 0, Math.PI * 2);
     ctx.fill();
 
-    // 右眼白
     ctx.beginPath();
-    ctx.arc(3, -2, 2.5, 0, Math.PI * 2);
+    ctx.arc(3.5, -2, 3, 0, Math.PI * 2);
     ctx.fill();
 
-    // 瞳孔
     ctx.fillStyle = isFrightened ? "#f87171" : "#1e3a8a";
     ctx.beginPath();
-    ctx.arc(-3 + eyeOffset.x * 0.6, -2 + eyeOffset.y * 0.6, 1.2, 0, Math.PI * 2);
+    ctx.arc(-3.5 + eyeOffset.x * 0.7, -2 + eyeOffset.y * 0.7, 1.5, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.beginPath();
-    ctx.arc(3 + eyeOffset.x * 0.6, -2 + eyeOffset.y * 0.6, 1.2, 0, Math.PI * 2);
+    ctx.arc(3.5 + eyeOffset.x * 0.7, -2 + eyeOffset.y * 0.7, 1.5, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.restore();
@@ -424,24 +410,59 @@ export const PacmanGame: React.FC = () => {
       onRestart={resetGame}
       syncResult={lastSyncResult}
       isSavingScore={isSaving}
+      leftElements={
+        <>
+          <div className="text-[11px] font-black uppercase tracking-wider text-cyan-400 mb-2 flex items-center gap-1.5">
+            <span>👻</span> 幽灵图鉴与性格 AI
+          </div>
+          <div className="space-y-1.5">
+            {GHOST_DESCRIPTIONS.map((g) => (
+              <div
+                key={g.name}
+                className="p-2.5 rounded-2xl bg-white/5 border border-white/5 flex items-center justify-between"
+              >
+                <div className="flex items-center gap-2.5">
+                  <div
+                    className="w-3.5 h-3.5 rounded-full shadow-md"
+                    style={{ backgroundColor: g.color }}
+                  />
+                  <div>
+                    <div className="text-xs font-bold text-white">{g.name} · {g.role}</div>
+                    <div className="text-[10px] text-white/50">{g.desc}</div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="p-3 rounded-2xl bg-white/5 border border-white/5 text-xs text-white/70 space-y-1.5 mt-3">
+            <div className="font-bold text-white flex items-center gap-1">
+              <span>⚡</span> 能量豆反杀连击
+            </div>
+            <p className="text-[11px] text-white/50 leading-relaxed">
+              吃大能量豆后幽灵变蓝，连续吃幽灵分值按指数翻倍：200 $\to$ 400 $\to$ 800 $\to$ 1600！
+            </p>
+          </div>
+        </>
+      }
       statsElements={
         <>
-          <div className="flex justify-between items-center text-xs">
+          <div className="flex justify-between items-center text-xs py-1 border-b border-white/5">
             <span className="text-white/60">剩余生命:</span>
-            <span className="text-yellow-400 font-bold tracking-widest">
+            <span className="text-yellow-400 font-bold tracking-widest font-mono">
               {"🟡 ".repeat(Math.max(0, lives))}
             </span>
           </div>
-          <div className="flex justify-between items-center text-xs">
+          <div className="flex justify-between items-center text-xs py-1 border-b border-white/5">
             <span className="text-white/60">剩余豆子:</span>
-            <span className="font-bold text-cyan-300">
-              {dotsRemaining} <span className="text-white/40 font-normal">/ {totalDots}</span>
+            <span className="font-bold text-cyan-300 font-mono text-sm">
+              {dotsRemaining} <span className="text-white/40 font-normal text-xs">/ {totalDots}</span>
             </span>
           </div>
           {frightenedRemaining > 0 && (
-            <div className="flex justify-between items-center text-xs bg-blue-950/60 p-1.5 rounded-lg border border-blue-500/30">
-              <span className="text-blue-300">⚡ 反杀狂暴:</span>
-              <span className="font-bold text-cyan-300 animate-pulse">
+            <div className="flex justify-between items-center text-xs bg-blue-950/70 p-2 rounded-xl border border-blue-500/40">
+              <span className="text-blue-300 font-bold">⚡ 反杀狂暴:</span>
+              <span className="font-bold text-cyan-300 animate-pulse font-mono text-sm">
                 {(frightenedRemaining / 1000).toFixed(1)}s
               </span>
             </div>
@@ -449,9 +470,9 @@ export const PacmanGame: React.FC = () => {
         </>
       }
     >
-      <div className="flex flex-col items-center select-none max-w-sm w-full">
-        {/* 迷宫画布 */}
-        <div className="relative rounded-3xl overflow-hidden border-2 border-cyan-500/40 shadow-[0_0_60px_rgba(6,182,212,0.25)] bg-slate-950/90 backdrop-blur-xl">
+      <div className="flex flex-col items-center select-none max-w-md w-full">
+        {/* 迷宫画布 (大号全屏适配) */}
+        <div className="relative rounded-3xl overflow-hidden border-2 border-cyan-500/40 shadow-[0_0_80px_rgba(6,182,212,0.3)] bg-slate-950/95 backdrop-blur-xl">
           <canvas
             ref={canvasRef}
             width={CANVAS_WIDTH}
@@ -459,15 +480,15 @@ export const PacmanGame: React.FC = () => {
             className="block"
           />
 
-          {/* 获胜通关浮层 */}
           {isWon && (
-            <div className="absolute inset-0 bg-slate-950/85 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center z-30">
-              <div className="text-5xl mb-2 animate-bounce">🏆</div>
-              <h3 className="text-2xl font-black text-white mb-1">大获全胜！</h3>
-              <p className="text-xs text-cyan-300 mb-4">你吃光了迷宫中的所有豆子！</p>
+            <div className="absolute inset-0 bg-slate-950/85 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center z-30 animate-in fade-in">
+              <div className="text-6xl mb-2 animate-bounce">🏆</div>
+              <h3 className="text-3xl font-black text-white mb-1">大获全胜！</h3>
+              <p className="text-sm text-cyan-300 mb-6">你吃光了迷宫中的所有豆子！</p>
               <button
+                type="button"
                 onClick={resetGame}
-                className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 font-bold text-slate-950 shadow-lg hover:scale-105 transition"
+                className="px-8 py-3 rounded-2xl bg-gradient-to-r from-cyan-400 via-teal-400 to-blue-500 font-black text-slate-950 shadow-xl shadow-cyan-500/30 hover:scale-105 transition"
               >
                 再来一局
               </button>
@@ -478,6 +499,7 @@ export const PacmanGame: React.FC = () => {
         {/* 移动端虚拟方向键 */}
         <div className="mt-4 flex flex-col items-center gap-1.5 sm:hidden">
           <button
+            type="button"
             onClick={() => setNextDirection("UP")}
             className="w-16 h-12 rounded-xl bg-white/10 active:bg-white/20 text-white font-bold flex items-center justify-center border border-white/10"
           >
@@ -485,18 +507,21 @@ export const PacmanGame: React.FC = () => {
           </button>
           <div className="flex gap-4">
             <button
+              type="button"
               onClick={() => setNextDirection("LEFT")}
               className="w-16 h-12 rounded-xl bg-white/10 active:bg-white/20 text-white font-bold flex items-center justify-center border border-white/10"
             >
               ◀
             </button>
             <button
+              type="button"
               onClick={() => setNextDirection("DOWN")}
               className="w-16 h-12 rounded-xl bg-white/10 active:bg-white/20 text-white font-bold flex items-center justify-center border border-white/10"
             >
               ▼
             </button>
             <button
+              type="button"
               onClick={() => setNextDirection("RIGHT")}
               className="w-16 h-12 rounded-xl bg-white/10 active:bg-white/20 text-white font-bold flex items-center justify-center border border-white/10"
             >
@@ -505,8 +530,8 @@ export const PacmanGame: React.FC = () => {
           </div>
         </div>
 
-        <p className="mt-3 text-xs text-white/50 hidden sm:block">
-          💡 使用 <kbd className="px-1.5 py-0.5 rounded bg-white/10 text-cyan-300 font-mono">W / A / S / D</kbd> 或方向键控制吃豆人走位与反杀
+        <p className="mt-3 text-xs text-white/60 hidden sm:block">
+          💡 使用 <kbd className="px-2 py-0.5 rounded-lg bg-white/15 text-cyan-300 font-mono font-bold">W / A / S / D</kbd> 或方向键控制吃豆人走位
         </p>
       </div>
     </GameContainer>

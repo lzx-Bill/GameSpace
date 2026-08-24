@@ -1,18 +1,12 @@
-import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
-import { useNavigate } from "react-router-dom";
+import React, { useState, useEffect } from "react";
 import { useTetrisGameStore, stopGameLoop, updateGameLoopSpeed } from "../stores";
 import { TetrisCanvas } from "./TetrisCanvas";
-import { GameStats } from "./GameStats";
-import { GameControls } from "./GameControls";
 import { GameSettings } from "./GameSettings";
-import { GameOverModal } from "./GameOverModal";
 import { Difficulty } from "../types";
-import { useGameScoreSync } from "../../framework";
+import { GameContainer, useGameScoreSync } from "../../framework";
 import { tetrisManifest } from "../manifest";
 
 export const TetrisGame: React.FC = () => {
-  const navigate = useNavigate();
   const {
     startGame,
     pauseGame,
@@ -33,14 +27,14 @@ export const TetrisGame: React.FC = () => {
     lines,
     totalPieces,
     maxCombo,
-    tSpins
+    tSpins,
+    hardDrops,
+    combo
   } = useTetrisGameStore();
 
   const { syncScore, isSaving, lastSyncResult } = useGameScoreSync(tetrisManifest);
   const [startTime, setStartTime] = useState<number | null>(null);
-
   const [showSettings, setShowSettings] = useState(false);
-  const [showGameOver, setShowGameOver] = useState(false);
 
   useEffect(() => {
     if (isPlaying && !isPaused && !gameOver) {
@@ -56,7 +50,6 @@ export const TetrisGame: React.FC = () => {
 
   useEffect(() => {
     if (gameOver) {
-      setShowGameOver(true);
       stopGameLoop();
       const duration = startTime ? Math.floor((Date.now() - startTime) / 1000) : 0;
       syncScore({
@@ -118,114 +111,120 @@ export const TetrisGame: React.FC = () => {
     resetGame();
     startGame();
     setStartTime(Date.now());
-    setShowGameOver(false);
   };
 
-  const handleRestart = () => {
-    handleStartGame();
-  };
-
-  const handleSettingsChange = (difficulty: Difficulty) => {
-    setDifficulty(difficulty);
+  const handleSettingsChange = (diff: Difficulty) => {
+    setDifficulty(diff);
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 flex items-start justify-center p-4 py-8">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="max-w-6xl w-full"
-      >
-        <div className="flex justify-between items-center mb-6">
-          <div className="text-left">
-            <h1 className="text-4xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-600 mb-1">
-              🧱 俄罗斯方块
-            </h1>
-            <p className="text-gray-300 text-sm">TETRIS · 游客可直接畅玩</p>
+    <GameContainer
+      manifest={tetrisManifest}
+      score={score}
+      highScore={0}
+      isGameOver={gameOver}
+      isPaused={isPaused}
+      onPauseToggle={() => (isPaused ? resumeGame() : pauseGame())}
+      onRestart={handleStartGame}
+      syncResult={lastSyncResult}
+      isSavingScore={isSaving}
+      leftElements={
+        <>
+          <div className="text-[11px] font-black uppercase tracking-wider text-purple-400 mb-2 flex items-center gap-1.5">
+            <span>⚙️</span> 难度与下落设定
           </div>
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => navigate("/games")}
-            className="px-6 py-2 bg-slate-700/50 hover:bg-slate-600/50 text-white rounded-lg border border-purple-500/30 backdrop-blur-sm transition-all"
-          >
-            返回
-          </motion.button>
+          <div className="space-y-2">
+            <button
+              type="button"
+              onClick={() => setShowSettings(true)}
+              className="w-full py-2.5 px-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-white transition flex items-center justify-between"
+            >
+              <span>调整方块难度</span>
+              <span className="text-cyan-300">配置 →</span>
+            </button>
+          </div>
+
+          <div className="p-3 rounded-2xl bg-white/5 border border-white/5 text-xs text-white/70 space-y-1.5 mt-3">
+            <div className="font-bold text-white flex items-center gap-1">
+              <span>🔄</span> T-Spin 与多行消除
+            </div>
+            <p className="text-[11px] text-white/50 leading-relaxed">
+              硬降直接加分；四行消除（Tetris）或 T-Spin 旋转卡位可获得超额奖励分与连击加成。
+            </p>
+          </div>
+        </>
+      }
+      statsElements={
+        <>
+          <div className="flex justify-between items-center text-xs py-1 border-b border-white/5">
+            <span className="text-white/60">当前等级:</span>
+            <span className="font-bold text-purple-300 font-mono text-sm">{level} 阶</span>
+          </div>
+          <div className="flex justify-between items-center text-xs py-1 border-b border-white/5">
+            <span className="text-white/60">已消除行数:</span>
+            <span className="font-bold text-cyan-300 font-mono text-sm">{lines} 行</span>
+          </div>
+          <div className="flex justify-between items-center text-xs py-1 border-b border-white/5">
+            <span className="text-white/60">连击数 / 最大连击:</span>
+            <span className="font-bold text-yellow-300 font-mono">
+              {combo}x <span className="text-white/40 font-normal">/ {maxCombo}x</span>
+            </span>
+          </div>
+          <div className="flex justify-between items-center text-xs py-1">
+            <span className="text-white/60">T-Spin / 硬降:</span>
+            <span className="font-bold text-emerald-400 font-mono">
+              {tSpins} 次 / {hardDrops} 次
+            </span>
+          </div>
+        </>
+      }
+    >
+      <div className="flex flex-col items-center select-none max-w-md w-full">
+        {/* 俄罗斯方块画布 */}
+        <div className="relative p-3 rounded-3xl bg-slate-900/90 border-2 border-purple-500/40 shadow-[0_0_80px_rgba(168,85,247,0.3)] backdrop-blur-xl">
+          <TetrisCanvas boardWidth={10} boardHeight={20} />
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-          <div className="lg:col-span-3">
-            <div className="flex justify-center mb-6">
-              <TetrisCanvas boardWidth={10} boardHeight={20} />
-            </div>
-
-            <div className="flex justify-center gap-4">
-              {!isPlaying ? (
-                <button
-                  onClick={handleStartGame}
-                  className="px-8 py-3 bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-bold rounded-lg hover:from-cyan-600 hover:to-purple-700 transition-all transform hover:scale-105 shadow-lg"
-                >
-                  开始游戏
-                </button>
-              ) : (
-                <>
-                  <button
-                    onClick={() => setShowSettings(true)}
-                    className="px-6 py-3 bg-gray-700 text-white font-bold rounded-lg hover:bg-gray-600 transition-all"
-                  >
-                    设置
-                  </button>
-                  <button
-                    onClick={handleRestart}
-                    className="px-6 py-3 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 transition-all"
-                  >
-                    重新开始
-                  </button>
-                </>
-              )}
-            </div>
-          </div>
-
-          <div className="space-y-6">
-            <GameStats />
-            <GameControls />
-          </div>
-        </div>
-
-        {isPaused && isPlaying && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50"
-          >
-            <div className="text-center">
-              <h2 className="text-4xl font-bold text-white mb-4">游戏暂停</h2>
-              <p className="text-gray-300 mb-6">按 P 键继续游戏</p>
+        {/* 启动与控制按钮 */}
+        <div className="flex gap-3 mt-4 w-full max-w-xs">
+          {!isPlaying ? (
+            <button
+              type="button"
+              onClick={handleStartGame}
+              className="w-full py-3 rounded-2xl bg-gradient-to-r from-cyan-400 via-teal-400 to-purple-500 font-black text-slate-950 shadow-xl shadow-cyan-500/30 hover:scale-105 transition"
+            >
+              开始游戏
+            </button>
+          ) : (
+            <>
               <button
-                onClick={resumeGame}
-                className="px-8 py-3 bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-bold rounded-lg hover:from-cyan-600 hover:to-purple-700 transition-all"
+                type="button"
+                onClick={() => setShowSettings(true)}
+                className="flex-1 py-2.5 rounded-2xl bg-slate-800/80 hover:bg-slate-700/80 border border-white/10 text-xs font-bold text-white transition"
               >
-                继续游戏
+                设置
               </button>
-            </div>
-          </motion.div>
-        )}
-      </motion.div>
+              <button
+                type="button"
+                onClick={handleStartGame}
+                className="flex-1 py-2.5 rounded-2xl bg-red-600/80 hover:bg-red-500/80 border border-red-500/40 text-xs font-bold text-white transition"
+              >
+                重开
+              </button>
+            </>
+          )}
+        </div>
 
-      <GameSettings
-        isOpen={showSettings}
-        onClose={() => setShowSettings(false)}
-        onSettingsChange={handleSettingsChange}
-      />
+        <p className="mt-3 text-xs text-white/60 hidden sm:block">
+          💡 <kbd className="px-1.5 py-0.5 rounded bg-white/15 text-cyan-300 font-mono font-bold">↑</kbd> 旋转 · <kbd className="px-1.5 py-0.5 rounded bg-white/15 text-cyan-300 font-mono font-bold">空格</kbd> 硬降 · <kbd className="px-1.5 py-0.5 rounded bg-white/15 text-cyan-300 font-mono font-bold">Shift</kbd> 暂存
+        </p>
 
-      <GameOverModal
-        isOpen={showGameOver}
-        onClose={() => setShowGameOver(false)}
-        onRestart={handleRestart}
-        score={score}
-        syncResult={lastSyncResult}
-        isSavingScore={isSaving}
-      />
-    </div>
+        <GameSettings
+          isOpen={showSettings}
+          onClose={() => setShowSettings(false)}
+          onSettingsChange={handleSettingsChange}
+        />
+      </div>
+    </GameContainer>
   );
 };

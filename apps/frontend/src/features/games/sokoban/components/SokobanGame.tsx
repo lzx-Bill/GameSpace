@@ -33,12 +33,10 @@ export const SokobanGame: React.FC = () => {
 
   const { syncScore, isSaving, lastSyncResult } = useGameScoreSync(sokobanManifest);
 
-  // 初始加载当前关卡
   useEffect(() => {
     loadLevel(currentLevelIndex);
   }, []);
 
-  // 关卡通关时持久化战绩
   useEffect(() => {
     if (isLevelCompleted) {
       const duration = startTime ? Math.floor((Date.now() - startTime) / 1000) : 0;
@@ -50,7 +48,6 @@ export const SokobanGame: React.FC = () => {
     }
   }, [isLevelCompleted]);
 
-  // 键盘操作监听
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "p" || e.key === "P" || e.key === "Escape") {
@@ -70,7 +67,7 @@ export const SokobanGame: React.FC = () => {
           break;
         case "ArrowDown":
         case "s":
-          case "S":
+        case "S":
           dir = "DOWN";
           break;
         case "ArrowLeft":
@@ -114,7 +111,6 @@ export const SokobanGame: React.FC = () => {
 
   const currentLevelData = SOKOBAN_LEVELS[currentLevelIndex];
 
-  // 渲染角色朝向图标
   const getPlayerIcon = () => {
     switch (playerDir) {
       case "UP":
@@ -139,72 +135,78 @@ export const SokobanGame: React.FC = () => {
       onRestart={resetLevel}
       syncResult={lastSyncResult}
       isSavingScore={isSaving}
+      leftElements={
+        <>
+          <div className="text-[11px] font-black uppercase tracking-wider text-cyan-400 mb-2 flex items-center gap-1.5">
+            <span>🗺️</span> 关卡库选择 (10 关)
+          </div>
+          <div className="space-y-1.5 max-h-[300px] overflow-y-auto pr-1 custom-scrollbar">
+            {SOKOBAN_LEVELS.map((lvl, idx) => {
+              const isUnlocked = idx <= unlockedLevel;
+              const isCurrent = idx === currentLevelIndex;
+              const stars = levelStars[idx] || 0;
+
+              return (
+                <button
+                  key={lvl.id}
+                  type="button"
+                  disabled={!isUnlocked}
+                  onClick={() => loadLevel(idx)}
+                  className={`w-full p-2.5 rounded-2xl border text-left transition flex items-center justify-between ${
+                    isCurrent
+                      ? "bg-gradient-to-r from-cyan-500/30 to-blue-500/30 border-cyan-400 text-white shadow-md shadow-cyan-500/20"
+                      : isUnlocked
+                      ? "bg-white/5 border-white/10 text-white/70 hover:bg-white/10 hover:text-white"
+                      : "bg-white/5 border-white/5 opacity-40 cursor-not-allowed"
+                  }`}
+                >
+                  <div>
+                    <div className="text-xs font-bold">第 {lvl.id} 关 · {lvl.title}</div>
+                    <div className="text-[10px] text-white/50">3星目标: ≤ {lvl.minMoves3Stars} 步</div>
+                  </div>
+                  <span className="text-xs text-amber-300 font-bold">
+                    {stars > 0 ? "★".repeat(stars) : isUnlocked ? "未通关" : "🔒"}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </>
+      }
       statsElements={
         <>
-          <div className="flex justify-between items-center text-xs">
+          <div className="flex justify-between items-center text-xs py-1 border-b border-white/5">
             <span className="text-white/60">当前关卡:</span>
-            <span className="font-bold text-cyan-300">
+            <span className="font-bold text-cyan-300 font-mono text-sm">
               第 {currentLevelIndex + 1} 关 · {currentLevelData.title}
             </span>
           </div>
-          <div className="flex justify-between items-center text-xs">
-            <span className="text-white/60">移动步数 / 推箱数:</span>
-            <span className="font-bold text-yellow-300">
+          <div className="flex justify-between items-center text-xs py-1 border-b border-white/5">
+            <span className="text-white/60">步数 / 推箱:</span>
+            <span className="font-bold text-yellow-300 font-mono text-sm">
               {moves} 步 <span className="text-white/40 font-normal">/ {pushes} 推</span>
             </span>
           </div>
-          <div className="flex justify-between items-center text-xs">
+          <div className="flex justify-between items-center text-xs py-1 border-b border-white/5">
             <span className="text-white/60">3星目标步数:</span>
-            <span className="font-bold text-amber-400">
+            <span className="font-bold text-amber-400 font-mono">
               ≤ {currentLevelData.minMoves3Stars} 步
             </span>
           </div>
-          <div className="flex justify-between items-center text-xs">
+          <div className="flex justify-between items-center text-xs py-1">
             <span className="text-white/60">已就位箱子:</span>
-            <span className="font-bold text-emerald-400">
+            <span className="font-bold text-emerald-400 font-mono">
               {boxes.filter((b) => staticGrid[b.r]?.[b.c] === "TARGET").length} / {boxes.length} 个
             </span>
           </div>
         </>
       }
     >
-      <div className="flex flex-col items-center select-none max-w-lg w-full">
-        {/* 关卡选择列表横向滚动栏 */}
-        <div className="flex items-center gap-1.5 mb-3 bg-slate-900/80 p-1.5 rounded-2xl border border-white/10 backdrop-blur-md overflow-x-auto max-w-[420px] w-full">
-          {SOKOBAN_LEVELS.map((lvl, idx) => {
-            const isUnlocked = idx <= unlockedLevel;
-            const isCurrent = idx === currentLevelIndex;
-            const stars = levelStars[idx] || 0;
-
-            return (
-              <button
-                key={lvl.id}
-                disabled={!isUnlocked}
-                onClick={() => loadLevel(idx)}
-                className={`
-                  flex-shrink-0 px-3 py-1 text-xs font-bold rounded-xl transition flex flex-col items-center
-                  ${
-                    isCurrent
-                      ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 shadow-md shadow-cyan-500/20"
-                      : isUnlocked
-                      ? "text-white/70 hover:text-white hover:bg-white/5"
-                      : "text-white/20 cursor-not-allowed"
-                  }
-                `}
-              >
-                <span>关卡 {lvl.id}</span>
-                <span className="text-[9px] text-amber-300">
-                  {stars > 0 ? "★".repeat(stars) : isUnlocked ? "·" : "🔒"}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* 核心棋盘网格 */}
-        <div className="relative p-3 rounded-3xl bg-slate-900/90 border-2 border-cyan-500/30 shadow-[0_0_60px_rgba(6,182,212,0.2)] backdrop-blur-xl">
+      <div className="flex flex-col items-center select-none max-w-2xl w-full">
+        {/* 核心棋盘网格 (大号全屏适配) */}
+        <div className="relative p-3 sm:p-5 rounded-3xl bg-slate-900/90 border-2 border-cyan-500/30 shadow-[0_0_80px_rgba(6,182,212,0.25)] backdrop-blur-xl">
           <div
-            className="grid gap-1 bg-slate-950/80 p-2 rounded-2xl border border-slate-800"
+            className="grid gap-1.5 bg-slate-950/85 p-3 rounded-2xl border border-slate-800"
             style={{
               gridTemplateColumns: `repeat(${boardWidth}, minmax(0, 1fr))`
             }}
@@ -221,18 +223,18 @@ export const SokobanGame: React.FC = () => {
                   <div
                     key={`${r}-${c}`}
                     className={`
-                      w-9 h-9 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center relative transition-all duration-100
+                      w-10 h-10 sm:w-14 sm:h-14 xl:w-16 xl:h-16 rounded-2xl flex items-center justify-center relative transition-all duration-100
                       ${
                         isWall
                           ? "bg-slate-800 border-2 border-slate-700 shadow-inner"
-                          : "bg-slate-900/50 border border-white/5"
+                          : "bg-slate-900/60 border border-white/5"
                       }
                     `}
                   >
                     {/* 目标点底纹 */}
                     {isTarget && (
-                      <div className="absolute w-4 h-4 rounded-full bg-amber-400/20 border-2 border-amber-400 flex items-center justify-center animate-pulse">
-                        <div className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+                      <div className="absolute w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-amber-400/20 border-2 border-amber-400 flex items-center justify-center animate-pulse">
+                        <div className="w-2 h-2 rounded-full bg-amber-400" />
                       </div>
                     )}
 
@@ -240,10 +242,10 @@ export const SokobanGame: React.FC = () => {
                     {hasBox && (
                       <div
                         className={`
-                          absolute inset-1 rounded-lg border-2 flex items-center justify-center font-bold text-xs sm:text-sm shadow-md transition-all
+                          absolute inset-1 rounded-xl border-2 flex items-center justify-center font-bold text-base sm:text-2xl shadow-lg transition-all
                           ${
                             isBoxOnTarget
-                              ? "bg-gradient-to-br from-emerald-500 to-green-600 border-emerald-300 text-white shadow-[0_0_15px_rgba(16,185,129,0.6)] animate-pulse"
+                              ? "bg-gradient-to-br from-emerald-500 to-green-600 border-emerald-300 text-white shadow-[0_0_20px_rgba(16,185,129,0.7)] animate-pulse"
                               : "bg-gradient-to-br from-amber-600 to-yellow-700 border-amber-400 text-amber-100"
                           }
                         `}
@@ -254,7 +256,7 @@ export const SokobanGame: React.FC = () => {
 
                     {/* 玩家 */}
                     {isPlayer && (
-                      <div className="absolute inset-1 rounded-lg bg-gradient-to-br from-cyan-400 to-blue-500 border border-cyan-300 flex items-center justify-center text-xs font-black shadow-[0_0_15px_rgba(6,182,212,0.8)] z-10 text-slate-950">
+                      <div className="absolute inset-1 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-500 border border-cyan-300 flex items-center justify-center text-xs sm:text-base font-black shadow-[0_0_20px_rgba(6,182,212,0.9)] z-10 text-slate-950">
                         {getPlayerIcon()}
                       </div>
                     )}
@@ -267,13 +269,13 @@ export const SokobanGame: React.FC = () => {
           {/* 关卡通关庆祝浮层 */}
           {isLevelCompleted && (
             <div className="absolute inset-0 bg-slate-950/85 backdrop-blur-md rounded-3xl flex flex-col items-center justify-center p-6 text-center z-30 animate-in fade-in">
-              <div className="text-5xl mb-2 animate-bounce">🎉</div>
-              <h3 className="text-2xl font-black text-white mb-1">关卡通关！</h3>
-              <p className="text-xs text-white/60 mb-4">
+              <div className="text-6xl mb-2 animate-bounce">🎉</div>
+              <h3 className="text-3xl font-black text-white mb-1">关卡通关！</h3>
+              <p className="text-sm text-white/60 mb-4">
                 第 {currentLevelIndex + 1} 关 · {currentLevelData.title}
               </p>
 
-              <div className="flex gap-2 text-2xl text-amber-300 mb-4">
+              <div className="flex gap-2 text-3xl text-amber-300 mb-4">
                 <span>★</span>
                 <span>
                   {moves <= currentLevelData.minMoves2Stars ? "★" : "☆"}
@@ -283,24 +285,26 @@ export const SokobanGame: React.FC = () => {
                 </span>
               </div>
 
-              <div className="rounded-xl bg-white/5 border border-white/10 px-4 py-2 text-xs text-white/80 mb-6">
+              <div className="rounded-2xl bg-white/5 border border-white/10 px-6 py-2.5 text-sm text-white/80 mb-6 font-mono">
                 共耗费 <span className="font-bold text-cyan-300">{moves}</span> 步，推箱{" "}
                 <span className="font-bold text-yellow-300">{pushes}</span> 次
               </div>
 
               <div className="flex gap-3">
                 <button
+                  type="button"
                   onClick={resetLevel}
-                  className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition"
+                  className="px-5 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition"
                 >
                   重玩本关
                 </button>
                 {currentLevelIndex < SOKOBAN_LEVELS.length - 1 && (
                   <button
+                    type="button"
                     onClick={nextLevel}
-                    className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 text-xs font-black shadow-lg hover:scale-105 transition"
+                    className="px-8 py-3 rounded-2xl bg-gradient-to-r from-cyan-400 via-teal-400 to-blue-500 text-slate-950 text-xs font-black shadow-xl shadow-cyan-500/30 hover:scale-105 transition"
                   >
-                    下一关 →
+                    下一关 (Next) →
                   </button>
                 )}
               </div>
@@ -308,32 +312,36 @@ export const SokobanGame: React.FC = () => {
           )}
         </div>
 
-        {/* 快捷操作控制栏 (撤销, 重置, 下一关) */}
-        <div className="flex gap-3 mt-4 w-full max-w-[340px]">
+        {/* 快捷操作控制栏 */}
+        <div className="flex gap-3 mt-4 w-full max-w-md">
           <button
+            type="button"
             onClick={undo}
-            className="flex-1 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-white/10 text-white font-bold text-xs flex items-center justify-center gap-1 active:scale-95 transition"
+            className="flex-1 py-3 rounded-2xl bg-slate-800/80 hover:bg-slate-700/80 border border-white/10 text-white font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95 transition shadow-md"
           >
             <span>↩️</span> 撤销 (Z)
           </button>
           <button
+            type="button"
             onClick={resetLevel}
-            className="flex-1 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-white/10 text-white font-bold text-xs flex items-center justify-center gap-1 active:scale-95 transition"
+            className="flex-1 py-3 rounded-2xl bg-slate-800/80 hover:bg-slate-700/80 border border-white/10 text-white font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95 transition shadow-md"
           >
             <span>🔄</span> 重置 (R)
           </button>
           <button
+            type="button"
             onClick={nextLevel}
             disabled={currentLevelIndex >= unlockedLevel}
-            className="flex-1 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-white/10 text-white font-bold text-xs flex items-center justify-center gap-1 active:scale-95 transition disabled:opacity-40"
+            className="flex-1 py-3 rounded-2xl bg-slate-800/80 hover:bg-slate-700/80 border border-white/10 text-white font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95 transition disabled:opacity-40 shadow-md"
           >
-            <span>⏭️</span> 下一关
+            <span>⏭️</span> 下一关 (N)
           </button>
         </div>
 
-        {/* 虚拟方向键 (用于触控端操作) */}
-        <div className="mt-4 flex flex-col items-center gap-1.5 sm:hidden">
+        {/* 虚拟方向键 (移动端) */}
+        <div className="mt-4 flex flex-col items-center gap-2 sm:hidden">
           <button
+            type="button"
             onClick={() => move("UP")}
             className="w-16 h-12 rounded-xl bg-white/10 active:bg-white/20 text-white font-bold flex items-center justify-center border border-white/10"
           >
@@ -341,18 +349,21 @@ export const SokobanGame: React.FC = () => {
           </button>
           <div className="flex gap-4">
             <button
+              type="button"
               onClick={() => move("LEFT")}
               className="w-16 h-12 rounded-xl bg-white/10 active:bg-white/20 text-white font-bold flex items-center justify-center border border-white/10"
             >
               ◀
             </button>
             <button
+              type="button"
               onClick={() => move("DOWN")}
               className="w-16 h-12 rounded-xl bg-white/10 active:bg-white/20 text-white font-bold flex items-center justify-center border border-white/10"
             >
               ▼
             </button>
             <button
+              type="button"
               onClick={() => move("RIGHT")}
               className="w-16 h-12 rounded-xl bg-white/10 active:bg-white/20 text-white font-bold flex items-center justify-center border border-white/10"
             >
