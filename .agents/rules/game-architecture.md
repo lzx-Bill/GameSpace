@@ -97,3 +97,16 @@ export const myGameManifest: GameManifest = {
   npm run doctor
   ```
   在修改任何代码后，必须执行 `npm run doctor` 确保类型检查、前后端构建及全栈单元测试（含 100% 行/方法/条件覆盖率）全部为绿灯通过。
+
+---
+
+## 7. 国际化 (i18n) 与明暗双色主题 (Dual Theme) 规范
+
+1. **动态 Manifest 本地化引擎 (`getLocalizedManifest`)**：
+   - 所有在视图层使用游戏 `manifest`（名称、描述、分类、按键操作指南）的地方，**严禁直接读取原始静态 `manifest`**；
+   - 必须通过 `const { getLocalizedManifest } = useTranslation(); const localizedManifest = getLocalizedManifest(manifest);` 进行动态解构，确保 `controls`、`category`、`description` 均自动适配当前语言。
+2. **独立棋盘/网格双主题语义化与色盘约束**：
+   - 严禁在游戏内部棋盘/单元格中硬编码纯暗色背景（如 `bg-slate-900` 或 `#0f172a`）；
+   - 必须显式声明明暗双态（例如 `bg-white dark:bg-slate-900/90`、`border-slate-200 dark:border-white/10`、`text-slate-900 dark:text-white`）；
+   - 棋盘单元格与数字方块在明亮模式下必须保证 WCAG AA 级（对比度 $\ge 4.5:1$）文本可读性。
+

@@ -168,25 +168,25 @@ export const PianoTilesGame: React.FC = () => {
                   onClick={() => selectSong(song.id)}
                   className={`w-full p-3 rounded-2xl border text-left transition flex items-center justify-between ${
                     isSelected
-                      ? "bg-gradient-to-r from-purple-500/30 to-pink-500/30 border-purple-400 text-white shadow-lg shadow-purple-500/20"
-                      : "bg-white/5 border-white/10 text-white/70 hover:bg-white/10 hover:text-white"
+                      ? "bg-gradient-to-r from-purple-500/20 to-pink-500/20 border-purple-400 text-purple-900 dark:text-white shadow-sm"
+                      : "bg-slate-100 dark:bg-white/5 border-slate-200 dark:border-white/10 text-slate-700 dark:text-white/70 hover:bg-slate-200 dark:hover:bg-white/10"
                   }`}
                 >
                   <div>
-                    <div className="text-xs font-bold">{song.name}</div>
-                    <div className="text-[10px] text-white/50">{song.composer} · {song.notes.length} 音阶</div>
+                    <div className="text-xs font-bold text-slate-900 dark:text-white">{song.name}</div>
+                    <div className="text-[10px] text-slate-500 dark:text-white/50">{song.composer} · {song.notes.length} 音阶</div>
                   </div>
-                  {isSelected && <span className="text-cyan-400 text-xs font-bold">播放中 ♪</span>}
+                  {isSelected && <span className="text-purple-600 dark:text-cyan-400 text-xs font-bold">播放中 ♪</span>}
                 </button>
               );
             })}
           </div>
 
-          <div className="p-3 rounded-2xl bg-white/5 border border-white/5 text-xs text-white/70 space-y-1.5 mt-3">
-            <div className="font-bold text-white flex items-center gap-1">
+          <div className="p-3 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/5 text-xs text-slate-700 dark:text-white/70 space-y-1.5 mt-3">
+            <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1">
               <span>🎹</span> 真实合成器引擎
             </div>
-            <p className="text-[11px] text-white/50 leading-relaxed">
+            <p className="text-[11px] text-slate-500 dark:text-white/50 leading-relaxed">
               基于 Web Audio 泛音合成技术。每敲击一个黑块，实时计算音阶波形包络。
             </p>
           </div>
@@ -194,25 +194,25 @@ export const PianoTilesGame: React.FC = () => {
       }
       statsElements={
         <>
-          <div className="flex justify-between items-center text-xs py-1 border-b border-white/5">
-            <span className="text-white/60">连击数 / 最大连击:</span>
-            <span className="font-bold text-yellow-300 font-mono text-sm">
-              {combo} <span className="text-white/40 font-normal">/ {maxCombo}</span>
+          <div className="flex justify-between items-center text-xs py-1 border-b border-slate-100 dark:border-white/5">
+            <span className="text-slate-600 dark:text-white/60">连击数 / 最大连击:</span>
+            <span className="font-bold text-amber-600 dark:text-yellow-300 font-mono text-sm">
+              {combo} <span className="text-slate-400 dark:text-white/40 font-normal">/ {maxCombo}</span>
             </span>
           </div>
-          <div className="flex justify-between items-center text-xs py-1 border-b border-white/5">
-            <span className="text-white/60">击中音符数:</span>
-            <span className="font-bold text-purple-300 font-mono">{notesHit} 音</span>
+          <div className="flex justify-between items-center text-xs py-1 border-b border-slate-100 dark:border-white/5">
+            <span className="text-slate-600 dark:text-white/60">击中音符数:</span>
+            <span className="font-bold text-purple-600 dark:text-purple-300 font-mono">{notesHit} 音</span>
           </div>
-          <div className="flex justify-between items-center text-xs py-1 border-b border-white/5">
-            <span className="text-white/60">完美率 (PERFECT):</span>
-            <span className="font-bold text-emerald-400 font-mono">
+          <div className="flex justify-between items-center text-xs py-1 border-b border-slate-100 dark:border-white/5">
+            <span className="text-slate-600 dark:text-white/60">完美率 (PERFECT):</span>
+            <span className="font-bold text-emerald-600 dark:text-emerald-400 font-mono">
               {notesHit > 0 ? `${Math.round((perfectHits / notesHit) * 100)}%` : "100%"}
             </span>
           </div>
           <div className="flex justify-between items-center text-xs py-1">
-            <span className="text-white/60">下落加速度:</span>
-            <span className="font-bold text-cyan-400 font-mono">{speed.toFixed(1)}x</span>
+            <span className="text-slate-600 dark:text-white/60">下落加速度:</span>
+            <span className="font-bold text-cyan-600 dark:text-cyan-400 font-mono">{speed.toFixed(1)}x</span>
           </div>
         </>
       }

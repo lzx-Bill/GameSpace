@@ -173,8 +173,8 @@ export const SudokuGame: React.FC = () => {
                 onClick={() => startNewGame(d)}
                 className={`py-2 px-3 text-xs font-bold rounded-2xl border transition ${
                   difficulty === d
-                    ? "bg-gradient-to-r from-cyan-500 to-blue-600 border-cyan-400 text-slate-950 shadow-lg shadow-cyan-500/25"
-                    : "bg-white/5 border-white/10 text-white/70 hover:bg-white/10 hover:text-white"
+                    ? "bg-gradient-to-r from-cyan-500 to-blue-600 border-cyan-400 text-white shadow-md"
+                    : "bg-slate-100 dark:bg-white/5 border-slate-200 dark:border-white/10 text-slate-700 dark:text-white/70 hover:bg-slate-200 dark:hover:bg-white/10"
                 }`}
               >
                 {d === "EASY" && "简单 (Easy)"}
@@ -185,42 +185,42 @@ export const SudokuGame: React.FC = () => {
             ))}
           </div>
 
-          <div className="p-3 rounded-2xl bg-white/5 border border-white/5 text-xs text-white/70 space-y-1.5 mt-3">
-            <div className="font-bold text-white flex items-center gap-1">
+          <div className="p-3 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/5 text-xs text-slate-700 dark:text-white/70 space-y-1.5 mt-3">
+            <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1">
               <span>✏️</span> 候选数笔记模式
             </div>
-            <p className="text-[11px] text-white/50 leading-relaxed">
-              按 <kbd className="px-1.5 py-0.5 rounded bg-white/10 text-cyan-300 font-mono">N</kbd> 键随时切换草稿。填入候选数后，一旦正式确立正确数字，全盘关联候选数将自动级联清除。
+            <p className="text-[11px] text-slate-500 dark:text-white/50 leading-relaxed">
+              按 <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/10 text-cyan-600 dark:text-cyan-300 font-mono">N</kbd> 键随时切换草稿。填入候选数后，一旦正式确立正确数字，全盘关联候选数将自动级联清除。
             </p>
           </div>
         </>
       }
       statsElements={
         <>
-          <div className="flex justify-between items-center text-xs py-1 border-b border-white/5">
-            <span className="text-white/60">游戏用时:</span>
-            <span className="font-mono font-bold text-cyan-300 text-sm">
+          <div className="flex justify-between items-center text-xs py-1 border-b border-slate-100 dark:border-white/5">
+            <span className="text-slate-600 dark:text-white/60">游戏用时:</span>
+            <span className="font-mono font-bold text-cyan-600 dark:text-cyan-300 text-sm">
               ⏱️ {formatTime(elapsedSeconds)}
             </span>
           </div>
-          <div className="flex justify-between items-center text-xs py-1 border-b border-white/5">
-            <span className="text-white/60">当前难度:</span>
-            <span className="font-bold text-purple-300">
+          <div className="flex justify-between items-center text-xs py-1 border-b border-slate-100 dark:border-white/5">
+            <span className="text-slate-600 dark:text-white/60">当前难度:</span>
+            <span className="font-bold text-purple-600 dark:text-purple-300">
               {difficulty === "EASY" && "简单"}
               {difficulty === "MEDIUM" && "中等"}
               {difficulty === "HARD" && "困难"}
               {difficulty === "EXPERT" && "大师"}
             </span>
           </div>
-          <div className="flex justify-between items-center text-xs py-1 border-b border-white/5">
-            <span className="text-white/60">错误次数:</span>
-            <span className="font-bold text-red-400 font-mono">
+          <div className="flex justify-between items-center text-xs py-1 border-b border-slate-100 dark:border-white/5">
+            <span className="text-slate-600 dark:text-white/60">错误次数:</span>
+            <span className="font-bold text-rose-600 dark:text-red-400 font-mono">
               {mistakes} / {maxMistakes} 次
             </span>
           </div>
           <div className="flex justify-between items-center text-xs py-1">
-            <span className="text-white/60">剩余提示:</span>
-            <span className="font-bold text-amber-300 font-mono">
+            <span className="text-slate-600 dark:text-white/60">剩余提示:</span>
+            <span className="font-bold text-amber-600 dark:text-amber-300 font-mono">
               💡 {hintsRemaining} 次
             </span>
           </div>
@@ -229,8 +229,8 @@ export const SudokuGame: React.FC = () => {
     >
       <div className="flex flex-col items-center select-none max-w-xl w-full">
         {/* 9x9 数独棋盘 (大号多端全屏自适应) */}
-        <div className="relative p-2 sm:p-4 rounded-3xl bg-slate-900/90 border-2 border-cyan-500/30 shadow-[0_0_70px_rgba(6,182,212,0.25)] backdrop-blur-xl w-full max-w-[340px] sm:max-w-[440px] xl:max-w-[470px]">
-          <div className="grid grid-cols-9 gap-0.5 bg-slate-800/80 p-1 sm:p-1.5 rounded-2xl border border-slate-700 w-full aspect-square">
+        <div className="relative p-2 sm:p-4 rounded-3xl bg-white dark:bg-slate-900/90 border-2 border-cyan-500/40 shadow-xl dark:shadow-[0_0_70px_rgba(6,182,212,0.25)] backdrop-blur-xl w-full max-w-[340px] sm:max-w-[440px] xl:max-w-[470px]">
+          <div className="grid grid-cols-9 gap-0.5 bg-slate-200 dark:bg-slate-800/80 p-1 sm:p-1.5 rounded-2xl border border-slate-300 dark:border-slate-700 w-full aspect-square">
             {board.map((row, r) =>
               row.map((val, c) => {
                 const isSelected = selectedCell && selectedCell[0] === r && selectedCell[1] === c;
@@ -254,14 +254,14 @@ export const SudokuGame: React.FC = () => {
                     onClick={() => selectCell(r, c)}
                     className={`
                       relative aspect-square w-full h-full flex items-center justify-center transition-all duration-100 font-bold
-                      ${isBorderRight ? "border-r-2 border-r-cyan-500/50" : "border-r border-r-slate-800"}
-                      ${isBorderBottom ? "border-b-2 border-b-cyan-500/50" : "border-b border-b-slate-800"}
-                      ${isSelected ? "!bg-cyan-400 text-slate-950 font-black scale-105 z-20 rounded-xl shadow-xl shadow-cyan-400/50 ring-2 ring-white" : ""}
-                      ${!isSelected && isMatchingNum ? "bg-cyan-500/30 text-cyan-200 ring-1 ring-cyan-400/50" : ""}
-                      ${!isSelected && !isMatchingNum && isSamePeer ? "bg-slate-800/90 text-white" : ""}
-                      ${!isSelected && !isMatchingNum && !isSamePeer ? "bg-slate-900/60 hover:bg-slate-800/80" : ""}
-                      ${isError ? "!bg-red-500/40 !text-red-400 ring-2 ring-red-500" : ""}
-                      ${isGiven ? "text-cyan-300 font-extrabold" : "text-white font-medium"}
+                      ${isBorderRight ? "border-r-2 border-r-cyan-500/60" : "border-r border-r-slate-200 dark:border-r-slate-800"}
+                      ${isBorderBottom ? "border-b-2 border-b-cyan-500/60" : "border-b border-b-slate-200 dark:border-b-slate-800"}
+                      ${isSelected ? "!bg-cyan-500 text-white font-black scale-105 z-20 rounded-xl shadow-xl shadow-cyan-400/50 ring-2 ring-cyan-300" : ""}
+                      ${!isSelected && isMatchingNum ? "bg-cyan-100 dark:bg-cyan-500/30 text-cyan-800 dark:text-cyan-200 ring-1 ring-cyan-400/50" : ""}
+                      ${!isSelected && !isMatchingNum && isSamePeer ? "bg-cyan-50/70 dark:bg-slate-800/90 text-slate-900 dark:text-white" : ""}
+                      ${!isSelected && !isMatchingNum && !isSamePeer ? "bg-white dark:bg-slate-900/60 hover:bg-slate-50 dark:hover:bg-slate-800/80" : ""}
+                      ${isError ? "!bg-red-500/30 !text-red-600 dark:!text-red-400 ring-2 ring-red-500" : ""}
+                      ${isGiven ? "text-cyan-700 dark:text-cyan-300 font-extrabold" : "text-slate-900 dark:text-white font-medium"}
                     `}
                   >
                     {val > 0 ? (
@@ -273,7 +273,7 @@ export const SudokuGame: React.FC = () => {
                             key={n}
                             className={`flex items-center justify-center text-[8px] sm:text-[11px] leading-none ${
                               notes[r][c].includes(n)
-                                ? "text-cyan-400 font-bold"
+                                ? "text-cyan-600 dark:text-cyan-400 font-bold"
                                 : "text-transparent"
                             }`}
                           >
@@ -294,26 +294,26 @@ export const SudokuGame: React.FC = () => {
           <button
             type="button"
             onClick={undo}
-            className="flex items-center justify-center gap-1 py-2 sm:py-2.5 rounded-2xl bg-slate-800/80 hover:bg-slate-700/80 border border-white/10 active:scale-95 transition"
+            className="flex items-center justify-center gap-1 py-2 sm:py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700/80 border border-slate-300 dark:border-white/10 active:scale-95 transition"
           >
             <span>↩️</span>
-            <span className="text-xs text-white/80 font-bold">撤销</span>
+            <span className="text-xs text-slate-800 dark:text-white/80 font-bold">撤销</span>
           </button>
           <button
             type="button"
             onClick={deleteCell}
-            className="flex items-center justify-center gap-1 py-2 sm:py-2.5 rounded-2xl bg-slate-800/80 hover:bg-slate-700/80 border border-white/10 active:scale-95 transition"
+            className="flex items-center justify-center gap-1 py-2 sm:py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700/80 border border-slate-300 dark:border-white/10 active:scale-95 transition"
           >
             <span>⌫</span>
-            <span className="text-xs text-white/80 font-bold">清除</span>
+            <span className="text-xs text-slate-800 dark:text-white/80 font-bold">清除</span>
           </button>
           <button
             type="button"
             onClick={toggleNoteMode}
             className={`flex items-center justify-center gap-1 py-2 sm:py-2.5 rounded-2xl border active:scale-95 transition ${
               isNoteMode
-                ? "bg-purple-600/40 border-purple-400 text-purple-200 shadow-md shadow-purple-500/30"
-                : "bg-slate-800/80 hover:bg-slate-700/80 border-white/10 text-white/80"
+                ? "bg-purple-500/20 border-purple-500 text-purple-700 dark:text-purple-200 shadow-md"
+                : "bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700/80 border-slate-300 dark:border-white/10 text-slate-800 dark:text-white/80"
             }`}
           >
             <span>✏️</span>
@@ -325,7 +325,7 @@ export const SudokuGame: React.FC = () => {
             type="button"
             onClick={useHint}
             disabled={hintsRemaining <= 0}
-            className="flex items-center justify-center gap-1 py-2 sm:py-2.5 rounded-2xl bg-slate-800/80 hover:bg-slate-700/80 border border-white/10 text-white/80 active:scale-95 transition disabled:opacity-40"
+            className="flex items-center justify-center gap-1 py-2 sm:py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700/80 border border-slate-300 dark:border-white/10 text-slate-800 dark:text-white/80 active:scale-95 transition disabled:opacity-40"
           >
             <span>💡</span>
             <span className="text-xs font-bold">提示({hintsRemaining})</span>
@@ -339,7 +339,7 @@ export const SudokuGame: React.FC = () => {
               key={num}
               type="button"
               onClick={() => inputNumber(num)}
-              className="py-2.5 sm:py-3 rounded-2xl bg-gradient-to-b from-slate-800 to-slate-900 hover:from-slate-700 hover:to-slate-800 text-cyan-300 font-black text-lg sm:text-2xl border border-white/10 shadow-lg active:scale-90 transition font-mono"
+              className="py-2.5 sm:py-3 rounded-2xl bg-slate-100 dark:bg-gradient-to-b dark:from-slate-800 dark:to-slate-900 hover:bg-slate-200 dark:hover:from-slate-700 dark:hover:to-slate-800 text-cyan-700 dark:text-cyan-300 font-black text-lg sm:text-2xl border border-slate-300 dark:border-white/10 shadow active:scale-90 transition font-mono"
             >
               {num}
             </button>

@@ -419,7 +419,7 @@ export const PacmanGame: React.FC = () => {
             {GHOST_DESCRIPTIONS.map((g) => (
               <div
                 key={g.name}
-                className="p-2.5 rounded-2xl bg-white/5 border border-white/5 flex items-center justify-between"
+                className="p-2.5 rounded-2xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/5 flex items-center justify-between"
               >
                 <div className="flex items-center gap-2.5">
                   <div
@@ -427,19 +427,19 @@ export const PacmanGame: React.FC = () => {
                     style={{ backgroundColor: g.color }}
                   />
                   <div>
-                    <div className="text-xs font-bold text-white">{g.name} · {g.role}</div>
-                    <div className="text-[10px] text-white/50">{g.desc}</div>
+                    <div className="text-xs font-bold text-slate-900 dark:text-white">{g.name} · {g.role}</div>
+                    <div className="text-[10px] text-slate-500 dark:text-white/50">{g.desc}</div>
                   </div>
                 </div>
               </div>
             ))}
           </div>
 
-          <div className="p-3 rounded-2xl bg-white/5 border border-white/5 text-xs text-white/70 space-y-1.5 mt-3">
-            <div className="font-bold text-white flex items-center gap-1">
+          <div className="p-3 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/5 text-xs text-slate-700 dark:text-white/70 space-y-1.5 mt-3">
+            <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1">
               <span>⚡</span> 能量豆反杀连击
             </div>
-            <p className="text-[11px] text-white/50 leading-relaxed">
+            <p className="text-[11px] text-slate-500 dark:text-white/50 leading-relaxed">
               吃大能量豆后幽灵变蓝，连续吃幽灵分值按指数翻倍：200 $\to$ 400 $\to$ 800 $\to$ 1600！
             </p>
           </div>
@@ -447,22 +447,22 @@ export const PacmanGame: React.FC = () => {
       }
       statsElements={
         <>
-          <div className="flex justify-between items-center text-xs py-1 border-b border-white/5">
-            <span className="text-white/60">剩余生命:</span>
-            <span className="text-yellow-400 font-bold tracking-widest font-mono">
+          <div className="flex justify-between items-center text-xs py-1 border-b border-slate-100 dark:border-white/5">
+            <span className="text-slate-600 dark:text-white/60">剩余生命:</span>
+            <span className="text-amber-500 dark:text-yellow-400 font-bold tracking-widest font-mono">
               {"🟡 ".repeat(Math.max(0, lives))}
             </span>
           </div>
-          <div className="flex justify-between items-center text-xs py-1 border-b border-white/5">
-            <span className="text-white/60">剩余豆子:</span>
-            <span className="font-bold text-cyan-300 font-mono text-sm">
-              {dotsRemaining} <span className="text-white/40 font-normal text-xs">/ {totalDots}</span>
+          <div className="flex justify-between items-center text-xs py-1 border-b border-slate-100 dark:border-white/5">
+            <span className="text-slate-600 dark:text-white/60">剩余豆子:</span>
+            <span className="font-bold text-cyan-600 dark:text-cyan-300 font-mono text-sm">
+              {dotsRemaining} <span className="text-slate-400 dark:text-white/40 font-normal text-xs">/ {totalDots}</span>
             </span>
           </div>
           {frightenedRemaining > 0 && (
-            <div className="flex justify-between items-center text-xs bg-blue-950/70 p-2 rounded-xl border border-blue-500/40">
-              <span className="text-blue-300 font-bold">⚡ 反杀狂暴:</span>
-              <span className="font-bold text-cyan-300 animate-pulse font-mono text-sm">
+            <div className="flex justify-between items-center text-xs bg-blue-50 dark:bg-blue-950/70 p-2 rounded-xl border border-blue-200 dark:border-blue-500/40">
+              <span className="text-blue-700 dark:text-blue-300 font-bold">⚡ 反杀狂暴:</span>
+              <span className="font-bold text-cyan-600 dark:text-cyan-300 animate-pulse font-mono text-sm">
                 {(frightenedRemaining / 1000).toFixed(1)}s
               </span>
             </div>

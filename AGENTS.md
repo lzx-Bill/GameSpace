@@ -56,3 +56,9 @@ GameSpace/
 5. **Use `GameContainer`**: Do not write bespoke Headers, Pause modals, Particle backgrounds, or Game Over modals for new games. Use `GameContainer` from `features/games/framework`.
 6. **Always Run `npm run doctor`**: Before completing your turn or committing changes, execute `npm run doctor` to ensure 100% clean builds and 100% test coverage across both frontend and backend.
 7. **Database Conventions**: The project uses SQLite. Do not add MongoDB dependencies or external DB service requirements.
+8. **UI 真实浏览器截图验收铁律 (Visual Acceptance & Screenshot Invariant)**:
+   - 凡涉及 UI、页面排版、明暗主题 (Theme)、国际化 (i18n) 或多端适配的修改，**严禁仅凭 TypeScript 编译通过或后端单元测试通过作为交付依据**。
+   - Agent 必须运行自动化截屏脚本（如 `node scripts/capture-all.mjs`），捕获所有受影响页面在各主题（Dark/Light）与各语言（zh-CN/en-US）下的真实渲染截图并调用 `view_file` 审视，确认无对比度失效、文字截断、色盘冲突或布局变形后方可交付。
+9. **全链路前置深度分析铁律 (Deep Pre-Planning Invariant)**:
+   - 制定 Plan 前必须执行“全链路运行时分析”：梳理动态数据流（如 Manifest 动态字段、Store 派生状态）、审计所有子组件/独立引擎（Canvas/Grid）的内部色盘与样式穿透，并列出完整的 `[页面] × [主题] × [语言] × [视口]` 测试矩阵，杜绝将复杂子系统当作黑盒处理。
+

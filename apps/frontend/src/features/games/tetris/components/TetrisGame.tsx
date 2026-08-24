@@ -145,18 +145,18 @@ export const TetrisGame: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowSettings(true)}
-              className="w-full py-2.5 px-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-white transition flex items-center justify-between"
+              className="w-full py-2.5 px-3 rounded-2xl bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 text-xs font-bold text-slate-800 dark:text-white transition flex items-center justify-between"
             >
               <span>调整方块难度</span>
-              <span className="text-cyan-300">配置 →</span>
+              <span className="text-cyan-600 dark:text-cyan-300">配置 →</span>
             </button>
           </div>
 
-          <div className="p-3 rounded-2xl bg-white/5 border border-white/5 text-xs text-white/70 space-y-1.5 mt-3">
-            <div className="font-bold text-white flex items-center gap-1">
+          <div className="p-3 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/5 text-xs text-slate-700 dark:text-white/70 space-y-1.5 mt-3">
+            <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1">
               <span>🔄</span> T-Spin 与多行消除
             </div>
-            <p className="text-[11px] text-white/50 leading-relaxed">
+            <p className="text-[11px] text-slate-500 dark:text-white/50 leading-relaxed">
               硬降直接加分；四行消除（Tetris）或 T-Spin 旋转卡位可获得超额奖励分与连击加成。
             </p>
           </div>
@@ -164,23 +164,23 @@ export const TetrisGame: React.FC = () => {
       }
       statsElements={
         <>
-          <div className="flex justify-between items-center text-xs py-1 border-b border-white/5">
-            <span className="text-white/60">当前等级:</span>
-            <span className="font-bold text-purple-300 font-mono text-sm">{level} 阶</span>
+          <div className="flex justify-between items-center text-xs py-1 border-b border-slate-100 dark:border-white/5">
+            <span className="text-slate-600 dark:text-white/60">当前等级:</span>
+            <span className="font-bold text-purple-600 dark:text-purple-300 font-mono text-sm">{level} 阶</span>
           </div>
-          <div className="flex justify-between items-center text-xs py-1 border-b border-white/5">
-            <span className="text-white/60">已消除行数:</span>
-            <span className="font-bold text-cyan-300 font-mono text-sm">{lines} 行</span>
+          <div className="flex justify-between items-center text-xs py-1 border-b border-slate-100 dark:border-white/5">
+            <span className="text-slate-600 dark:text-white/60">已消除行数:</span>
+            <span className="font-bold text-cyan-600 dark:text-cyan-300 font-mono text-sm">{lines} 行</span>
           </div>
-          <div className="flex justify-between items-center text-xs py-1 border-b border-white/5">
-            <span className="text-white/60">连击数 / 最大连击:</span>
-            <span className="font-bold text-yellow-300 font-mono">
-              {combo}x <span className="text-white/40 font-normal">/ {maxCombo}x</span>
+          <div className="flex justify-between items-center text-xs py-1 border-b border-slate-100 dark:border-white/5">
+            <span className="text-slate-600 dark:text-white/60">连击数 / 最大连击:</span>
+            <span className="font-bold text-amber-600 dark:text-yellow-300 font-mono">
+              {combo}x <span className="text-slate-400 dark:text-white/40 font-normal">/ {maxCombo}x</span>
             </span>
           </div>
           <div className="flex justify-between items-center text-xs py-1">
-            <span className="text-white/60">T-Spin / 硬降:</span>
-            <span className="font-bold text-emerald-400 font-mono">
+            <span className="text-slate-600 dark:text-white/60">T-Spin / 硬降:</span>
+            <span className="font-bold text-emerald-600 dark:text-emerald-400 font-mono">
               {tSpins} 次 / {hardDrops} 次
             </span>
           </div>
@@ -208,7 +208,7 @@ export const TetrisGame: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowSettings(true)}
-                className="flex-1 py-2.5 rounded-2xl bg-slate-800/80 hover:bg-slate-700/80 border border-white/10 text-xs font-bold text-white transition"
+                className="flex-1 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/80 dark:hover:bg-slate-700/80 border border-slate-300 dark:border-white/10 text-xs font-bold text-slate-900 dark:text-white transition"
               >
                 设置
               </button>
@@ -228,7 +228,7 @@ export const TetrisGame: React.FC = () => {
           <button
             type="button"
             onClick={() => movePiece(-1)}
-            className="py-3 rounded-2xl bg-slate-800/90 active:bg-cyan-500 active:text-slate-950 text-white font-black text-sm border border-white/10 shadow flex flex-col items-center justify-center"
+            className="py-3 rounded-2xl bg-slate-200 dark:bg-slate-800/90 active:bg-cyan-500 active:text-slate-950 text-slate-900 dark:text-white font-black text-sm border border-slate-300 dark:border-white/10 shadow flex flex-col items-center justify-center"
           >
             <span>◀</span>
             <span className="text-[9px] opacity-60">左移</span>
@@ -236,7 +236,7 @@ export const TetrisGame: React.FC = () => {
           <button
             type="button"
             onClick={() => rotatePiece()}
-            className="py-3 rounded-2xl bg-slate-800/90 active:bg-cyan-500 active:text-slate-950 text-white font-black text-sm border border-white/10 shadow flex flex-col items-center justify-center"
+            className="py-3 rounded-2xl bg-slate-200 dark:bg-slate-800/90 active:bg-cyan-500 active:text-slate-950 text-slate-900 dark:text-white font-black text-sm border border-slate-300 dark:border-white/10 shadow flex flex-col items-center justify-center"
           >
             <span>🔄</span>
             <span className="text-[9px] opacity-60">旋转</span>
@@ -244,7 +244,7 @@ export const TetrisGame: React.FC = () => {
           <button
             type="button"
             onClick={() => movePiece(1)}
-            className="py-3 rounded-2xl bg-slate-800/90 active:bg-cyan-500 active:text-slate-950 text-white font-black text-sm border border-white/10 shadow flex flex-col items-center justify-center"
+            className="py-3 rounded-2xl bg-slate-200 dark:bg-slate-800/90 active:bg-cyan-500 active:text-slate-950 text-slate-900 dark:text-white font-black text-sm border border-slate-300 dark:border-white/10 shadow flex flex-col items-center justify-center"
           >
             <span>▶</span>
             <span className="text-[9px] opacity-60">右移</span>
@@ -252,7 +252,7 @@ export const TetrisGame: React.FC = () => {
           <button
             type="button"
             onClick={() => softDrop()}
-            className="py-3 rounded-2xl bg-slate-800/90 active:bg-cyan-500 active:text-slate-950 text-white font-black text-sm border border-white/10 shadow flex flex-col items-center justify-center"
+            className="py-3 rounded-2xl bg-slate-200 dark:bg-slate-800/90 active:bg-cyan-500 active:text-slate-950 text-slate-900 dark:text-white font-black text-sm border border-slate-300 dark:border-white/10 shadow flex flex-col items-center justify-center"
           >
             <span>▼</span>
             <span className="text-[9px] opacity-60">下落</span>
@@ -267,8 +267,8 @@ export const TetrisGame: React.FC = () => {
           </button>
         </div>
 
-        <p className="mt-3 text-xs text-white/60 hidden sm:block">
-          💡 <kbd className="px-1.5 py-0.5 rounded bg-white/15 text-cyan-300 font-mono font-bold">↑ / W</kbd> 旋转 · <kbd className="px-1.5 py-0.5 rounded bg-white/15 text-cyan-300 font-mono font-bold">空格</kbd> 硬降 · <kbd className="px-1.5 py-0.5 rounded bg-white/15 text-cyan-300 font-mono font-bold">Shift</kbd> 暂存
+        <p className="mt-3 text-xs text-slate-600 dark:text-white/60 hidden sm:block">
+          💡 <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/15 text-cyan-600 dark:text-cyan-300 font-mono font-bold">↑ / W</kbd> 旋转 · <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/15 text-cyan-600 dark:text-cyan-300 font-mono font-bold">空格</kbd> 硬降 · <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/15 text-cyan-600 dark:text-cyan-300 font-mono font-bold">Shift</kbd> 暂存
         </p>
 
         <GameSettings

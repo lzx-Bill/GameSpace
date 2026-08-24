@@ -417,18 +417,18 @@ export const FlappyBirdGame: React.FC = () => {
                   key={tier.name}
                   className={`p-2.5 rounded-2xl border flex items-center justify-between transition ${
                     isUnlocked
-                      ? "bg-white/10 border-white/20 shadow-md"
-                      : "bg-white/5 border-white/5 opacity-50"
+                      ? "bg-cyan-500/10 border-cyan-500/30 shadow-sm"
+                      : "bg-slate-100 dark:bg-white/5 border-slate-200 dark:border-white/5 opacity-60"
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
                     <span className="text-xl">{tier.icon}</span>
                     <div>
                       <div className={`text-xs font-bold ${tier.color}`}>{tier.name}</div>
-                      <div className="text-[10px] text-white/50">{tier.desc}</div>
+                      <div className="text-[10px] text-slate-500 dark:text-white/50">{tier.desc}</div>
                     </div>
                   </div>
-                  <span className="text-[11px] font-mono font-bold">
+                  <span className="text-[11px] font-mono font-bold text-slate-700 dark:text-white">
                     {isUnlocked ? "✓ 已解锁" : `需 ${tier.req} 分`}
                   </span>
                 </div>
@@ -439,17 +439,17 @@ export const FlappyBirdGame: React.FC = () => {
       }
       statsElements={
         <>
-          <div className="flex justify-between items-center text-xs py-1 border-b border-white/5">
-            <span className="text-white/60">通过管道数:</span>
-            <span className="font-bold text-cyan-300 font-mono text-sm">{pipesPassed} 组</span>
+          <div className="flex justify-between items-center text-xs py-1 border-b border-slate-100 dark:border-white/5">
+            <span className="text-slate-600 dark:text-white/60">通过管道数:</span>
+            <span className="font-bold text-cyan-600 dark:text-cyan-300 font-mono text-sm">{pipesPassed} 组</span>
           </div>
-          <div className="flex justify-between items-center text-xs py-1 border-b border-white/5">
-            <span className="text-white/60">拍动翅膀:</span>
-            <span className="font-bold text-yellow-300 font-mono text-sm">{flapsCount} 次</span>
+          <div className="flex justify-between items-center text-xs py-1 border-b border-slate-100 dark:border-white/5">
+            <span className="text-slate-600 dark:text-white/60">拍动翅膀:</span>
+            <span className="font-bold text-amber-600 dark:text-yellow-300 font-mono text-sm">{flapsCount} 次</span>
           </div>
           <div className="flex justify-between items-center text-xs py-1">
-            <span className="text-white/60">当前下落速率:</span>
-            <span className="font-bold text-emerald-400 font-mono">2.4x</span>
+            <span className="text-slate-600 dark:text-white/60">当前下落速率:</span>
+            <span className="font-bold text-emerald-600 dark:text-emerald-400 font-mono">2.4x</span>
           </div>
         </>
       }
@@ -474,8 +474,8 @@ export const FlappyBirdGame: React.FC = () => {
           </div>
         </div>
 
-        <p className="mt-4 text-xs text-white/60 hidden sm:block">
-          💡 点击画布或按 <kbd className="px-2 py-0.5 rounded-lg bg-white/15 text-cyan-300 font-mono font-bold">空格 / W / ↑</kbd> 起飞跳跃
+        <p className="mt-4 text-xs text-slate-600 dark:text-white/60 hidden sm:block">
+          💡 点击画布或按 <kbd className="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-white/15 text-cyan-600 dark:text-cyan-300 font-mono font-bold">空格 / W / ↑</kbd> 起飞跳跃
         </p>
       </div>
     </GameContainer>

@@ -154,17 +154,17 @@ export const SokobanGame: React.FC = () => {
                   onClick={() => loadLevel(idx)}
                   className={`w-full p-2.5 rounded-2xl border text-left transition flex items-center justify-between ${
                     isCurrent
-                      ? "bg-gradient-to-r from-cyan-500/30 to-blue-500/30 border-cyan-400 text-white shadow-md shadow-cyan-500/20"
+                      ? "bg-gradient-to-r from-cyan-500/20 to-blue-500/20 border-cyan-400 text-cyan-800 dark:text-white shadow-sm"
                       : isUnlocked
-                      ? "bg-white/5 border-white/10 text-white/70 hover:bg-white/10 hover:text-white"
-                      : "bg-white/5 border-white/5 opacity-40 cursor-not-allowed"
+                      ? "bg-slate-100 dark:bg-white/5 border-slate-200 dark:border-white/10 text-slate-700 dark:text-white/70 hover:bg-slate-200 dark:hover:bg-white/10"
+                      : "bg-slate-100 dark:bg-white/5 border-slate-200 dark:border-white/5 opacity-40 cursor-not-allowed"
                   }`}
                 >
                   <div>
-                    <div className="text-xs font-bold">第 {lvl.id} 关 · {lvl.title}</div>
-                    <div className="text-[10px] text-white/50">3星目标: ≤ {lvl.minMoves3Stars} 步</div>
+                    <div className="text-xs font-bold text-slate-900 dark:text-white">第 {lvl.id} 关 · {lvl.title}</div>
+                    <div className="text-[10px] text-slate-500 dark:text-white/50">3星目标: ≤ {lvl.minMoves3Stars} 步</div>
                   </div>
-                  <span className="text-xs text-amber-300 font-bold">
+                  <span className="text-xs text-amber-600 dark:text-amber-300 font-bold">
                     {stars > 0 ? "★".repeat(stars) : isUnlocked ? "未通关" : "🔒"}
                   </span>
                 </button>
@@ -175,27 +175,27 @@ export const SokobanGame: React.FC = () => {
       }
       statsElements={
         <>
-          <div className="flex justify-between items-center text-xs py-1 border-b border-white/5">
-            <span className="text-white/60">当前关卡:</span>
-            <span className="font-bold text-cyan-300 font-mono text-sm">
+          <div className="flex justify-between items-center text-xs py-1 border-b border-slate-100 dark:border-white/5">
+            <span className="text-slate-600 dark:text-white/60">当前关卡:</span>
+            <span className="font-bold text-cyan-600 dark:text-cyan-300 font-mono text-sm">
               第 {currentLevelIndex + 1} 关 · {currentLevelData.title}
             </span>
           </div>
-          <div className="flex justify-between items-center text-xs py-1 border-b border-white/5">
-            <span className="text-white/60">步数 / 推箱:</span>
-            <span className="font-bold text-yellow-300 font-mono text-sm">
-              {moves} 步 <span className="text-white/40 font-normal">/ {pushes} 推</span>
+          <div className="flex justify-between items-center text-xs py-1 border-b border-slate-100 dark:border-white/5">
+            <span className="text-slate-600 dark:text-white/60">步数 / 推箱:</span>
+            <span className="font-bold text-amber-600 dark:text-yellow-300 font-mono text-sm">
+              {moves} 步 <span className="text-slate-400 dark:text-white/40 font-normal">/ {pushes} 推</span>
             </span>
           </div>
-          <div className="flex justify-between items-center text-xs py-1 border-b border-white/5">
-            <span className="text-white/60">3星目标步数:</span>
-            <span className="font-bold text-amber-400 font-mono">
+          <div className="flex justify-between items-center text-xs py-1 border-b border-slate-100 dark:border-white/5">
+            <span className="text-slate-600 dark:text-white/60">3星目标步数:</span>
+            <span className="font-bold text-amber-600 dark:text-amber-400 font-mono">
               ≤ {currentLevelData.minMoves3Stars} 步
             </span>
           </div>
           <div className="flex justify-between items-center text-xs py-1">
-            <span className="text-white/60">已就位箱子:</span>
-            <span className="font-bold text-emerald-400 font-mono">
+            <span className="text-slate-600 dark:text-white/60">已就位箱子:</span>
+            <span className="font-bold text-emerald-600 dark:text-emerald-400 font-mono">
               {boxes.filter((b) => staticGrid[b.r]?.[b.c] === "TARGET").length} / {boxes.length} 个
             </span>
           </div>

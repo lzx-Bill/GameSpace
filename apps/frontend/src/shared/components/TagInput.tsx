@@ -1,10 +1,12 @@
 import { useState } from "react";
+import { useTranslation } from "../i18n";
 
 const MAX_TAGS = 10;
 const MAX_TAG_LENGTH = 20;
 
 export const TagInput = ({ value, onChange }: { value: string[]; onChange: (tags: string[]) => void }) => {
   const [input, setInput] = useState("");
+  const { t } = useTranslation();
 
   const addTag = () => {
     const trimmed = input.trim().toLowerCase();
@@ -28,21 +30,35 @@ export const TagInput = ({ value, onChange }: { value: string[]; onChange: (tags
         <input
           value={input}
           onChange={(event) => setInput(event.target.value)}
-          className="flex-1 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm"
-          placeholder="添加标签"
+          onKeyDown={(event) => {
+            if (event.key === "Enter") {
+              event.preventDefault();
+              addTag();
+            }
+          }}
+          className="flex-1 rounded-xl border border-slate-300 dark:border-white/10 bg-white dark:bg-white/5 text-slate-900 dark:text-white px-3 py-2 text-sm focus:outline-none focus:border-cyan-500 transition-colors"
+          placeholder={t("projects.tagInputPlaceholder")}
         />
-        <button type="button" onClick={addTag} className="rounded-lg bg-accent px-4 py-2 text-sm">
-          添加
+        <button
+          type="button"
+          onClick={addTag}
+          className="rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-4 py-2 text-sm font-bold text-white shadow-md active:scale-95 transition"
+        >
+          {t("projects.tagInputAdd")}
         </button>
       </div>
       <div className="mt-2 flex flex-wrap gap-2">
         {value.map((tag) => (
-          <button type="button" key={tag} className="rounded-full bg-white/10 px-2 py-1 text-xs" onClick={() => removeTag(tag)}>
+          <button
+            type="button"
+            key={tag}
+            className="rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/20 text-slate-800 dark:text-white/80 px-2.5 py-1 text-xs font-semibold transition"
+            onClick={() => removeTag(tag)}
+          >
             #{tag} ×
           </button>
         ))}
       </div>
-      <p className="mt-2 text-xs text-white/50">最多 {MAX_TAGS} 个标签，每个不超过 {MAX_TAG_LENGTH} 字符。</p>
     </div>
   );
 };

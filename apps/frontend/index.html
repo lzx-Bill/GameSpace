@@ -7,8 +7,24 @@
     <meta name="description" content="GameSpace 是一个可扩展的开源网页游戏大厅，打开浏览器即可试玩。" />
     <link rel="icon" href="/favicon.svg" />
     <title>GameSpace — 开源网页游戏大厅</title>
+    <script>
+      (function() {
+        try {
+          var theme = localStorage.getItem('gamespace_theme') || 'dark';
+          if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+            document.documentElement.classList.remove('light');
+          } else {
+            document.documentElement.classList.add('light');
+            document.documentElement.classList.remove('dark');
+          }
+          var locale = localStorage.getItem('gamespace_locale') || 'zh-CN';
+          document.documentElement.setAttribute('lang', locale);
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="bg-base text-white">
+  <body class="bg-slate-50 dark:bg-[#0b0f1a] text-slate-900 dark:text-slate-100 transition-colors duration-300 min-h-screen">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
