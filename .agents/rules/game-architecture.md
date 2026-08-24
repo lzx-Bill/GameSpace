@@ -63,7 +63,21 @@ export const myGameManifest: GameManifest = {
 
 ---
 
-## 4. 后端战绩数据管理与 SPI
+## 4. 界面自适应与视觉设计规范 (Multi-device & Visual Rules)
+
+1. **PC 桌面端 3 栏协调居中**：
+   - `GameContainer` 必须使用 `max-w-7xl mx-auto justify-center items-center gap-6 xl:gap-10`，将左侧战略看板、中央主舞台与右侧遥测牌协调聚合，**严禁使用 `max-w-[1920px] justify-between`** 导致宽屏两侧出现巨大死黑空隙。
+2. **棋盘与单元格严格对称 (Grid Invariant)**：
+   - 所有的 Grid 棋盘（如 2048、数独）必须显式声明 `grid-cols-N grid-rows-N aspect-square`；
+   - 内部每个单元格方块必须强制设置 `aspect-square w-full h-full`，无论空置与否，严禁出现因内容不同导致的垂直或水平拉伸变形。
+3. **双轨按键控制 (Dual Controls)**：
+   - 所有方向控制游戏必须同时支持 `ArrowUp / ArrowDown / ArrowLeft / ArrowRight` 与 `W / A / S / D`（必须使用 `e.key.toLowerCase()` 实现大小写不敏感兼容）。
+4. **移动端触控与虚拟操纵盘**：
+   - 手机端小屏（`< 768px`）必须集成 `framework/components/VirtualDPad` 或原生滑动/轻触手势，并配置 `touch-action: manipulation` 与 `user-select: none` 防误触。
+
+---
+
+## 5. 后端战绩数据管理与 SPI
 
 - **通用游戏**：直接调用通用的 `POST /api/games/records`（通过 `useGameScoreSync` 自动处理）。
   - 基础字段：`gameType`, `score`, `duration`, `extraData`。
@@ -72,7 +86,7 @@ export const myGameManifest: GameManifest = {
 
 ---
 
-## 5. Agent 工作流与脚手架命令
+## 6. Agent 工作流与脚手架命令
 
 - 快速脚手架新游戏：
   ```bash
